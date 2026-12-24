@@ -1,0 +1,51 @@
+# Blueprint Render (Paket 100% Gratis - tanpa kartu kredit)
+# Catatan:
+# - Web Service Free akan tidur setelah 15 menit tidak aktif (cold start ~30-60 detik).
+# - Database PostgreSQL gratis bisa menggunakan Render Free Postgres (30 hari) atau
+#   sangat disarankan memakai Neon.tech / Supabase Free PostgreSQL (persisten permanen)
+#   dengan mengisi variabel DB_URL (format: postgresql://user:pass@host/db?sslmode=require).
+# - Untuk upload foto/musik baru agar permanen saat container restart di paket gratis,
+#   atur MEDIA_DISK=s3 dan isi kredensial Cloudflare R2 / Supabase S3 (keduanya ada tier gratis).
+#   Semua foto & musik bawaan di public/images/ dan public/audio/ tetap aman permanen.
+
+services:
+  - type: web
+    name: undangan-jawa-modern
+    runtime: docker
+    plan: free
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: "Undangan Sekar & Bima"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_URL
+        sync: false
+      - key: APP_TIMEZONE
+        value: Asia/Jakarta
+      - key: APP_LOCALE
+        value: id
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: SESSION_DRIVER
+        value: database
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: CACHE_STORE
+        value: database
+      - key: MEDIA_DISK
+        value: public
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_SSLMODE
+        value: prefer
+      - key: DB_URL
+        sync: false
+      - key: ADMIN_DEFAULT_EMAIL
+        value: admin@undangan.test
+      - key: ADMIN_DEFAULT_PASSWORD
+        sync: false

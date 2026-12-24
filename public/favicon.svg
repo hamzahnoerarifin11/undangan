@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#263E31"/>
+  <path d="M32 6C26 14 14 26 14 40C14 49 21 55 32 58C43 55 50 49 50 40C50 26 38 14 32 6Z" stroke="#E7CE7B" stroke-width="1.5" stroke-opacity="0.85"/>
+  <path d="M32 13C27.5 19.5 19.5 29 19.5 39.5C19.5 46 24.5 50.5 32 52.5C39.5 50.5 44.5 46 44.5 39.5C44.5 29 36.5 19.5 32 13Z" stroke="#C4A453" stroke-width="1" stroke-opacity="0.65"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Georgia, serif" font-size="14" letter-spacing="1" fill="#F5E7B2">S&amp;B</text>
+</svg>
