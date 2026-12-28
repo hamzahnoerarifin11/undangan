@@ -65,12 +65,12 @@ export const DEFAULT_INVITATION_DATA = {
     dresscode_description:
       'Demi keharmonisan suasana pendopo Jawa modern, kami mengajak para tamu untuk mengenakan busana bernuansa hangat dan natural — seperti kebaya, batik sogan, kemeja tenun, atau busana formal sopan.',
     dresscode_swatches: [
-      { label: 'Coklat Espresso', hex: '#3B2820' },
-      { label: 'Coklat Sogan', hex: '#6D4C3D' },
-      { label: 'Hijau Tua', hex: '#263E31' },
-      { label: 'Hijau Sage', hex: '#4B6B54' },
-      { label: 'Putih Gading', hex: '#FAF7F0' },
-      { label: 'Kuning Janur', hex: '#E7CE7B' },
+      { label: 'Deep Maroon', hex: '#4A0D1C' },
+      { label: 'Burgundy', hex: '#7A1F33' },
+      { label: 'Dusty Rose', hex: '#D87A8A' },
+      { label: 'Blush Pink', hex: '#EBA4AE' },
+      { label: 'Ivory Cream', hex: '#FAF5E9' },
+      { label: 'Amber Gold', hex: '#C89B4B' },
     ],
     guest_notes: [
       'Mohon hadir 15 menit sebelum sesi acara dimulai agar prosesi berjalan khidmat dan nyaman.',

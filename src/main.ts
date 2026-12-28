@@ -71,18 +71,18 @@ function registerScrollReveal() {
 
 function createPetalBurst() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const colors = ['#F5E7B2', '#FFFFFF', '#E7CE7B', '#FAF7F0'];
-  for (let i = 0; i < 24; i++) {
+  const colors = ['#EBA4AE', '#F0B7A4', '#D87A8A', '#FFF6EA', '#E8C584'];
+  for (let i = 0; i < 28; i++) {
     const el = document.createElement('span');
-    const size = 6 + Math.random() * 10;
-    const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.35;
-    const dist = 120 + Math.random() * 240;
+    const size = 7 + Math.random() * 11;
+    const angle = (Math.PI * 2 * i) / 28 + (Math.random() - 0.5) * 0.35;
+    const dist = 120 + Math.random() * 260;
     el.style.cssText = `
       position: fixed; left: 50%; top: 50%;
-      width: ${size}px; height: ${size * 0.68}px;
+      width: ${size}px; height: ${size * 0.7}px;
       border-radius: 999px 2px 999px 2px;
       background: ${colors[i % colors.length]};
-      box-shadow: 0 0 10px rgba(231, 206, 123, 0.7);
+      box-shadow: 0 0 12px rgba(216, 122, 138, 0.65);
       pointer-events: none; z-index: 65;
       transform: translate(-50%, -50%) scale(1);
       transition: transform ${900 + Math.random() * 700}ms cubic-bezier(0.16, 1, 0.3, 1), opacity 1100ms ease;
@@ -126,15 +126,15 @@ Alpine.data('weddingApp', () => ({
   toastMessage: '',
   toastTimer: null as any,
 
-  // Ambient floating jasmine petals, golden dust motes, fireflies & sparkles
-  petals: Array.from({ length: 18 }, (_, i) => ({
+  // Ambient floating blush rose, peach & cream petals, golden dust motes, fireflies & sparkles
+  petals: Array.from({ length: 20 }, (_, i) => ({
     id: i,
-    kind: i % 3 === 0 ? 'blossom' : 'petal',
-    left: `${(i * 5.7 + 2) % 97}%`,
-    size: i % 3 === 0 ? 14 + (i % 4) * 3 : 10 + (i % 5) * 3,
-    duration: `${11 + (i % 7) * 2.4}s`,
-    delay: `${-(i * 1.25)}s`,
-    color: i % 3 === 0 ? '#FFFDF5' : i % 3 === 1 ? '#F5E7B2' : '#E7CE7B',
+    kind: i % 4 === 0 ? 'blossom' : 'petal',
+    left: `${(i * 5.2 + 2) % 97}%`,
+    size: i % 4 === 0 ? 15 + (i % 4) * 3 : 11 + (i % 5) * 3,
+    duration: `${10 + (i % 7) * 2.2}s`,
+    delay: `${-(i * 1.15)}s`,
+    color: i % 4 === 0 ? '#F4C8CD' : i % 4 === 1 ? '#EBA4AE' : i % 4 === 2 ? '#F0B7A4' : '#FFF7EE',
   })),
   dustMotes: Array.from({ length: 18 }, (_, i) => ({
     id: i,
@@ -598,9 +598,9 @@ Alpine.data('weddingApp', () => ({
   },
 
   badgeClasses(status: string): string {
-    if (status === 'hadir') return 'bg-[#263E31]/10 text-[#263E31] border-[#263E31]/20';
-    if (status === 'tidak_hadir') return 'bg-[#6D4C3D]/12 text-[#6D4C3D] border-[#6D4C3D]/25';
-    return 'bg-[#E7CE7B]/35 text-[#3B2820] border-[#C4A453]/40';
+    if (status === 'hadir') return 'bg-[#4A0D1C]/10 text-[#4A0D1C] border-[#4A0D1C]/25';
+    if (status === 'tidak_hadir') return 'bg-[#D87A8A]/18 text-[#6E182B] border-[#D87A8A]/40';
+    return 'bg-[#E8C584]/35 text-[#36161E] border-[#C89B4B]/45';
   },
 
   initials(name: string): string {

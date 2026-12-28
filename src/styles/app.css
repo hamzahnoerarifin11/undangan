@@ -5,50 +5,76 @@
 @source './**/*.ts';
 
 @theme {
-    /* Palet Warna Wajib Jawa Modern */
-    --color-espresso: #3B2820;
-    --color-sogan: #6D4C3D;
-    --color-brown-soft: #9A7B68;
+    /* Palet Utama: Royal Javanese Maroon & Ivory Parchment (Sesuai Referensi) */
+    --color-maroon-deep: #340712;
+    --color-maroon: #4A0D1C;
+    --color-burgundy: #6E182B;
+    --color-crimson: #8C253C;
 
-    --color-forest: #263E31;
-    --color-forest-deep: #182920;
-    --color-sage: #4B6B54;
-    --color-sage-soft: #8AA18B;
+    --color-rose: #D87A8A;
+    --color-blush: #EBA4AE;
+    --color-peach: #EFA892;
+
+    --color-parchment: #FAF5E9;
+    --color-parchment-deep: #EFE6D3;
+    --color-olive: #9B9377;
+    --color-amber-warm: #D68B45;
+
+    /* Alias semantik agar seluruh komponen & admin selaras ke tema Maroon */
+    --color-espresso: #36161E;
+    --color-sogan: #7A1F33;
+    --color-brown-soft: #8A656B;
+
+    --color-forest: #4A0D1C;
+    --color-forest-deep: #2E0610;
+    --color-sage: #7A4B56;
+    --color-sage-soft: #C497A0;
 
     --color-white: #FFFFFF;
-    --color-ivory: #FAF7F0;
-    --color-cream: #F2EDE0;
+    --color-ivory: #FAF5E9;
+    --color-cream: #F1E8D7;
 
-    --color-gold-cream: #F5E7B2;
-    --color-janur: #E7CE7B;
-    --color-gold-muted: #C4A453;
+    --color-gold-cream: #F6E2BE;
+    --color-janur: #E8C584;
+    --color-gold-muted: #C89B4B;
 
-    /* Tipografi Editorial Jawa Modern */
+    /* Tipografi Editorial Jawa Klasik (gaya "THE WEDDING OF / ARYA & SINTA") */
+    --font-display: 'Cinzel Decorative', 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+    --font-cinzel: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
     --font-serif: 'Cormorant Garamond', Georgia, Cambria, 'Times New Roman', serif;
     --font-script: 'Alex Brush', 'Cormorant Garamond', cursive;
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 :root {
-    --color-espresso: #3B2820;
-    --color-sogan: #6D4C3D;
-    --color-brown-soft: #9A7B68;
-    --color-forest: #263E31;
-    --color-forest-deep: #182920;
-    --color-sage: #4B6B54;
-    --color-sage-soft: #8AA18B;
+    --color-maroon-deep: #340712;
+    --color-maroon: #4A0D1C;
+    --color-burgundy: #6E182B;
+    --color-crimson: #8C253C;
+    --color-rose: #D87A8A;
+    --color-blush: #EBA4AE;
+    --color-peach: #EFA892;
+    --color-parchment: #FAF5E9;
+    --color-parchment-deep: #EFE6D3;
+    --color-olive: #9B9377;
+    --color-espresso: #36161E;
+    --color-sogan: #7A1F33;
+    --color-brown-soft: #8A656B;
+    --color-forest: #4A0D1C;
+    --color-forest-deep: #2E0610;
+    --color-sage: #7A4B56;
     --color-white: #FFFFFF;
-    --color-ivory: #FAF7F0;
-    --color-cream: #F2EDE0;
-    --color-gold-cream: #F5E7B2;
-    --color-janur: #E7CE7B;
-    --color-gold-muted: #C4A453;
+    --color-ivory: #FAF5E9;
+    --color-cream: #F1E8D7;
+    --color-gold-cream: #F6E2BE;
+    --color-janur: #E8C584;
+    --color-gold-muted: #C89B4B;
 }
 
 @layer base {
     html {
         scroll-behavior: smooth;
-        background-color: var(--color-ivory);
+        background-color: var(--color-maroon-deep);
         color: var(--color-espresso);
         font-family: var(--font-sans);
         -webkit-font-smoothing: antialiased;
@@ -56,7 +82,7 @@
     }
 
     body {
-        background-color: var(--color-ivory);
+        background-color: var(--color-parchment);
         color: var(--color-espresso);
         overflow-x: clip;
     }
@@ -71,25 +97,45 @@
 }
 
 /* ================================================================ */
-/* SURFACES & JOGLO ARCHITECTURE                                    */
+/* SURFACES: IVORY PARCHMENT & ROYAL MAROON VELVET                  */
 /* ================================================================ */
+.surface-parchment {
+    background-color: #FAF5E9;
+    background-image: radial-gradient(ellipse at 50% 0%, rgba(255, 252, 244, 0.92) 0%, rgba(250, 245, 233, 0.88) 55%, rgba(235, 224, 204, 0.95) 100%);
+}
+
+.surface-velvet {
+    background-color: #4A0D1C;
+    background-image: radial-gradient(circle at 50% 30%, rgba(138, 36, 59, 0.52) 0%, rgba(74, 13, 28, 0.92) 58%, rgba(42, 6, 15, 0.99) 100%);
+}
+
+.stationery-card {
+    background: linear-gradient(180deg, rgba(251, 247, 238, 0.96) 0%, rgba(244, 236, 220, 0.94) 100%);
+    border: 1px solid rgba(122, 31, 51, 0.22);
+    box-shadow:
+        0 30px 70px -24px rgba(38, 4, 12, 0.65),
+        0 0 0 1px rgba(232, 197, 132, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
 .joglo-arch {
     border-radius: 9999px 9999px 1.25rem 1.25rem;
 }
 
-.joglo-arch-soft {
-    border-radius: 140px 140px 1.25rem 1.25rem;
-}
-
 .gold-rule {
     height: 1px;
-    background: linear-gradient(90deg, transparent 0%, rgba(196, 164, 83, 0.78) 50%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, rgba(200, 155, 75, 0.85) 35%, rgba(122, 31, 51, 0.55) 50%, rgba(200, 155, 75, 0.85) 65%, transparent 100%);
+}
+
+.maroon-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(110, 24, 43, 0.58) 50%, transparent 100%);
 }
 
 .pendopo-card {
-    background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF6 100%);
-    border: 1px solid rgba(196, 164, 83, 0.32);
-    box-shadow: 0 22px 50px -26px rgba(59, 40, 32, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    background: linear-gradient(180deg, rgba(255, 253, 248, 0.96) 0%, rgba(248, 241, 228, 0.94) 100%);
+    border: 1px solid rgba(122, 31, 51, 0.2);
+    box-shadow: 0 22px 52px -26px rgba(58, 12, 24, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.92);
     transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
                 box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
                 border-color 420ms ease;
@@ -97,14 +143,19 @@
 
 .pendopo-card:hover {
     transform: translateY(-5px);
-    border-color: rgba(196, 164, 83, 0.62);
-    box-shadow: 0 28px 60px -24px rgba(38, 62, 49, 0.24), 0 0 0 1px rgba(231, 206, 123, 0.25);
+    border-color: rgba(122, 31, 51, 0.48);
+    box-shadow: 0 28px 62px -24px rgba(74, 13, 28, 0.28), 0 0 0 1px rgba(216, 122, 138, 0.28);
 }
 
 .pendopo-card-cream {
-    background: linear-gradient(180deg, #F5F0E4 0%, #EFE8D8 100%);
-    border: 1px solid rgba(196, 164, 83, 0.34);
-    box-shadow: 0 18px 42px -24px rgba(59, 40, 32, 0.14);
+    background: linear-gradient(180deg, #F4EBDB 0%, #EDE1CD 100%);
+    border: 1px solid rgba(122, 31, 51, 0.22);
+    box-shadow: 0 18px 42px -24px rgba(58, 12, 24, 0.16);
+}
+
+/* Blend watercolor assets on pure white cleanly onto ivory parchment */
+.blend-parchment {
+    mix-blend-mode: multiply;
 }
 
 :is(a, button, input, select, textarea):focus-visible {
@@ -113,7 +164,7 @@
 }
 
 /* ================================================================ */
-/* SCROLL PROGRESS GOLDEN THREAD                                    */
+/* SCROLL PROGRESS GOLDEN-ROSE THREAD                               */
 /* ================================================================ */
 .scroll-progress-bar {
     position: fixed;
@@ -121,8 +172,8 @@
     left: 0;
     height: 3px;
     z-index: 60;
-    background: linear-gradient(90deg, #C4A453 0%, #F5E7B2 50%, #E7CE7B 100%);
-    box-shadow: 0 0 10px rgba(231, 206, 123, 0.65);
+    background: linear-gradient(90deg, #6E182B 0%, #D87A8A 42%, #F6E2BE 75%, #C89B4B 100%);
+    box-shadow: 0 0 10px rgba(216, 122, 138, 0.72);
     transition: width 120ms linear;
 }
 
@@ -130,18 +181,18 @@
 /* OPENING GATE DUAL-CURTAIN TRANSITION                             */
 /* ================================================================ */
 .cover-gate {
-    transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
-                visibility 950ms linear;
+    transition: opacity 950ms cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 1000ms linear;
 }
 
 .cover-gate .gate-panel-left,
 .cover-gate .gate-panel-right {
-    transition: transform 1100ms cubic-bezier(0.65, 0, 0.25, 1);
+    transition: transform 1150ms cubic-bezier(0.65, 0, 0.25, 1);
 }
 
 .cover-gate .gate-content {
-    transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
-                transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+                transform 880ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cover-gate.is-opened {
@@ -160,26 +211,87 @@
 
 .cover-gate.is-opened .gate-content {
     opacity: 0;
-    transform: scale(1.06) translateY(-16px);
+    transform: scale(1.05) translateY(-18px);
 }
 
 /* ================================================================ */
-/* JAVANESE CULTURAL ANIMATIONS                                     */
+/* JAVANESE ROYAL MAROON SCENE ANIMATIONS                           */
 /* ================================================================ */
 
 /* 1. Gentle Gunungan Wayang Sway */
 @keyframes gunungan-sway {
-    0%, 100% { transform: rotate(-2.2deg) translateY(0px); }
-    50% { transform: rotate(2.2deg) translateY(-5px); }
+    0%, 100% { transform: rotate(-2deg) translateY(0px); }
+    50% { transform: rotate(2deg) translateY(-4px); }
 }
 
 .animate-gunungan {
     transform-origin: 50% 95%;
-    animation: gunungan-sway 6.5s ease-in-out infinite;
-    filter: drop-shadow(0 0 14px rgba(231, 206, 123, 0.3));
+    animation: gunungan-sway 6.2s ease-in-out infinite;
+    filter: drop-shadow(0 4px 14px rgba(110, 24, 43, 0.22));
 }
 
-/* 2. Slow Rotating Surya Majapahit / Mandala Halo */
+/* 2. Botanical Burgundy Trees swaying gently in the wind */
+@keyframes tree-sway-left {
+    0%, 100% { transform: rotate(-1.4deg) translate3d(0, 0, 0); }
+    50% { transform: rotate(1.6deg) translate3d(4px, -3px, 0); }
+}
+
+@keyframes tree-sway-right {
+    0%, 100% { transform: scaleX(-1) rotate(-1.4deg) translate3d(0, 0, 0); }
+    50% { transform: scaleX(-1) rotate(1.6deg) translate3d(4px, -3px, 0); }
+}
+
+.animate-tree-left {
+    transform-origin: 8% 96%;
+    animation: tree-sway-left 8.5s ease-in-out infinite;
+}
+
+.animate-tree-right {
+    transform-origin: 8% 96%;
+    animation: tree-sway-right 9.2s ease-in-out infinite;
+}
+
+/* 3. Floral corner clusters gentle bloom-breathe */
+@keyframes floral-breathe {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(1.6deg) scale(1.035); }
+}
+
+.animate-floral {
+    transform-origin: 100% 100%;
+    animation: floral-breathe 7.2s ease-in-out infinite;
+}
+
+.animate-floral-left {
+    transform-origin: 0% 100%;
+    animation: floral-breathe 7.8s ease-in-out infinite reverse;
+}
+
+/* 4. Joglo Pendopo warm lantern glow & subtle rise */
+@keyframes joglo-lantern {
+    0%, 100% { opacity: 0.35; transform: scale(0.95); }
+    50% { opacity: 0.72; transform: scale(1.06); }
+}
+
+.animate-joglo-glow {
+    animation: joglo-lantern 4.6s ease-in-out infinite;
+}
+
+/* 5. Slow drifting misty mountain layers */
+@keyframes mist-drift {
+    0%, 100% { transform: translateX(-2.5%); }
+    50% { transform: translateX(2.5%); }
+}
+
+.animate-mist-slow {
+    animation: mist-drift 18s ease-in-out infinite;
+}
+
+.animate-mist-reverse {
+    animation: mist-drift 23s ease-in-out infinite reverse;
+}
+
+/* 6. Slow Rotating Mandala */
 @keyframes slow-spin {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
@@ -191,14 +303,14 @@
 }
 
 .animate-mandala-slow {
-    animation: slow-spin 52s linear infinite;
+    animation: slow-spin 56s linear infinite;
 }
 
 .animate-mandala-reverse {
-    animation: slow-spin-reverse 68s linear infinite;
+    animation: slow-spin-reverse 70s linear infinite;
 }
 
-/* 3. Shimmering Metallic Antique Gold Text */
+/* 7. Shimmering Burgundy & Gold Titles */
 @keyframes gold-shimmer {
     0% { background-position: -200% center; }
     100% { background-position: 200% center; }
@@ -207,27 +319,43 @@
 .text-gold-shimmer {
     background: linear-gradient(
         105deg,
-        #D9BA63 10%,
-        #FFF3C4 35%,
-        #E7CE7B 50%,
-        #C4A453 70%,
-        #F5E7B2 90%
+        #E0B96F 8%,
+        #FFF2D2 34%,
+        #F0C982 50%,
+        #D87A8A 68%,
+        #F6E2BE 92%
     );
     background-size: 220% auto;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: gold-shimmer 7s linear infinite;
+    animation: gold-shimmer 7.5s linear infinite;
+}
+
+.text-maroon-shimmer {
+    background: linear-gradient(
+        105deg,
+        #4A0D1C 10%,
+        #8C253C 34%,
+        #B8425B 50%,
+        #6E182B 68%,
+        #4A0D1C 90%
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gold-shimmer 8.5s linear infinite;
 }
 
 .text-gold-shimmer-dark {
     background: linear-gradient(
         105deg,
-        #3B2820 12%,
-        #8A6A3A 38%,
-        #C4A453 50%,
-        #6D4C3D 68%,
-        #3B2820 88%
+        #4A0D1C 12%,
+        #8C253C 38%,
+        #C89B4B 52%,
+        #6E182B 70%,
+        #4A0D1C 88%
     );
     background-size: 220% auto;
     -webkit-background-clip: text;
@@ -236,10 +364,10 @@
     animation: gold-shimmer 9s linear infinite;
 }
 
-/* 4. Gentle Floating Arch Frame / Medallion */
+/* 8. Gentle Floating Frame */
 @keyframes gentle-float {
     0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-8px); }
+    50% { transform: translateY(-7px); }
 }
 
 .animate-float {
@@ -251,17 +379,16 @@
     animation-delay: -2.2s;
 }
 
-/* 5. Breathing Golden Glow Ring (for Gunungan / Monogram / CTA) */
 @keyframes aura-pulse {
-    0%, 100% { transform: scale(0.95); opacity: 0.4; }
-    50% { transform: scale(1.08); opacity: 0.8; }
+    0%, 100% { transform: scale(0.95); opacity: 0.42; }
+    50% { transform: scale(1.1); opacity: 0.85; }
 }
 
 .animate-aura {
     animation: aura-pulse 4.4s ease-in-out infinite;
 }
 
-/* 6. Running Batik Border Marquee */
+/* 9. Batik Marquee Ribbons */
 @keyframes batik-marquee {
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
@@ -279,7 +406,7 @@
     animation: batik-marquee 44s linear infinite reverse;
 }
 
-/* 7. CTA Golden Sweep Glint */
+/* 10. CTA Glint */
 @keyframes btn-glint {
     0% { transform: translateX(-130%) skewX(-18deg); }
     45%, 100% { transform: translateX(220%) skewX(-18deg); }
@@ -295,24 +422,24 @@
     position: absolute;
     inset: 0;
     width: 45%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 245, 232, 0.42), transparent);
     animation: btn-glint 4.2s ease-in-out infinite;
     pointer-events: none;
 }
 
-/* 8. Falling Jasmine Petals (Kelopak Melati) */
+/* 11. Falling Blush Rose, Peach Dahlia & Cream Jasmine Petals */
 @keyframes petal-fall {
     0% {
         transform: translate3d(0, -10vh, 0) rotate(0deg);
         opacity: 0;
     }
-    12% { opacity: 0.85; }
+    12% { opacity: 0.9; }
     50% {
-        transform: translate3d(36px, 50vh, 0) rotate(170deg);
+        transform: translate3d(42px, 50vh, 0) rotate(185deg);
     }
-    88% { opacity: 0.72; }
+    88% { opacity: 0.78; }
     100% {
-        transform: translate3d(-24px, 108vh, 0) rotate(360deg);
+        transform: translate3d(-28px, 108vh, 0) rotate(370deg);
         opacity: 0;
     }
 }
@@ -326,7 +453,7 @@
     animation: petal-fall linear infinite;
 }
 
-/* 9. Rising Golden Dust Motes */
+/* 12. Rising Golden-Rose Dust Motes & Pendopo Fireflies */
 @keyframes dust-rise {
     0% { transform: translateY(0) scale(0.8); opacity: 0; }
     20% { opacity: 0.85; }
@@ -337,46 +464,48 @@
 .gold-dust {
     position: absolute;
     border-radius: 999px;
-    background: radial-gradient(circle, #FFF4C2 0%, rgba(231, 206, 123, 0.4) 60%, transparent 100%);
+    background: radial-gradient(circle, #FFF3D4 0%, rgba(235, 164, 174, 0.48) 55%, transparent 100%);
     pointer-events: none;
     animation: dust-rise ease-in-out infinite;
 }
 
-/* 10. Timeline Pulse Node */
-@keyframes node-ping {
-    0% { transform: scale(1); opacity: 0.7; }
-    75%, 100% { transform: scale(2.2); opacity: 0; }
+@keyframes firefly-float {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(0.9); opacity: 0.25; }
+    25% { opacity: 0.92; }
+    50% { transform: translate3d(24px, -42px, 0) scale(1.25); opacity: 0.7; }
+    75% { opacity: 0.95; }
 }
 
-.timeline-node-ping::before {
-    content: '';
+.firefly-orb {
     position: absolute;
-    inset: -3px;
     border-radius: 9999px;
-    border: 1.5px solid #C4A453;
-    animation: node-ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+    background: radial-gradient(circle, #FFF2D2 0%, #EBA4AE 36%, rgba(200, 155, 75, 0) 75%);
+    box-shadow: 0 0 18px 4px rgba(235, 164, 174, 0.34);
+    pointer-events: none;
+    animation: firefly-float ease-in-out infinite;
 }
 
-/* 11. Subtle Slow Background Pan for Batik Patterns */
-@keyframes batik-drift {
-    0% { transform: translate3d(0, 0, 0); }
-    100% { transform: translate3d(64px, 64px, 0); }
+@keyframes pendopo-ray {
+    0%, 100% { opacity: 0.2; transform: scale(0.96); }
+    50% { opacity: 0.42; transform: scale(1.05); }
 }
 
-.animate-batik-drift {
-    animation: batik-drift 28s linear infinite;
+.animate-pendopo-ray {
+    animation: pendopo-ray 10s ease-in-out infinite;
 }
 
-@keyframes batik-drift-slow {
-    0% { transform: translate3d(0, 0, 0); }
-    100% { transform: translate3d(-56px, 56px, 0); }
+@keyframes sparkle-twinkle {
+    0%, 100% { opacity: 0.16; transform: scale(0.6) rotate(0deg); }
+    50% { opacity: 0.92; transform: scale(1.15) rotate(45deg); }
 }
 
-.animate-batik-drift-slow {
-    animation: batik-drift-slow 36s linear infinite;
+.gold-sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 15;
+    animation: sparkle-twinkle ease-in-out infinite;
 }
 
-/* 11b. Ambient Wayang Gunungan Shadow Sway */
 @keyframes wayang-sway-left {
     0%, 100% { transform: rotate(-4deg) translateY(0px); }
     50% { transform: rotate(3.5deg) translateY(-10px); }
@@ -397,47 +526,41 @@
     animation: wayang-sway-right 10.5s ease-in-out infinite;
 }
 
-/* 11c. Pendopo Golden Firefly / Lentera Orbs */
-@keyframes firefly-float {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(0.9); opacity: 0.25; }
-    25% { opacity: 0.9; }
-    50% { transform: translate3d(24px, -42px, 0) scale(1.25); opacity: 0.7; }
-    75% { opacity: 0.95; }
+/* 13. Timeline Pulse Node */
+@keyframes node-ping {
+    0% { transform: scale(1); opacity: 0.72; }
+    75%, 100% { transform: scale(2.3); opacity: 0; }
 }
 
-.firefly-orb {
+.timeline-node-ping::before {
+    content: '';
     position: absolute;
+    inset: -3px;
     border-radius: 9999px;
-    background: radial-gradient(circle, #FFF6C9 0%, #E7CE7B 38%, rgba(196, 164, 83, 0) 75%);
-    box-shadow: 0 0 18px 4px rgba(231, 206, 123, 0.35);
-    pointer-events: none;
-    animation: firefly-float ease-in-out infinite;
+    border: 1.5px solid #8C253C;
+    animation: node-ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
-/* 11d. Warm Breathing Pendopo Light Beams */
-@keyframes pendopo-ray {
-    0%, 100% { opacity: 0.16; transform: scale(0.96) rotate(0deg); }
-    50% { opacity: 0.34; transform: scale(1.04) rotate(2deg); }
+/* 14. Background Batik Drift */
+@keyframes batik-drift {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(64px, 64px, 0); }
 }
 
-.animate-pendopo-ray {
-    animation: pendopo-ray 11s ease-in-out infinite;
+@keyframes batik-drift-slow {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-56px, 56px, 0); }
 }
 
-/* 11e. Gentle Twinkling Javanese Gold Sparkles */
-@keyframes sparkle-twinkle {
-    0%, 100% { opacity: 0.15; transform: scale(0.6) rotate(0deg); }
-    50% { opacity: 0.95; transform: scale(1.15) rotate(45deg); }
+.animate-batik-drift {
+    animation: batik-drift 30s linear infinite;
 }
 
-.gold-sparkle {
-    position: fixed;
-    pointer-events: none;
-    z-index: 15;
-    animation: sparkle-twinkle ease-in-out infinite;
+.animate-batik-drift-slow {
+    animation: batik-drift-slow 38s linear infinite;
 }
 
-/* 12. Rotating Audio Gong / Disc + Ripple */
+/* 15. Rotating Audio Gong / Disc + Ripple */
 @keyframes disc-spin {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
@@ -452,7 +575,7 @@
     position: absolute;
     inset: -6px;
     border-radius: 9999px;
-    border: 1.5px solid rgba(231, 206, 123, 0.75);
+    border: 1.5px solid rgba(235, 164, 174, 0.8);
     animation: node-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
@@ -472,7 +595,7 @@
     50% { height: 15px; }
 }
 
-/* 13. Subtle Bouncing Scroll Hint */
+/* 16. Scroll Cue & Ken Burns */
 @keyframes scroll-cue {
     0%, 100% { transform: translateY(0); opacity: 0.65; }
     50% { transform: translateY(7px); opacity: 1; }
@@ -482,7 +605,6 @@
     animation: scroll-cue 2s ease-in-out infinite;
 }
 
-/* 14. Ken Burns slow subtle zoom on Hero portrait */
 @keyframes ken-burns {
     0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
     50% { transform: scale(1.06) translate3d(0, -1.5%, 0); }
@@ -492,7 +614,7 @@
     animation: ken-burns 18s ease-in-out infinite;
 }
 
-/* 15. Rich Directional Scroll Reveals */
+/* 17. Directional Scroll Reveals */
 .reveal {
     opacity: 0;
     transform: translateY(28px);
@@ -533,38 +655,46 @@
 .delay-200 { transition-delay: 200ms; }
 .delay-300 { transition-delay: 300ms; }
 
-/* Countdown Box Golden Highlight */
+/* Countdown Box Velvet Maroon & Rose-Gold Highlight */
 .countdown-box {
-    background: linear-gradient(160deg, rgba(250, 247, 240, 0.14) 0%, rgba(196, 164, 83, 0.08) 100%);
-    border: 1px solid rgba(231, 206, 123, 0.38);
-    box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    background: linear-gradient(160deg, rgba(250, 245, 233, 0.14) 0%, rgba(216, 122, 138, 0.12) 100%);
+    border: 1px solid rgba(232, 197, 132, 0.42);
+    box-shadow: 0 14px 32px -16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     transition: transform 300ms ease, border-color 300ms ease;
 }
 
 .countdown-box:hover {
     transform: translateY(-4px);
-    border-color: rgba(231, 206, 123, 0.8);
+    border-color: rgba(235, 164, 174, 0.9);
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: var(--color-ivory); }
-::-webkit-scrollbar-thumb { background: rgba(109, 76, 61, 0.34); border-radius: 9999px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(109, 76, 61, 0.55); }
+::-webkit-scrollbar-track { background: var(--color-parchment); }
+::-webkit-scrollbar-thumb { background: rgba(110, 24, 43, 0.35); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(110, 24, 43, 0.58); }
 
 /* Glassmorphic floating sticky bars */
 .nav-glass-light {
-    background: rgba(250, 247, 240, 0.92);
+    background: rgba(250, 245, 233, 0.93);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(196, 164, 83, 0.42);
+    border: 1px solid rgba(122, 31, 51, 0.28);
 }
 
 .nav-glass-dark {
-    background: rgba(24, 41, 32, 0.94);
+    background: rgba(52, 7, 18, 0.95);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(231, 206, 123, 0.38);
+    border: 1px solid rgba(232, 197, 132, 0.36);
+}
+
+/* Display editorial font helper */
+.font-display {
+    font-family: var(--font-display);
+}
+.font-cinzel {
+    font-family: var(--font-cinzel);
 }
 
 /* Accessibility: Respect reduced motion */
@@ -580,6 +710,13 @@
         transform: none !important;
     }
     .animate-gunungan,
+    .animate-tree-left,
+    .animate-tree-right,
+    .animate-floral,
+    .animate-floral-left,
+    .animate-joglo-glow,
+    .animate-mist-slow,
+    .animate-mist-reverse,
     .animate-mandala-slow,
     .animate-mandala-reverse,
     .animate-float,
@@ -604,11 +741,11 @@
     .audio-ripple::before,
     .audio-wave-bar,
     .text-gold-shimmer,
+    .text-maroon-shimmer,
     .text-gold-shimmer-dark {
         animation: none !important;
     }
-    .text-gold-shimmer { color: #F5E7B2 !important; background: none !important; }
-    .text-gold-shimmer-dark { color: #3B2820 !important; background: none !important; }
-    .melati-petal,
-    .gold-sparkle { display: none !important; }
+    .text-gold-shimmer { color: #F6E2BE !important; background: none !important; }
+    .text-maroon-shimmer, .text-gold-shimmer-dark { color: #4A0D1C !important; background: none !important; }
+    .melati-petal, .gold-sparkle { display: none !important; }
 }
