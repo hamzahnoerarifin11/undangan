@@ -126,22 +126,39 @@ Alpine.data('weddingApp', () => ({
   toastMessage: '',
   toastTimer: null as any,
 
-  // Ambient floating jasmine petals & golden dust motes
-  petals: Array.from({ length: 14 }, (_, i) => ({
+  // Ambient floating jasmine petals, golden dust motes, fireflies & sparkles
+  petals: Array.from({ length: 18 }, (_, i) => ({
     id: i,
-    left: `${(i * 7.3 + 3) % 97}%`,
-    size: 10 + (i % 5) * 3,
-    duration: `${11 + (i % 6) * 2.6}s`,
-    delay: `${-(i * 1.4)}s`,
-    color: i % 3 === 0 ? '#F5E7B2' : i % 3 === 1 ? '#FFFFFF' : '#E7CE7B',
+    kind: i % 3 === 0 ? 'blossom' : 'petal',
+    left: `${(i * 5.7 + 2) % 97}%`,
+    size: i % 3 === 0 ? 14 + (i % 4) * 3 : 10 + (i % 5) * 3,
+    duration: `${11 + (i % 7) * 2.4}s`,
+    delay: `${-(i * 1.25)}s`,
+    color: i % 3 === 0 ? '#FFFDF5' : i % 3 === 1 ? '#F5E7B2' : '#E7CE7B',
   })),
-  dustMotes: Array.from({ length: 16 }, (_, i) => ({
+  dustMotes: Array.from({ length: 18 }, (_, i) => ({
     id: i,
-    left: `${(i * 6.5 + 4) % 96}%`,
-    top: `${15 + ((i * 17) % 78)}%`,
+    left: `${(i * 5.8 + 3) % 96}%`,
+    top: `${12 + ((i * 19) % 80)}%`,
     size: 3 + (i % 4) * 2,
     duration: `${3.6 + (i % 5) * 1.1}s`,
     delay: `${-(i * 0.7)}s`,
+  })),
+  fireflies: Array.from({ length: 12 }, (_, i) => ({
+    id: i,
+    left: `${(i * 8.4 + 4) % 94}%`,
+    top: `${15 + ((i * 23) % 72)}%`,
+    size: 8 + (i % 4) * 5,
+    duration: `${6 + (i % 5) * 1.8}s`,
+    delay: `${-(i * 1.1)}s`,
+  })),
+  sparkles: Array.from({ length: 10 }, (_, i) => ({
+    id: i,
+    left: `${(i * 10.3 + 5) % 94}%`,
+    top: `${(i * 13.7 + 8) % 88}%`,
+    size: 12 + (i % 3) * 6,
+    duration: `${3.8 + (i % 4) * 1.2}s`,
+    delay: `${-(i * 0.9)}s`,
   })),
 
   // Countdown

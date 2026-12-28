@@ -367,6 +367,76 @@
     animation: batik-drift 28s linear infinite;
 }
 
+@keyframes batik-drift-slow {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-56px, 56px, 0); }
+}
+
+.animate-batik-drift-slow {
+    animation: batik-drift-slow 36s linear infinite;
+}
+
+/* 11b. Ambient Wayang Gunungan Shadow Sway */
+@keyframes wayang-sway-left {
+    0%, 100% { transform: rotate(-4deg) translateY(0px); }
+    50% { transform: rotate(3.5deg) translateY(-10px); }
+}
+
+@keyframes wayang-sway-right {
+    0%, 100% { transform: rotate(4deg) translateY(-6px); }
+    50% { transform: rotate(-3.5deg) translateY(6px); }
+}
+
+.animate-wayang-left {
+    transform-origin: 50% 98%;
+    animation: wayang-sway-left 9.5s ease-in-out infinite;
+}
+
+.animate-wayang-right {
+    transform-origin: 50% 98%;
+    animation: wayang-sway-right 10.5s ease-in-out infinite;
+}
+
+/* 11c. Pendopo Golden Firefly / Lentera Orbs */
+@keyframes firefly-float {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(0.9); opacity: 0.25; }
+    25% { opacity: 0.9; }
+    50% { transform: translate3d(24px, -42px, 0) scale(1.25); opacity: 0.7; }
+    75% { opacity: 0.95; }
+}
+
+.firefly-orb {
+    position: absolute;
+    border-radius: 9999px;
+    background: radial-gradient(circle, #FFF6C9 0%, #E7CE7B 38%, rgba(196, 164, 83, 0) 75%);
+    box-shadow: 0 0 18px 4px rgba(231, 206, 123, 0.35);
+    pointer-events: none;
+    animation: firefly-float ease-in-out infinite;
+}
+
+/* 11d. Warm Breathing Pendopo Light Beams */
+@keyframes pendopo-ray {
+    0%, 100% { opacity: 0.16; transform: scale(0.96) rotate(0deg); }
+    50% { opacity: 0.34; transform: scale(1.04) rotate(2deg); }
+}
+
+.animate-pendopo-ray {
+    animation: pendopo-ray 11s ease-in-out infinite;
+}
+
+/* 11e. Gentle Twinkling Javanese Gold Sparkles */
+@keyframes sparkle-twinkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.6) rotate(0deg); }
+    50% { opacity: 0.95; transform: scale(1.15) rotate(45deg); }
+}
+
+.gold-sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 15;
+    animation: sparkle-twinkle ease-in-out infinite;
+}
+
 /* 12. Rotating Audio Gong / Disc + Ripple */
 @keyframes disc-spin {
     from { transform: rotate(0deg); }
@@ -516,6 +586,12 @@
     .animate-float-delayed,
     .animate-aura,
     .animate-batik-drift,
+    .animate-batik-drift-slow,
+    .animate-wayang-left,
+    .animate-wayang-right,
+    .animate-pendopo-ray,
+    .firefly-orb,
+    .gold-sparkle,
     .animate-disc-spin,
     .animate-scroll-cue,
     .animate-ken-burns,
@@ -533,5 +609,6 @@
     }
     .text-gold-shimmer { color: #F5E7B2 !important; background: none !important; }
     .text-gold-shimmer-dark { color: #3B2820 !important; background: none !important; }
-    .melati-petal { display: none !important; }
+    .melati-petal,
+    .gold-sparkle { display: none !important; }
 }

@@ -41,19 +41,55 @@
     <div x-cloak x-show="!coverOpen" class="scroll-progress-bar" :style="'width:' + scrollProgress + '%'" aria-hidden="true"></div>
 
     <!-- ================================================================ -->
-    <!-- AMBIENT FLOATING JASMINE PETALS (KELOPAK MELATI)                 -->
+    <!-- AMBIENT FLOATING JASMINE PETALS, BLOSSOMS & GOLD SPARKLES        -->
     <!-- ================================================================ -->
     <div class="pointer-events-none fixed inset-0 z-20 overflow-hidden" aria-hidden="true">
         <template x-for="p in petals" :key="p.id">
-            <svg
+            <div
                 class="melati-petal"
                 :style="`left:${p.left}; width:${p.size}px; height:${p.size}px; animation-duration:${p.duration}; animation-delay:${p.delay};`"
-                viewBox="0 0 24 24"
-                fill="none"
             >
-                <path d="M12 2C15 6 19 9 19 14C19 18 15.5 22 12 22C8.5 22 5 18 5 14C5 9 9 6 12 2Z" :fill="p.color" fill-opacity="0.62" stroke="#C4A453" stroke-opacity="0.4" stroke-width="0.6"/>
+                <svg x-show="p.kind === 'blossom'" class="w-full h-full" viewBox="0 0 24 24" fill="none">
+                    <g :fill="p.color" fill-opacity="0.72" stroke="#C4A453" stroke-opacity="0.45" stroke-width="0.6">
+                        <ellipse cx="12" cy="6.5" rx="3.2" ry="4.5"/>
+                        <ellipse cx="17.2" cy="10.2" rx="3.2" ry="4.5" transform="rotate(72 17.2 10.2)"/>
+                        <ellipse cx="15.2" cy="16.5" rx="3.2" ry="4.5" transform="rotate(144 15.2 16.5)"/>
+                        <ellipse cx="8.8" cy="16.5" rx="3.2" ry="4.5" transform="rotate(216 8.8 16.5)"/>
+                        <ellipse cx="6.8" cy="10.2" rx="3.2" ry="4.5" transform="rotate(288 6.8 10.2)"/>
+                        <circle cx="12" cy="12" r="2" fill="#E7CE7B"/>
+                    </g>
+                </svg>
+                <svg x-show="p.kind !== 'blossom'" class="w-full h-full" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2C15 6 19 9 19 14C19 18 15.5 22 12 22C8.5 22 5 18 5 14C5 9 9 6 12 2Z" :fill="p.color" fill-opacity="0.66" stroke="#C4A453" stroke-opacity="0.45" stroke-width="0.6"/>
+                </svg>
+            </div>
+        </template>
+        <template x-for="sp in sparkles" :key="'sp-'+sp.id">
+            <svg
+                class="gold-sparkle text-gold-muted/55"
+                :style="`left:${sp.left}; top:${sp.top}; width:${sp.size}px; height:${sp.size}px; animation-duration:${sp.duration}; animation-delay:${sp.delay};`"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+            >
+                <path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z"/>
             </svg>
         </template>
+    </div>
+
+    <!-- Fixed Background Rotating Surya Majapahit Corner Mandalas -->
+    <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <svg class="absolute -left-28 top-1/4 w-72 h-72 text-gold-muted/14 animate-mandala-slow" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="1" stroke-dasharray="5 6"/>
+            <circle cx="100" cy="100" r="70" stroke="currentColor" stroke-width="0.9"/>
+            <circle cx="100" cy="100" r="46" stroke="currentColor" stroke-width="0.7" stroke-dasharray="3 5"/>
+            <path d="M100 8L110 42L100 54L90 42Z M100 192L110 158L100 146L90 158Z M8 100L42 90L54 100L42 110Z M192 100L158 90L146 100L158 110Z" stroke="currentColor" stroke-width="0.9"/>
+            <path d="M34 34L60 50L60 60L50 60Z M166 34L140 50L140 60L150 60Z M34 166L60 150L60 140L50 140Z M166 166L140 150L140 140L150 140Z" stroke="currentColor" stroke-width="0.9"/>
+        </svg>
+        <svg class="absolute -right-28 bottom-1/4 w-80 h-80 text-sage/12 animate-mandala-reverse" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="92" stroke="currentColor" stroke-width="1" stroke-dasharray="4 7"/>
+            <circle cx="100" cy="100" r="68" stroke="currentColor" stroke-width="0.8"/>
+            <path d="M100 10L108 38L100 48L92 38Z M100 190L108 162L100 152L92 162Z M10 100L38 92L48 100L38 108Z M190 100L162 92L152 100L162 108Z" stroke="currentColor" stroke-width="0.9"/>
+        </svg>
     </div>
 
     <!-- ================================================================ -->
@@ -318,7 +354,23 @@
 
         <!-- 3. SALAM PEMBUKA & KUTIPAN -->
         <section class="relative bg-forest text-ivory py-20 lg:py-26 overflow-hidden">
-            <svg class="pointer-events-none absolute -inset-16 h-[calc(100%+128px)] w-[calc(100%+128px)] animate-batik-drift" style="opacity: 0.065;" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(231,206,123,0.16)_0%,transparent_58%)] animate-pendopo-ray"></div>
+            <!-- Flanking Wayang Gunungan Silhouettes -->
+            <svg class="pointer-events-none hidden sm:block absolute -left-8 bottom-0 w-36 h-52 text-janur/12 animate-wayang-left" viewBox="0 0 120 180" fill="none" aria-hidden="true">
+                <path d="M60 8C48 26 20 62 16 108C14 134 26 154 60 168C94 154 106 134 104 108C100 62 72 26 60 8Z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M60 36V154" stroke="currentColor" stroke-width="0.9"/>
+            </svg>
+            <svg class="pointer-events-none hidden sm:block absolute -right-8 bottom-0 w-36 h-52 text-janur/12 animate-wayang-right" viewBox="0 0 120 180" fill="none" aria-hidden="true">
+                <path d="M60 8C48 26 20 62 16 108C14 134 26 154 60 168C94 154 106 134 104 108C100 62 72 26 60 8Z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M60 36V154" stroke="currentColor" stroke-width="0.9"/>
+            </svg>
+            <!-- Floating Pendopo Fireflies -->
+            <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+                <template x-for="f in fireflies" :key="'qf-'+f.id">
+                    <span class="firefly-orb" :style="`left:${f.left}; top:${f.top}; width:${f.size}px; height:${f.size}px; animation-duration:${f.duration}; animation-delay:${f.delay};`"></span>
+                </template>
+            </div>
+            <svg class="pointer-events-none absolute -inset-16 h-[calc(100%+128px)] w-[calc(100%+128px)] animate-batik-drift" style="opacity: 0.08;" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <defs>
                     <pattern id="quote-truntum" width="56" height="56" patternUnits="userSpaceOnUse">
                         <g fill="none" stroke="#E7CE7B" stroke-width="0.9">
@@ -430,7 +482,12 @@
 
         <!-- 5. COUNTDOWN TIMER -->
         <section class="relative bg-espresso text-ivory py-16 lg:py-22 overflow-hidden">
-            <svg class="pointer-events-none absolute -inset-16 h-[calc(100%+128px)] w-[calc(100%+128px)] animate-batik-drift" style="opacity: 0.06;" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+                <template x-for="f in fireflies.slice(0,8)" :key="'cf-'+f.id">
+                    <span class="firefly-orb" :style="`left:${f.left}; top:${f.top}; width:${f.size}px; height:${f.size}px; animation-duration:${f.duration}; animation-delay:${f.delay};`"></span>
+                </template>
+            </div>
+            <svg class="pointer-events-none absolute -inset-16 h-[calc(100%+128px)] w-[calc(100%+128px)] animate-batik-drift-slow" style="opacity: 0.075;" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <defs>
                     <pattern id="countdown-kawung" width="64" height="64" patternUnits="userSpaceOnUse">
                         <g fill="none" stroke="#F5E7B2" stroke-width="1">
@@ -692,7 +749,18 @@
 
         <!-- 10. RSVP & BUKU TAMU -->
         <section id="rsvp" class="relative py-20 lg:py-28 bg-forest text-ivory overflow-hidden scroll-mt-16">
-            <svg class="pointer-events-none absolute -inset-16 h-[calc(100%+128px)] w-[calc(100%+128px)] animate-batik-drift" style="opacity: 0.055;" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+                <template x-for="f in fireflies" :key="'rf-'+f.id">
+                    <span class="firefly-orb" :style="`left:${f.left}; top:${f.top}; width:${f.size}px; height:${f.size}px; animation-duration:${f.duration}; animation-delay:${f.delay};`"></span>
+                </template>
+            </div>
+            <svg class="pointer-events-none hidden md:block absolute -left-10 top-16 w-40 h-56 text-janur/10 animate-wayang-left" viewBox="0 0 120 180" fill="none" aria-hidden="true">
+                <path d="M60 8C48 26 20 62 16 108C14 134 26 154 60 168C94 154 106 134 104 108C100 62 72 26 60 8Z" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.1"/>
+            </svg>
+            <svg class="pointer-events-none hidden md:block absolute -right-10 bottom-10 w-40 h-56 text-janur/10 animate-wayang-right" viewBox="0 0 120 180" fill="none" aria-hidden="true">
+                <path d="M60 8C48 26 20 62 16 108C14 134 26 154 60 168C94 154 106 134 104 108C100 62 72 26 60 8Z" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.1"/>
+            </svg>
+            <svg class="pointer-events-none absolute -inset-16 h-[calc(100%+128px)] w-[calc(100%+128px)] animate-batik-drift" style="opacity: 0.07;" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <defs>
                     <pattern id="rsvp-truntum" width="56" height="56" patternUnits="userSpaceOnUse">
                         <g fill="none" stroke="#E7CE7B" stroke-width="0.9">

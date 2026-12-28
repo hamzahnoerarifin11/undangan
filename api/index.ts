@@ -15,6 +15,7 @@ import {
 } from './lib/javanese-date';
 import {
   csvCell,
+  hashPassword,
   instagramHandle,
   safeHttpUrl,
   safeUrl,
@@ -151,6 +152,49 @@ app.get('/', (c) =>
   })
 );
 app.get('/health', (c) => c.json({ ok: true }));
+
+const MAX_IMAGE_BYTES = 3 * 1024 * 1024; // 3 MB
+const MAX_AUDIO_BYTES = 5 * 1024 * 1024; // 5 MB
+const ALLOWED_MIME_TYPES = new Set([
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+  'audio/mpeg',
+  'audio/mp3',
+  'audio/wav',
+  'audio/x-wav',
+  'audio/ogg',
+  'audio/mp4',
+  'audio/x-m4a',
+  'audio/aac',
+]);
+
+// Serve uploaded media files permanently from PostgreSQL
+app.get('/api/media/:id', async (c) => {
+  const id = Number.parseInt(c.req.param('id'), 10);
+  if (!Number.isFinite(id) || id <= 0) {
+    return c.json({ message: 'ID media tidak valid.' }, 400);
+  }
+  const res = await pool.query(
+    'SELECT filename, mime_type, data, size_bytes FROM media_files WHERE id = $1 LIMIT 1',
+    [id]
+  );
+  const file = res.rows[0];
+  if (!file) return c.json({ message: 'File media tidak ditemukan.' }, 404);
+
+  const safeFilename = String(file.filename || 'media').replace(/[^\w.\-]/g, '_');
+  const bytes = new Uint8Array(file.data);
+  return new Response(bytes, {
+    headers: {
+      'Content-Type': file.mime_type || 'application/octet-stream',
+      'Content-Length': String(bytes.byteLength),
+      'Content-Disposition': `inline; filename="${safeFilename}"`,
+      'Cache-Control': 'public, max-age=31536000, immutable',
+      'X-Content-Type-Options': 'nosniff',
+    },
+  });
+});
 
 // ---------------------------------------------------------------------------
 // PUBLIC ENDPOINTS
@@ -447,6 +491,117 @@ app.get('/api/admin/dashboard', async (c) => {
   });
 });
 
+// Media Upload & Library (stored persistently in Neon PostgreSQL)
+app.get('/api/admin/media', async (c) => {
+  const res = await pool.query(
+    'SELECT id, filename, mime_type, size_bytes, created_at FROM media_files ORDER BY id DESC LIMIT 100'
+  );
+  const origin = new URL(c.req.url).origin;
+  return c.json({
+    items: res.rows.map((r) => ({
+      ...r,
+      url: `${origin}/api/media/${r.id}`,
+      is_audio: String(r.mime_type || '').startsWith('audio/'),
+    })),
+  });
+});
+
+app.post('/api/admin/upload', async (c) => {
+  const ct = c.req.header('content-type') || '';
+  let filename = 'upload';
+  let mimeType = '';
+  let buffer: Buffer | null = null;
+
+  if (ct.includes('multipart/form-data')) {
+    const form = await c.req.formData().catch(() => null);
+    const file = form?.get('file');
+    if (!(file instanceof File)) {
+      return c.json({ message: 'File tidak ditemukan pada permintaan upload.' }, 422);
+    }
+    filename = String(file.name || 'upload').slice(0, 200);
+    mimeType = String(file.type || '').toLowerCase();
+    buffer = Buffer.from(await file.arrayBuffer());
+  } else {
+    const body = await c.req.json().catch(() => null);
+    if (!body?.data_url || typeof body.data_url !== 'string') {
+      return c.json({ message: 'Format upload tidak valid.' }, 422);
+    }
+    const match = body.data_url.match(/^data:([^;]+);base64,(.+)$/);
+    if (!match) {
+      return c.json({ message: 'Format data URL base64 tidak valid.' }, 422);
+    }
+    mimeType = match[1].toLowerCase().trim();
+    filename = String(body.filename || 'upload').slice(0, 200);
+    buffer = Buffer.from(match[2], 'base64');
+  }
+
+  if (!ALLOWED_MIME_TYPES.has(mimeType)) {
+    return c.json(
+      { message: `Tipe file "${mimeType || 'tidak diketahui'}" tidak didukung. Gunakan JPG, PNG, WebP, GIF, MP3, WAV, OGG, atau M4A.` },
+      422
+    );
+  }
+  const isAudio = mimeType.startsWith('audio/');
+  const maxBytes = isAudio ? MAX_AUDIO_BYTES : MAX_IMAGE_BYTES;
+  if (!buffer || buffer.byteLength === 0) {
+    return c.json({ message: 'File kosong.' }, 422);
+  }
+  if (buffer.byteLength > maxBytes) {
+    const mb = Math.round(maxBytes / (1024 * 1024));
+    return c.json({ message: `Ukuran file melebihi batas ${mb} MB.` }, 422);
+  }
+
+  const ins = await pool.query(
+    `INSERT INTO media_files (filename, mime_type, size_bytes, data, created_at)
+     VALUES ($1, $2, $3, $4, NOW())
+     RETURNING id, filename, mime_type, size_bytes, created_at`,
+    [filename, mimeType, buffer.byteLength, buffer]
+  );
+  const row = ins.rows[0];
+  const origin = new URL(c.req.url).origin;
+  return c.json(
+    {
+      message: 'File berhasil diunggah!',
+      item: {
+        ...row,
+        url: `${origin}/api/media/${row.id}`,
+        is_audio: isAudio,
+      },
+    },
+    201
+  );
+});
+
+app.delete('/api/admin/media/:id', async (c) => {
+  const id = Number.parseInt(c.req.param('id'), 10);
+  if (!Number.isFinite(id) || id <= 0) {
+    return c.json({ message: 'ID media tidak valid.' }, 400);
+  }
+  await pool.query('DELETE FROM media_files WHERE id = $1', [id]);
+  return c.json({ message: 'File media dihapus dari perpustakaan.' });
+});
+
+// Change admin password
+app.put('/api/admin/password', async (c) => {
+  const admin = c.get('admin');
+  const body = await c.req.json().catch(() => null);
+  const currentPassword = String(body?.current_password || '');
+  const newPassword = String(body?.new_password || '');
+  if (!currentPassword || newPassword.length < 8) {
+    return c.json({ message: 'Kata sandi saat ini wajib diisi dan kata sandi baru minimal 8 karakter.' }, 422);
+  }
+  const uRes = await pool.query('SELECT id, password_hash FROM admin_users WHERE id = $1 LIMIT 1', [admin.sub]);
+  const user = uRes.rows[0];
+  if (!user || !verifyPassword(currentPassword, user.password_hash)) {
+    return c.json({ message: 'Kata sandi saat ini salah.' }, 401);
+  }
+  await pool.query('UPDATE admin_users SET password_hash = $1, updated_at = NOW() WHERE id = $2', [
+    hashPassword(newPassword),
+    admin.sub,
+  ]);
+  return c.json({ message: 'Kata sandi admin berhasil diperbarui.' });
+});
+
 // Settings
 app.get('/api/admin/settings', async (c) => {
   const res = await pool.query('SELECT * FROM wedding_settings ORDER BY id ASC LIMIT 1');
@@ -520,12 +675,44 @@ app.put('/api/admin/settings', async (c) => {
   ];
 
   const jsonFields = new Set(['dresscode_swatches', 'guest_notes']);
+  const boolFields = new Set([
+    'show_javanese_pasaran',
+    'rsvp_enabled',
+    'show_love_story',
+    'show_gallery',
+    'show_video',
+    'show_dress_code',
+    'show_wishes_attendance_badge',
+  ]);
+  const urlFields = new Set([
+    'bride_photo_path',
+    'groom_photo_path',
+    'hero_photo_path',
+    'og_image_path',
+    'music_url',
+  ]);
   const updates: string[] = [];
   const values: unknown[] = [];
 
   for (const field of allowedFields) {
     if (Object.prototype.hasOwnProperty.call(body, field)) {
-      values.push(jsonFields.has(field) ? JSON.stringify(body[field] ?? []) : body[field]);
+      let val: unknown = body[field];
+      if (jsonFields.has(field)) {
+        val = JSON.stringify(Array.isArray(val) ? val : []);
+      } else if (boolFields.has(field)) {
+        val = Boolean(val);
+      } else if (field === 'rsvp_max_pax') {
+        val = Math.max(1, Math.min(20, Number.parseInt(String(val ?? '5'), 10) || 5));
+      } else if (field === 'primary_event_datetime') {
+        val = val ? String(val).trim() : null;
+      } else if (urlFields.has(field)) {
+        val = val ? safeUrl(String(val)) : null;
+      } else if (field === 'bride_instagram' || field === 'groom_instagram' || field === 'video_youtube_url') {
+        val = val ? safeHttpUrl(String(val)) : null;
+      } else if (val === '') {
+        val = null;
+      }
+      values.push(val);
       updates.push(`${field} = $${values.length}`);
     }
   }
