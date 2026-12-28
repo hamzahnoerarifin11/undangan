@@ -1,0 +1,11 @@
+.env
+.env.*
+.neon
+.git
+.github
+node_modules
+api
+scripts
+neon.ts
+tsconfig.json
+*.log
