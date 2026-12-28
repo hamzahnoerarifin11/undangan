@@ -552,6 +552,32 @@ Alpine.data('adminApp', () => ({
     this.settings.wa_template = (this.settings.wa_template || '') + tag;
   },
 
+  async toggleDressCode() {
+    const nextVal = !this.settings.show_dress_code;
+    this.settings.show_dress_code = nextVal;
+    this.savingSettings = true;
+    try {
+      const res = await this.apiFetch('/api/admin/settings', {
+        method: 'PUT',
+        body: JSON.stringify({ show_dress_code: nextVal }),
+      });
+      const d = await res.json().catch(() => ({}));
+      if (res.ok) {
+        this.settings = { ...this.settings, show_dress_code: Boolean(d.setting?.show_dress_code) };
+        this.showToast(
+          nextVal
+            ? 'Bagian Panduan & Dress Code DIAKTIFKAN (tampil di undangan).'
+            : 'Bagian Panduan & Dress Code DINONAKTIFKAN (disembunyikan dari undangan).'
+        );
+      } else {
+        this.settings.show_dress_code = !nextVal;
+        this.showToast(d.message || 'Gagal mengubah status Dress Code.', 'error');
+      }
+    } finally {
+      this.savingSettings = false;
+    }
+  },
+
   async saveSettings() {
     this.savingSettings = true;
     try {
