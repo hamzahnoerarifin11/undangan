@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Panel Admin — Undangan Jawa Modern</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/styles/app.css">
+    <script type="module" src="./src/admin.ts"></script>
+</head>
+<body class="bg-ivory text-espresso min-h-screen antialiased">
+<div x-data="adminApp" class="min-h-screen">
+
+    <!-- LOGIN SCREEN -->
+    <template x-if="authChecked && !token">
+        <div class="min-h-screen flex items-center justify-center px-5 py-12 bg-forest">
+            <div class="w-full max-w-md rounded-3xl border border-janur/35 bg-ivory p-8 shadow-2xl">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.26em] text-sogan text-center mb-1">Panel Pengelolaan</p>
+                <h1 class="font-serif text-4xl font-semibold text-forest text-center mb-6">Admin Undangan</h1>
+
+                <form @submit.prevent="login()" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-[0.14em] text-sogan mb-1.5">Email Admin</label>
+                        <input type="email" x-model="loginForm.email" required class="w-full rounded-xl border border-gold-muted/50 bg-white px-4 py-3 text-sm outline-none focus:border-forest" placeholder="admin@email.com">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-[0.14em] text-sogan mb-1.5">Kata Sandi</label>
+                        <input type="password" x-model="loginForm.password" required class="w-full rounded-xl border border-gold-muted/50 bg-white px-4 py-3 text-sm outline-none focus:border-forest" placeholder="••••••••">
+                    </div>
+                    <p x-show="loginError" x-text="loginError" class="rounded-xl border border-red-300 bg-red-50 px-3 py-2 text-xs text-red-700"></p>
+                    <button type="submit" :disabled="loginLoading" class="w-full rounded-full bg-forest py-3 text-xs font-semibold uppercase tracking-[0.18em] text-ivory hover:bg-espresso cursor-pointer disabled:opacity-60">
+                        <span x-show="!loginLoading">Masuk</span>
+                        <span x-show="loginLoading" x-cloak>Memeriksa...</span>
+                    </button>
+                </form>
+                <p class="mt-6 text-center text-xs text-brown-soft">
+                    <a href="./index.html" class="underline hover:text-forest">← Kembali ke Halaman Undangan</a>
+                </p>
+            </div>
+        </div>
+    </template>
+
+    <!-- AUTHENTICATED ADMIN -->
+    <template x-if="authChecked && token">
+        <div class="min-h-screen flex flex-col">
+            <header class="sticky top-0 z-30 bg-forest text-ivory border-b border-janur/25 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="font-serif text-xl font-semibold text-gold-cream">Panel Admin Undangan</span>
+                    <a href="./index.html" target="_blank" class="rounded-full border border-janur/40 px-3 py-1 text-[11px] text-gold-cream hover:bg-ivory/10">Lihat Undangan ↗</a>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-xs text-ivory/80 hidden sm:inline" x-text="user?.email"></span>
+                    <button @click="logout()" class="rounded-full border border-ivory/30 px-4 py-1.5 text-xs hover:bg-ivory/10 cursor-pointer">Keluar</button>
+                </div>
+            </header>
+
+            <nav class="bg-cream border-b border-gold-muted/30 px-4 py-2 flex gap-1.5 overflow-x-auto">
+                <template x-for="item in [
+                    {id:'dashboard', label:'Ringkasan'},
+                    {id:'settings', label:'Pengaturan'},
+                    {id:'events', label:'Acara'},
+                    {id:'stories', label:'Kisah Cinta'},
+                    {id:'gallery', label:'Galeri'},
+                    {id:'guests', label:'Daftar Tamu'},
+                    {id:'rsvps', label:'RSVP'},
+                    {id:'wishes', label:'Ucapan'}
+                ]" :key="item.id">
+                    <button @click="tab = item.id" class="shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer" :class="tab === item.id ? 'bg-forest text-ivory' : 'text-espresso/80 hover:bg-white'" x-text="item.label"></button>
+                </template>
+            </nav>
+
+            <main class="flex-1 mx-auto w-full max-w-6xl px-5 py-7">
+                <!-- DASHBOARD -->
+                <div x-show="tab === 'dashboard'" class="space-y-6">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="pendopo-card rounded-2xl p-5"><p class="text-xs text-brown-soft uppercase">Total Tamu</p><p class="font-serif text-4xl font-semibold text-forest mt-1" x-text="stats.guests_total || 0"></p><p class="text-[11px] text-sage mt-1" x-text="(stats.guests_sent || 0) + ' sudah dikirim'"></p></div>
+                        <div class="pendopo-card rounded-2xl p-5"><p class="text-xs text-brown-soft uppercase">Total RSVP</p><p class="font-serif text-4xl font-semibold text-forest mt-1" x-text="stats.rsvps_total || 0"></p><p class="text-[11px] text-sage mt-1" x-text="(stats.hadir_count || 0) + ' hadir'"></p></div>
+                        <div class="pendopo-card rounded-2xl p-5"><p class="text-xs text-brown-soft uppercase">Estimasi Hadir</p><p class="font-serif text-4xl font-semibold text-sogan mt-1" x-text="stats.hadir_pax || 0"></p><p class="text-[11px] text-brown-soft mt-1">orang (pax)</p></div>
+                        <div class="pendopo-card rounded-2xl p-5"><p class="text-xs text-brown-soft uppercase">Ucapan &amp; Doa</p><p class="font-serif text-4xl font-semibold text-forest mt-1" x-text="stats.wishes_total || 0"></p><p class="text-[11px] text-sage mt-1" x-text="(stats.wishes_approved || 0) + ' tampil publik'"></p></div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="pendopo-card rounded-2xl p-6">
+                            <h2 class="font-serif text-2xl font-semibold text-espresso mb-4">RSVP Terbaru</h2>
+                            <div class="space-y-3">
+                                <template x-for="r in recentRsvps" :key="r.id">
+                                    <div class="flex items-center justify-between border-b border-gold-muted/20 pb-2 text-sm">
+                                        <div><p class="font-semibold" x-text="r.name"></p><p class="text-xs text-brown-soft" x-text="r.guest_count + ' orang'"></p></div>
+                                        <span class="rounded-full bg-cream px-3 py-1 text-[11px] font-semibold uppercase" x-text="r.attendance_status"></span>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                        <div class="pendopo-card rounded-2xl p-6">
+                            <h2 class="font-serif text-2xl font-semibold text-espresso mb-4">Ucapan Terbaru</h2>
+                            <div class="space-y-3">
+                                <template x-for="w in recentWishes" :key="w.id">
+                                    <div class="border-b border-gold-muted/20 pb-2 text-sm">
+                                        <p class="font-semibold" x-text="w.name"></p>
+                                        <p class="text-xs text-espresso/75 line-clamp-2" x-text="w.message"></p>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SETTINGS -->
+                <div x-show="tab === 'settings'" class="pendopo-card rounded-2xl p-6 space-y-5">
+                    <h2 class="font-serif text-3xl font-semibold text-espresso">Pengaturan Undangan</h2>
+                    <form @submit.prevent="saveSettings()" class="grid md:grid-cols-2 gap-4 text-sm">
+                        <div><label class="text-xs font-semibold text-sogan">Judul Situs</label><input x-model="settings.site_title" class="w-full mt-1 rounded-xl border border-gold-muted/40 bg-white px-3 py-2"></div>
+                        <div><label class="text-xs font-semibold text-sogan">Inisial Monogram</label><input x-model="settings.monogram_initials" class="w-full mt-1 rounded-xl border border-gold-muted/40 bg-white px-3 py-2"></div>
+                        <div><label class="text-xs font-semibold text-sogan">Nama Panggilan Wanita</label><input x-model="settings.bride_nickname" class="w-full mt-1 rounded-xl border border-gold-muted/40 bg-white px-3 py-2"></div>
+                        <div><label class="text-xs font-semibold text-sogan">Nama Lengkap Wanita</label><input x-model="settings.bride_full_name" class="w-full mt-1 rounded-xl border border-gold-muted/40 bg-white px-3 py-2"></div>
+                        <div><label class="text-xs font-semibold text-sogan">Nama Panggilan Pria</label><input x-model="settings.groom_nickname" class="w-full mt-1 rounded-xl border border-gold-muted/40 bg-white px-3 py-2"></div>
+                        <div><label class="text-xs font-semibold text-sogan">Nama Lengkap Pria</label><input x-model="settings.groom_full_name" class="w-full mt-1 rounded-xl border border-gold-muted/40 bg-white px-3 py-2"></div>
+                        <div><label class="text-xs font-semibold text-sogan">URL Foto Hero</label><input x-model="settings.hero_photo_path" class="w-full mt-1 rounded-xl border border-gold-muted/40 bg-white px-3 py-2"></div>
+                        <div><label class="text-xs font-semibold text-sogan">URL Musik Latar (kosong = gamelan default)</label><input x-model="settings.music_url" class="w-full mt-1 rounded-xl border border-gold-muted/40 bg-white px-3 py-2"></div>
+                        <div class="md:col-span-2"><label class="text-xs font-semibold text-sogan">Salam Pembuka</label><input x-model="settings.opening_greeting" class="w-full mt-1 rounded-xl border border-gold-muted/40 bg-white px-3 py-2"></div>
+                        <div class="md:col-span-2"><label class="text-xs font-semibold text-sogan">Pesan Pembuka</label><textarea x-model="settings.opening_message" rows="3" class="w-full mt-1 rounded-xl border border-gold-muted/40 bg-white px-3 py-2"></textarea></div>
+                        <div class="md:col-span-2"><label class="text-xs font-semibold text-sogan">Kutipan</label><textarea x-model="settings.quote_text" rows="2" class="w-full mt-1 rounded-xl border border-gold-muted/40 bg-white px-3 py-2"></textarea></div>
+                        <div><label class="text-xs font-semibold text-sogan">Sumber Kutipan</label><input x-model="settings.quote_source" class="w-full mt-1 rounded-xl border border-gold-muted/40 bg-white px-3 py-2"></div>
+                        <div><label class="text-xs font-semibold text-sogan">URL Video YouTube (opsional)</label><input x-model="settings.video_youtube_url" class="w-full mt-1 rounded-xl border border-gold-muted/40 bg-white px-3 py-2"></div>
+                        <div class="md:col-span-2"><label class="text-xs font-semibold text-sogan">Template Pesan WhatsApp ({name}, {couple}, {date}, {url})</label><textarea x-model="settings.wa_template" rows="4" class="w-full mt-1 rounded-xl border border-gold-muted/40 bg-white px-3 py-2"></textarea></div>
+                        <div class="md:col-span-2"><label class="text-xs font-semibold text-sogan">Palet Dress Code (satu per baris: Label|#HEX)</label><textarea x-model="swatchesText" rows="3" class="w-full mt-1 rounded-xl border border-gold-muted/40 bg-white px-3 py-2"></textarea></div>
+                        <div class="md:col-span-2"><label class="text-xs font-semibold text-sogan">Catatan Tamu (satu per baris)</label><textarea x-model="guestNotesText" rows="3" class="w-full mt-1 rounded-xl border border-gold-muted/40 bg-white px-3 py-2"></textarea></div>
+                        <div class="md:col-span-2 flex flex-wrap gap-5 pt-2">
+                            <label class="flex items-center gap-2 text-xs"><input type="checkbox" x-model="settings.rsvp_enabled"> RSVP Aktif</label>
+                            <label class="flex items-center gap-2 text-xs"><input type="checkbox" x-model="settings.show_javanese_pasaran"> Pasaran Jawa</label>
+                            <label class="flex items-center gap-2 text-xs"><input type="checkbox" x-model="settings.show_love_story"> Kisah Cinta</label>
+                            <label class="flex items-center gap-2 text-xs"><input type="checkbox" x-model="settings.show_gallery"> Galeri</label>
+                            <label class="flex items-center gap-2 text-xs"><input type="checkbox" x-model="settings.show_video"> Video</label>
+                            <label class="flex items-center gap-2 text-xs"><input type="checkbox" x-model="settings.show_dress_code"> Dress Code</label>
+                        </div>
+                        <div class="md:col-span-2">
+                            <button type="submit" :disabled="savingSettings" class="rounded-full bg-forest px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-ivory hover:bg-espresso cursor-pointer">
+                                <span x-show="!savingSettings">Simpan Pengaturan</span>
+                                <span x-show="savingSettings" x-cloak>Menyimpan...</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- EVENTS -->
+                <div x-show="tab === 'events'" class="grid lg:grid-cols-12 gap-6">
+                    <form @submit.prevent="saveEvent()" class="lg:col-span-5 pendopo-card rounded-2xl p-5 space-y-3 text-sm h-fit">
+                        <h2 class="font-serif text-2xl font-semibold" x-text="eventForm.id ? 'Edit Acara' : 'Tambah Acara'"></h2>
+                        <input x-model="eventForm.title" required placeholder="Nama acara" class="w-full rounded-xl border border-gold-muted/40 bg-white px-3 py-2">
+                        <input type="date" x-model="eventForm.event_date" required class="w-full rounded-xl border border-gold-muted/40 bg-white px-3 py-2">
+                        <div class="grid grid-cols-2 gap-2">
+                            <input x-model="eventForm.start_time" required placeholder="08:00" class="rounded-xl border border-gold-muted/40 bg-white px-3 py-2">
+                            <input x-model="eventForm.end_time" placeholder="10:00" class="rounded-xl border border-gold-muted/40 bg-white px-3 py-2">
+                        </div>
+                        <input x-model="eventForm.venue_name" required placeholder="Nama gedung/tempat" class="w-full rounded-xl border border-gold-muted/40 bg-white px-3 py-2">
+                        <textarea x-model="eventForm.address" required rows="2" placeholder="Alamat lengkap" class="w-full rounded-xl border border-gold-muted/40 bg-white px-3 py-2"></textarea>
+                        <input x-model="eventForm.maps_url" placeholder="URL Google Maps" class="w-full rounded-xl border border-gold-muted/40 bg-white px-3 py-2">
+                        <textarea x-model="eventForm.description" rows="2" placeholder="Keterangan" class="w-full rounded-xl border border-gold-muted/40 bg-white px-3 py-2"></textarea>
+                        <div class="flex gap-2">
+                            <button type="submit" class="flex-1 rounded-full bg-forest py-2.5 text-xs font-semibold uppercase text-ivory cursor-pointer">Simpan</button>
+                            <button type="button" @click="resetEventForm()" class="rounded-full border border-gold-muted/50 px-4 py-2.5 text-xs cursor-pointer">Reset</button>
+                        </div>
+                    </form>
+                    <div class="lg:col-span-7 space-y-3">
+                        <template x-for="ev in events" :key="ev.id">
+                            <div class="pendopo-card rounded-2xl p-5 flex items-start justify-between gap-4">
+                                <div class="text-sm"><p class="font-serif text-xl font-semibold" x-text="ev.title"></p><p class="text-xs text-sogan" x-text="ev.event_date + ' • ' + ev.start_time.slice(0,5)"></p><p class="text-xs text-brown-soft mt-1" x-text="ev.venue_name"></p></div>
+                                <div class="flex gap-2 shrink-0"><button @click="editEvent(ev)" class="rounded-lg bg-cream px-3 py-1.5 text-xs cursor-pointer">Edit</button><button @click="deleteEvent(ev.id)" class="rounded-lg bg-red-50 text-red-700 px-3 py-1.5 text-xs cursor-pointer">Hapus</button></div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- STORIES -->
+                <div x-show="tab === 'stories'" class="grid lg:grid-cols-12 gap-6">
+                    <form @submit.prevent="saveStory()" class="lg:col-span-5 pendopo-card rounded-2xl p-5 space-y-3 text-sm h-fit">
+                        <h2 class="font-serif text-2xl font-semibold" x-text="storyForm.id ? 'Edit Kisah' : 'Tambah Kisah'"></h2>
+                        <input x-model="storyForm.period_label" placeholder="Agustus 2022" class="w-full rounded-xl border border-gold-muted/40 bg-white px-3 py-2">
+                        <input x-model="storyForm.title" required placeholder="Judul momen" class="w-full rounded-xl border border-gold-muted/40 bg-white px-3 py-2">
+                        <textarea x-model="storyForm.story" required rows="3" placeholder="Cerita singkat" class="w-full rounded-xl border border-gold-muted/40 bg-white px-3 py-2"></textarea>
+                        <input x-model="storyForm.photo_path" placeholder="images/gallery-1.jpg atau https://..." class="w-full rounded-xl border border-gold-muted/40 bg-white px-3 py-2">
+                        <div class="flex gap-2">
+                            <button type="submit" class="flex-1 rounded-full bg-forest py-2.5 text-xs font-semibold uppercase text-ivory cursor-pointer">Simpan</button>
+                            <button type="button" @click="resetStoryForm()" class="rounded-full border border-gold-muted/50 px-4 py-2.5 text-xs cursor-pointer">Reset</button>
+                        </div>
+                    </form>
+                    <div class="lg:col-span-7 space-y-3">
+                        <template x-for="s in stories" :key="s.id">
+                            <div class="pendopo-card rounded-2xl p-5 flex items-start justify-between gap-4">
+                                <div class="text-sm"><p class="text-[11px] font-semibold text-sogan uppercase" x-text="s.period_label"></p><p class="font-serif text-xl font-semibold" x-text="s.title"></p><p class="text-xs text-espresso/75 mt-1" x-text="s.story"></p></div>
+                                <div class="flex gap-2 shrink-0"><button @click="editStory(s)" class="rounded-lg bg-cream px-3 py-1.5 text-xs cursor-pointer">Edit</button><button @click="deleteStory(s.id)" class="rounded-lg bg-red-50 text-red-700 px-3 py-1.5 text-xs cursor-pointer">Hapus</button></div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- GALLERY -->
+                <div x-show="tab === 'gallery'" class="grid lg:grid-cols-12 gap-6">
+                    <form @submit.prevent="saveGallery()" class="lg:col-span-4 pendopo-card rounded-2xl p-5 space-y-3 text-sm h-fit">
+                        <h2 class="font-serif text-2xl font-semibold" x-text="galleryForm.id ? 'Edit Foto' : 'Tambah Foto'"></h2>
+                        <input x-model="galleryForm.title" placeholder="Judul foto" class="w-full rounded-xl border border-gold-muted/40 bg-white px-3 py-2">
+                        <input x-model="galleryForm.image_path" required placeholder="https://... atau images/gallery-1.jpg" class="w-full rounded-xl border border-gold-muted/40 bg-white px-3 py-2">
+                        <textarea x-model="galleryForm.caption" rows="2" placeholder="Keterangan" class="w-full rounded-xl border border-gold-muted/40 bg-white px-3 py-2"></textarea>
+                        <div class="flex gap-2">
+                            <button type="submit" class="flex-1 rounded-full bg-forest py-2.5 text-xs font-semibold uppercase text-ivory cursor-pointer">Simpan</button>
+                            <button type="button" @click="resetGalleryForm()" class="rounded-full border border-gold-muted/50 px-4 py-2.5 text-xs cursor-pointer">Reset</button>
+                        </div>
+                    </form>
+                    <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        <template x-for="g in gallery" :key="g.id">
+                            <div class="pendopo-card rounded-2xl overflow-hidden">
+                                <img :src="g.image_path" :alt="g.title || 'Foto'" class="w-full aspect-square object-cover">
+                                <div class="p-3 text-xs"><p class="font-semibold truncate" x-text="g.title || 'Tanpa judul'"></p><div class="flex gap-2 mt-2"><button @click="editGallery(g)" class="rounded bg-cream px-2 py-1 cursor-pointer">Edit</button><button @click="deleteGallery(g.id)" class="rounded bg-red-50 text-red-700 px-2 py-1 cursor-pointer">Hapus</button></div></div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- GUESTS -->
+                <div x-show="tab === 'guests'" class="space-y-5">
+                    <form @submit.prevent="saveGuest()" class="pendopo-card rounded-2xl p-5 grid md:grid-cols-5 gap-3 text-sm">
+                        <input x-model="guestForm.name" required placeholder="Nama Tamu" class="md:col-span-2 rounded-xl border border-gold-muted/40 bg-white px-3 py-2">
+                        <input x-model="guestForm.category" placeholder="Kategori" class="rounded-xl border border-gold-muted/40 bg-white px-3 py-2">
+                        <input x-model="guestForm.phone" placeholder="0812..." class="rounded-xl border border-gold-muted/40 bg-white px-3 py-2">
+                        <button type="submit" class="rounded-full bg-forest px-4 py-2 text-xs font-semibold uppercase text-ivory cursor-pointer" x-text="guestForm.id ? 'Update' : 'Tambah'"></button>
+                    </form>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <input x-model="guestSearch" @input.debounce.300ms="loadGuests()" placeholder="Cari tamu..." class="rounded-xl border border-gold-muted/40 bg-white px-4 py-2 text-sm">
+                        <button @click="downloadCsv('/api/admin/guests/export', 'daftar-tamu.csv')" class="rounded-full border border-gold-muted/60 bg-white px-4 py-2 text-xs font-semibold cursor-pointer">Ekspor CSV</button>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <template x-for="g in guests" :key="g.id">
+                            <div class="pendopo-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-sm">
+                                <div>
+                                    <p class="font-semibold" x-text="g.name"></p>
+                                    <p class="text-xs text-brown-soft" x-text="(g.category || 'Umum') + (g.phone ? ' • ' + g.phone : '') + (g.sent_at ? ' • ✓ Terkirim' : '')"></p>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <button @click="copyGuestLink(g.name)" class="rounded-lg bg-cream px-3 py-1.5 text-xs font-medium cursor-pointer">Salin Link</button>
+                                    <a :href="waLinkFor(g)" target="_blank" rel="noopener noreferrer" @click="markSent(g.id)" class="rounded-lg bg-forest text-ivory px-3 py-1.5 text-xs font-medium">Kirim WA</a>
+                                    <button @click="editGuest(g)" class="rounded-lg bg-cream px-3 py-1.5 text-xs cursor-pointer">Edit</button>
+                                    <button @click="deleteGuest(g.id)" class="rounded-lg bg-red-50 text-red-700 px-3 py-1.5 text-xs cursor-pointer">Hapus</button>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- RSVPS -->
+                <div x-show="tab === 'rsvps'" class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <select x-model="rsvpFilter" @change="loadRsvps()" class="rounded-xl border border-gold-muted/40 bg-white px-4 py-2 text-sm">
+                            <option value="">Semua Status</option>
+                            <option value="hadir">Hadir</option>
+                            <option value="ragu">Masih Ragu</option>
+                            <option value="tidak_hadir">Tidak Hadir</option>
+                        </select>
+                        <button @click="downloadCsv('/api/admin/rsvps/export', 'rekap-rsvp.csv')" class="rounded-full border border-gold-muted/60 bg-white px-4 py-2 text-xs font-semibold cursor-pointer">Ekspor CSV</button>
+                    </div>
+                    <div class="space-y-2.5">
+                        <template x-for="r in rsvps" :key="r.id">
+                            <div class="pendopo-card rounded-2xl p-4 flex flex-wrap items-start justify-between gap-3 text-sm">
+                                <div>
+                                    <p class="font-semibold" x-text="r.name + ' (' + r.guest_count + ' org)'"></p>
+                                    <p class="text-xs text-sogan uppercase font-semibold" x-text="r.attendance_status + (r.phone ? ' • ' + r.phone : '')"></p>
+                                    <p x-show="r.message" class="text-xs text-espresso/80 mt-1" x-text="r.message"></p>
+                                </div>
+                                <button @click="deleteRsvp(r.id)" class="rounded-lg bg-red-50 text-red-700 px-3 py-1.5 text-xs cursor-pointer">Hapus</button>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- WISHES -->
+                <div x-show="tab === 'wishes'" class="space-y-2.5">
+                    <template x-for="w in wishes" :key="w.id">
+                        <div class="pendopo-card rounded-2xl p-4 flex flex-wrap items-start justify-between gap-3 text-sm">
+                            <div class="max-w-2xl">
+                                <p class="font-semibold"><span x-text="w.name"></span> <span class="text-[11px] ml-2 px-2 py-0.5 rounded-full" :class="w.is_approved ? 'bg-sage/20 text-forest' : 'bg-cream text-brown-soft'" x-text="w.is_approved ? 'Tampil' : 'Disembunyikan'"></span></p>
+                                <p class="text-xs text-espresso/80 mt-1" x-text="w.message"></p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button @click="toggleWish(w.id)" class="rounded-lg bg-cream px-3 py-1.5 text-xs cursor-pointer" x-text="w.is_approved ? 'Sembunyikan' : 'Tampilkan'"></button>
+                                <button @click="deleteWish(w.id)" class="rounded-lg bg-red-50 text-red-700 px-3 py-1.5 text-xs cursor-pointer">Hapus</button>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </main>
+        </div>
+    </template>
+
+    <div x-cloak x-show="toast" class="fixed bottom-5 right-5 z-50 rounded-2xl bg-forest px-5 py-3 text-sm text-ivory shadow-xl" x-text="toast"></div>
+</div>
+</body>
+</html>
