@@ -10,11 +10,10 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <link rel="apple-touch-icon" href="./images/og-cover.jpg">
 
-    <!-- Open Graph / WhatsApp & Social Share Preview -->
     <meta property="og:locale" content="id_ID">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Undangan Pernikahan Sekar &amp; Bima">
-    <meta property="og:description" content="Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa, kami mengundang Anda untuk hadir serta memberikan doa restu pada pernikahan Sekar &amp; Bima di Yogyakarta.">
+    <meta property="og:description" content="Undangan pernikahan digital Sekar &amp; Bima di Yogyakarta.">
     <meta property="og:image" content="./images/og-cover.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -32,25 +31,64 @@
     <link rel="stylesheet" href="./src/styles/app.css">
     <script type="module" src="./src/main.ts"></script>
 </head>
-<body class="bg-ivory text-espresso antialiased selection:bg-blush/50 selection:text-maroon-deep">
-<div x-data="weddingApp" class="relative min-h-screen bg-ivory text-espresso">
+<body class="bg-maroon-deep text-espresso antialiased selection:bg-blush/50 selection:text-maroon-deep">
+<div x-data="weddingApp" class="relative min-h-screen">
 
     <!-- ================================================================ -->
-    <!-- GOLDEN-ROSE SCROLL PROGRESS THREAD                               -->
+    <!-- GLOBAL FIXED ANIMATED ROYAL MAROON VELVET STAGE (EVERY SECTION!) -->
     <!-- ================================================================ -->
-    <div x-cloak x-show="!coverOpen" class="scroll-progress-bar" :style="'width:' + scrollProgress + '%'" aria-hidden="true"></div>
+    <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-maroon-deep" aria-hidden="true">
+        <!-- Breathing embossed Batik Kawung velvet backdrop -->
+        <img src="./images/theme-maroon-velvet.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-80 animate-velvet-bg">
+        <!-- Drifting warm rose-gold spotlight -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(216,122,138,0.28)_0%,rgba(74,13,28,0.45)_48%,rgba(26,3,9,0.88)_100%)] animate-stage-glow"></div>
+
+        <!-- Slowly rotating giant gold mandalas on far edges -->
+        <svg class="absolute -left-36 top-12 w-96 h-96 text-janur/14 animate-mandala-slow" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="0.9" stroke-dasharray="5 6"/>
+            <circle cx="100" cy="100" r="70" stroke="currentColor" stroke-width="0.8"/>
+            <circle cx="100" cy="100" r="46" stroke="currentColor" stroke-width="0.7" stroke-dasharray="3 5"/>
+            <path d="M100 8L110 42L100 54L90 42Z M100 192L110 158L100 146L90 158Z M8 100L42 90L54 100L42 110Z M192 100L158 90L146 100L158 110Z" stroke="currentColor" stroke-width="0.85"/>
+        </svg>
+        <svg class="absolute -right-36 bottom-12 w-[420px] h-[420px] text-blush/14 animate-mandala-reverse" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="92" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 7"/>
+            <circle cx="100" cy="100" r="68" stroke="currentColor" stroke-width="0.8"/>
+            <path d="M100 10L108 38L100 48L92 38Z M100 190L108 162L100 152L92 162Z M10 100L38 92L48 100L38 108Z M190 100L162 92L152 100L162 108Z" stroke="currentColor" stroke-width="0.85"/>
+        </svg>
+
+        <!-- Swaying Wayang Gunungan shadows along the viewport edges -->
+        <svg class="hidden lg:block absolute -left-8 bottom-0 w-44 h-64 text-janur/14 animate-wayang-left" viewBox="0 0 120 180" fill="none">
+            <path d="M60 8C48 26 20 62 16 108C14 134 26 154 60 168C94 154 106 134 104 108C100 62 72 26 60 8Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M60 36V154" stroke="currentColor" stroke-width="0.9"/>
+            <path d="M41 144V119L60 107L79 119V144" stroke="currentColor" stroke-width="1"/>
+        </svg>
+        <svg class="hidden lg:block absolute -right-8 bottom-0 w-44 h-64 text-janur/14 animate-wayang-right" viewBox="0 0 120 180" fill="none">
+            <path d="M60 8C48 26 20 62 16 108C14 134 26 154 60 168C94 154 106 134 104 108C100 62 72 26 60 8Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M60 36V154" stroke="currentColor" stroke-width="0.9"/>
+            <path d="M41 144V119L60 107L79 119V144" stroke="currentColor" stroke-width="1"/>
+        </svg>
+
+        <!-- Rising golden-rose firefly lantern orbs -->
+        <template x-for="f in fireflies" :key="'bgf-'+f.id">
+            <span class="firefly-orb" :style="`left:${f.left}; top:${f.top}; width:${f.size}px; height:${f.size}px; animation-duration:${f.duration}; animation-delay:${f.delay};`"></span>
+        </template>
+
+        <!-- Twinkling gold sparkles -->
+        <template x-for="sp in sparkles" :key="'sp-'+sp.id">
+            <svg class="gold-sparkle text-gold-cream/45" :style="`left:${sp.left}; top:${sp.top}; width:${sp.size}px; height:${sp.size}px; animation-duration:${sp.duration}; animation-delay:${sp.delay};`" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z"/>
+            </svg>
+        </template>
+    </div>
 
     <!-- ================================================================ -->
-    <!-- AMBIENT FALLING BLUSH ROSE, PEACH DAHLIA & CREAM PETALS          -->
+    <!-- AMBIENT FALLING BLUSH, PEACH & CREAM PETALS OVER ENTIRE PAGE     -->
     <!-- ================================================================ -->
-    <div class="pointer-events-none fixed inset-0 z-20 overflow-hidden" aria-hidden="true">
+    <div class="pointer-events-none fixed inset-0 z-30 overflow-hidden" aria-hidden="true">
         <template x-for="p in petals" :key="p.id">
-            <div
-                class="melati-petal"
-                :style="`left:${p.left}; width:${p.size}px; height:${p.size}px; animation-duration:${p.duration}; animation-delay:${p.delay};`"
-            >
+            <div class="melati-petal" :style="`left:${p.left}; width:${p.size}px; height:${p.size}px; animation-duration:${p.duration}; animation-delay:${p.delay};`">
                 <svg x-show="p.kind === 'blossom'" class="w-full h-full" viewBox="0 0 24 24" fill="none">
-                    <g :fill="p.color" fill-opacity="0.78" stroke="#8C253C" stroke-opacity="0.32" stroke-width="0.6">
+                    <g :fill="p.color" fill-opacity="0.72" stroke="#8C253C" stroke-opacity="0.28" stroke-width="0.6">
                         <ellipse cx="12" cy="6.5" rx="3.2" ry="4.5"/>
                         <ellipse cx="17.2" cy="10.2" rx="3.2" ry="4.5" transform="rotate(72 17.2 10.2)"/>
                         <ellipse cx="15.2" cy="16.5" rx="3.2" ry="4.5" transform="rotate(144 15.2 16.5)"/>
@@ -60,122 +98,91 @@
                     </g>
                 </svg>
                 <svg x-show="p.kind !== 'blossom'" class="w-full h-full" viewBox="0 0 24 24" fill="none">
-                    <path d="M12 2C16 6.5 19.5 10.5 18.5 15.5C17.8 19 15 22 12 22C9 22 6.2 19 5.5 15.5C4.5 10.5 8 6.5 12 2Z" :fill="p.color" fill-opacity="0.72" stroke="#8C253C" stroke-opacity="0.28" stroke-width="0.5"/>
+                    <path d="M12 2C16 6.5 19.5 10.5 18.5 15.5C17.8 19 15 22 12 22C9 22 6.2 19 5.5 15.5C4.5 10.5 8 6.5 12 2Z" :fill="p.color" fill-opacity="0.66" stroke="#8C253C" stroke-opacity="0.22" stroke-width="0.5"/>
                 </svg>
             </div>
         </template>
-        <template x-for="sp in sparkles" :key="'sp-'+sp.id">
-            <svg
-                class="gold-sparkle text-gold-muted/55"
-                :style="`left:${sp.left}; top:${sp.top}; width:${sp.size}px; height:${sp.size}px; animation-duration:${sp.duration}; animation-delay:${sp.delay};`"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-            >
-                <path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z"/>
-            </svg>
-        </template>
     </div>
 
+    <!-- Scroll Progress Golden-Rose Thread -->
+    <div x-cloak x-show="!coverOpen" class="scroll-progress-bar" :style="'width:' + scrollProgress + '%'" aria-hidden="true"></div>
+
     <!-- ================================================================ -->
-    <!-- 1. FULLSCREEN OPENING GATE — ROYAL MAROON VELVET + JOGLO CARD    -->
+    <!-- 1. FULLSCREEN OPENING GATE — EXACT CLEAN REFERENCE COMPOSITION   -->
     <!-- ================================================================ -->
     <div
-        class="cover-gate fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-8 overflow-y-auto"
+        class="cover-gate fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
         :class="{ 'is-opened': !coverOpen }"
         role="dialog"
         aria-modal="true"
         :aria-label="'Sampul Undangan Pernikahan ' + setting.couple_names"
         :aria-hidden="(!coverOpen).toString()"
     >
-        <!-- Sliding Left & Right Royal Maroon Velvet Batik Curtain Panels -->
+        <!-- Sliding Left & Right Royal Maroon Velvet Curtains -->
         <div class="gate-panel-left pointer-events-none fixed inset-y-0 left-0 w-1/2 overflow-hidden bg-maroon-deep border-r border-janur/20">
             <img src="./images/theme-maroon-velvet.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-90">
-            <div class="absolute inset-0 bg-gradient-to-r from-[#26040D]/65 via-transparent to-[#26040D]/35"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#1D030A]/70 via-transparent to-[#1D030A]/40"></div>
         </div>
         <div class="gate-panel-right pointer-events-none fixed inset-y-0 right-0 w-1/2 overflow-hidden bg-maroon-deep border-l border-janur/20">
             <img src="./images/theme-maroon-velvet.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-90">
-            <div class="absolute inset-0 bg-gradient-to-l from-[#26040D]/65 via-transparent to-[#26040D]/35"></div>
+            <div class="absolute inset-0 bg-gradient-to-l from-[#1D030A]/70 via-transparent to-[#1D030A]/40"></div>
         </div>
 
-        <!-- Velvet Backdrop Dust Motes -->
-        <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
-            <template x-for="m in dustMotes" :key="m.id">
-                <span class="gold-dust" :style="`left:${m.left}; top:${m.top}; width:${m.size}px; height:${m.size}px; animation-duration:${m.duration}; animation-delay:${m.delay};`"></span>
-            </template>
-        </div>
+        <!-- CLEAN UNCLUTTERED STATIONERY COVER CARD (NO OVERLAPS!) -->
+        <div class="gate-content relative z-10 w-full max-w-[680px] sheet-card my-auto">
+            <!-- Base Parchment + Misty Sage Mountains + Faint Batik Kawung -->
+            <img src="./images/theme-parchment-bg.jpg" alt="" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-95 animate-mist-sheet" aria-hidden="true">
 
-        <!-- Decorative Blooming Corner Florals floating outside the card (like reference!) -->
-        <img src="./images/theme-floral-corner.jpg" alt="" class="pointer-events-none hidden md:block fixed -bottom-8 -right-8 w-64 lg:w-80 opacity-95 animate-floral drop-shadow-2xl rounded-tl-full" style="clip-path: polygon(100% 0, 100% 100%, 0 100%, 28% 58%, 55% 28%);" aria-hidden="true">
-
-        <!-- CENTRAL ANIMATED PARCHMENT STATIONERY CARD (MATCHING REFERENCE!) -->
-        <div class="gate-content relative z-10 w-full max-w-[780px] stationery-card rounded-[26px] sm:rounded-[34px] overflow-hidden my-auto">
-            <!-- Parchment + Misty Mountain + Faint Batik Kawung Base -->
-            <img src="./images/theme-parchment-bg.jpg" alt="" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-95 animate-mist-slow" style="transform-origin:center; scale:1.08;">
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#FBF7EE]/75 via-[#FBF7EE]/20 to-[#EFE5D1]/70"></div>
-
-            <!-- Subtle Animated Corner Ornaments -->
-            <svg class="pointer-events-none absolute top-4 left-4 w-9 h-9 text-burgundy/40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M2 38V10C2 5.6 5.6 2 10 2H38" stroke="currentColor" stroke-width="1.2"/><circle cx="11" cy="11" r="2" fill="currentColor" fill-opacity="0.7"/></svg>
-            <svg class="pointer-events-none absolute top-4 right-4 w-9 h-9 text-burgundy/40 rotate-90" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M2 38V10C2 5.6 5.6 2 10 2H38" stroke="currentColor" stroke-width="1.2"/><circle cx="11" cy="11" r="2" fill="currentColor" fill-opacity="0.7"/></svg>
-
-            <!-- Swaying Burgundy Tree & Hydrangea Cluster (LEFT) -->
-            <img src="./images/theme-tree-flora-left.jpg" alt="" class="pointer-events-none absolute left-0 bottom-0 w-[44%] sm:w-[37%] max-w-[300px] blend-parchment animate-tree-left select-none" aria-hidden="true">
-
-            <!-- Swaying Burgundy Tree & Hydrangea Cluster (RIGHT — mirrored) -->
-            <img src="./images/theme-tree-flora-left.jpg" alt="" class="pointer-events-none absolute right-0 bottom-0 w-[44%] sm:w-[37%] max-w-[300px] blend-parchment animate-tree-right select-none" aria-hidden="true">
-
-            <!-- Detailed Javanese Joglo Pendopo House Rising at Bottom Center -->
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center overflow-hidden" aria-hidden="true">
-                <div class="relative w-[88%] sm:w-[74%] max-w-[560px]">
-                    <!-- Warm pulsing lantern glow behind Joglo doors -->
-                    <div class="absolute left-1/2 bottom-[14%] -translate-x-1/2 w-2/5 h-2/5 rounded-full bg-amber-warm/30 blur-2xl animate-joglo-glow"></div>
-                    <img src="./images/theme-joglo-house.jpg" alt="" class="relative w-full h-auto blend-parchment opacity-95 select-none">
-                </div>
-            </div>
-
-            <!-- Cover Typography & Interactive Recipient Card -->
-            <div class="relative z-10 flex flex-col items-center text-center px-6 pt-9 pb-8 sm:px-12 sm:pt-12 sm:pb-11 min-h-[540px] sm:min-h-[570px] justify-between">
-                <!-- Top Block: Gunungan + Subtitle + Couple Title -->
-                <div class="flex flex-col items-center">
-                    <!-- Intricate Maroon Gunungan Wayang Crest -->
+            <!-- Inner antique-gold border frame -->
+            <div class="relative z-10 flex flex-col">
+                <!-- TOP: Gunungan + Subtitle + Sweeping Title (clean open ivory space!) -->
+                <div class="flex flex-col items-center text-center px-6 pt-8 pb-2 sm:pt-10">
                     <div class="relative flex items-center justify-center mb-2">
-                        <div class="absolute w-20 h-20 rounded-full bg-rose/15 blur-xl animate-aura"></div>
-                        <svg class="relative w-12 h-18 sm:w-14 sm:h-20 text-burgundy animate-gunungan" viewBox="0 0 120 180" fill="none" aria-hidden="true">
-                            <path d="M60 8C48 26 20 62 16 108C14 134 26 154 60 168C94 154 106 134 104 108C100 62 72 26 60 8Z" stroke="currentColor" stroke-width="2" fill="rgba(110,24,43,0.08)"/>
-                            <path d="M60 20C50.5 36 27.5 68 24 108C22.4 128.5 32.5 144.5 60 156C87.5 144.5 97.6 128.5 96 108C92.5 68 69.5 36 60 20Z" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.78"/>
+                        <div class="absolute w-16 h-16 rounded-full bg-rose/18 blur-lg animate-aura"></div>
+                        <svg class="relative w-11 h-16 sm:w-12 sm:h-18 text-burgundy animate-gunungan" viewBox="0 0 120 180" fill="none" aria-hidden="true">
+                            <path d="M60 8C48 26 20 62 16 108C14 134 26 154 60 168C94 154 106 134 104 108C100 62 72 26 60 8Z" stroke="currentColor" stroke-width="2.1" fill="rgba(110,24,43,0.08)"/>
+                            <path d="M60 20C50.5 36 27.5 68 24 108C22.4 128.5 32.5 144.5 60 156C87.5 144.5 97.6 128.5 96 108C92.5 68 69.5 36 60 20Z" stroke="currentColor" stroke-width="1.2"/>
                             <path d="M60 36V154" stroke="currentColor" stroke-width="1.3"/>
                             <path d="M41 144V119L60 107L79 119V144" stroke="currentColor" stroke-width="1.4"/>
-                            <path d="M49 144V125H71V144" stroke="currentColor" stroke-width="1"/>
                             <path d="M60 98C49 95 40 87 36 77C46 79 55 85 60 94" stroke="currentColor" stroke-width="1.2"/>
                             <path d="M60 98C71 95 80 87 84 77C74 79 65 85 60 94" stroke="currentColor" stroke-width="1.2"/>
-                            <path d="M60 76C52 72 45 64 43 56C51 59 57 65 60 72" stroke="currentColor" stroke-width="1.1"/>
-                            <path d="M60 76C68 72 75 64 77 56C69 59 63 65 60 72" stroke="currentColor" stroke-width="1.1"/>
-                            <circle cx="60" cy="48" r="3.2" fill="currentColor" fill-opacity="0.8"/>
+                            <circle cx="60" cy="48" r="3" fill="currentColor"/>
                             <circle cx="60" cy="129" r="2.2" fill="currentColor"/>
-                            <path d="M36 168H84" stroke="currentColor" stroke-width="1"/>
                         </svg>
                     </div>
 
-                    <p class="font-cinzel text-[11px] sm:text-xs font-semibold uppercase tracking-[0.34em] text-burgundy/90 mb-1.5" x-text="(setting.cover_subtitle || 'The Wedding Of').toUpperCase()"></p>
-
-                    <h1 class="font-display text-4xl sm:text-5xl md:text-[56px] font-bold tracking-[0.04em] leading-[1.12] text-maroon-shimmer py-1 drop-shadow-[0_2px_10px_rgba(74,13,28,0.08)]" x-text="setting.couple_names.toUpperCase()"></h1>
-
-                    <p class="font-serif italic text-base sm:text-lg font-medium text-sogan/90 mt-1" x-text="coverDateText"></p>
+                    <p class="font-cinzel text-[11px] font-semibold uppercase tracking-[0.34em] text-burgundy/90 mb-1" x-text="(setting.cover_subtitle || 'The Wedding Of').toUpperCase()"></p>
+                    <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-[0.04em] leading-tight text-maroon-shimmer py-1" x-text="setting.couple_names.toUpperCase()"></h1>
+                    <p class="font-serif italic text-sm sm:text-base font-medium text-sogan mt-0.5" x-text="coverDateText"></p>
                 </div>
 
-                <!-- Bottom Block: Recipient Panel over Joglo + CTA Button -->
-                <div class="w-full max-w-sm mt-28 sm:mt-32 flex flex-col items-center gap-4">
-                    <div class="w-full rounded-2xl border border-burgundy/30 bg-[#FBF7EE]/88 backdrop-blur-md px-5 py-4 shadow-[0_14px_30px_-14px_rgba(52,7,18,0.4)]">
-                        <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-sogan font-semibold mb-1">Kepada Yth. Bapak/Ibu/Saudara/i</p>
-                        <p class="font-serif text-2xl sm:text-[26px] font-bold text-maroon leading-snug break-words" x-text="displayGuestName"></p>
-                        <p class="text-[10px] text-brown-soft mt-1">Mohon maaf apabila terdapat kesalahan pada penulisan nama / gelar.</p>
+                <!-- MIDDLE: Unobstructed Scenic Panorama (Trees + Joglo Pendopo!) -->
+                <div class="relative w-full h-44 sm:h-56 overflow-hidden select-none" aria-hidden="true">
+                    <!-- Left swaying burgundy tree + hydrangeas -->
+                    <img src="./images/theme-tree-flora-left.jpg" alt="" class="pointer-events-none absolute -left-2 bottom-0 h-full w-auto max-w-[38%] object-contain object-left-bottom blend-parchment animate-tree-left">
+                    <!-- Right swaying burgundy tree + hydrangeas (mirrored) -->
+                    <img src="./images/theme-tree-flora-left.jpg" alt="" class="pointer-events-none absolute -right-2 bottom-0 h-full w-auto max-w-[38%] object-contain object-left-bottom blend-parchment animate-tree-right">
+                    <!-- Center Joglo Pendopo House with pulsing warm door lantern -->
+                    <div class="absolute inset-x-0 bottom-0 flex justify-center">
+                        <div class="relative w-[76%] sm:w-[66%] max-w-[420px]">
+                            <div class="absolute left-1/2 bottom-[14%] -translate-x-1/2 w-2/5 h-2/5 rounded-full bg-amber-warm/35 blur-2xl animate-joglo-glow"></div>
+                            <img src="./images/theme-joglo-house.jpg" alt="" class="relative w-full h-auto blend-parchment">
+                        </div>
                     </div>
+                </div>
+
+                <!-- BOTTOM: Neat Ivory-Maroon Recipient Footer Strip (BELOW Joglo!) -->
+                <div class="relative bg-gradient-to-b from-maroon to-maroon-deep text-ivory px-6 py-6 sm:px-10 sm:py-7 text-center border-t border-janur/55">
+                    <p class="font-cinzel text-[10px] uppercase tracking-[0.26em] text-blush mb-1">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+                    <p class="font-serif text-2xl sm:text-[26px] font-semibold text-gold-cream leading-snug break-words" x-text="displayGuestName"></p>
+                    <p class="text-[10px] text-ivory/65 mt-1 mb-5">Mohon maaf apabila terdapat kekeliruan penulisan nama atau gelar.</p>
 
                     <button
                         type="button"
                         @click="openInvitation()"
-                        class="btn-glint group inline-flex min-h-[50px] items-center justify-center gap-3 rounded-full border border-janur/80 bg-gradient-to-r from-maroon-deep via-burgundy to-maroon px-9 py-3.5 font-cinzel text-xs sm:text-[13px] font-semibold tracking-[0.2em] uppercase text-gold-cream shadow-[0_16px_36px_-10px_rgba(52,7,18,0.65)] transition duration-300 hover:scale-[1.04] hover:-translate-y-0.5 cursor-pointer"
+                        class="btn-glint inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-full border border-janur/80 bg-gradient-to-r from-gold-cream via-janur to-gold-cream px-8 py-3 font-cinzel text-xs font-bold tracking-[0.2em] uppercase text-maroon-deep shadow-[0_12px_28px_-10px_rgba(0,0,0,0.6)] transition hover:scale-[1.03] cursor-pointer"
                     >
-                        <svg class="w-4 h-4 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 8.5l8.1 5.4a1.6 1.6 0 001.8 0L21 8.5M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                         </svg>
                         <span>Buka Undangan</span>
@@ -186,214 +193,155 @@
     </div>
 
     <!-- ================================================================ -->
-    <!-- MAIN INVITATION CONTENT                                          -->
+    <!-- MAIN INVITATION CONTENT — UNIFIED STATIONERY DECK ON VELVET      -->
     <!-- ================================================================ -->
-    <main>
-        <!-- 2. HERO SECTION — IVORY PARCHMENT, SWAYING TREES & JOGLO -->
-        <section id="hero" class="relative overflow-hidden bg-parchment pt-20 pb-24 lg:pt-28 lg:pb-32">
-            <!-- Misty mountain & batik parchment background -->
-            <img src="./images/theme-parchment-bg.jpg" alt="" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-90 animate-mist-slow" style="scale:1.06;" aria-hidden="true">
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#FAF5E9]/70 via-transparent to-[#FAF5E9]/90"></div>
+    <main class="relative z-10 mx-auto w-full max-w-[960px] px-4 sm:px-6 pt-8 md:pt-24 pb-28 md:pb-16 space-y-8 sm:space-y-12">
 
-            <!-- Swaying Burgundy Trees framing left & right -->
-            <img src="./images/theme-tree-flora-left.jpg" alt="" class="pointer-events-none absolute -left-8 bottom-0 w-44 sm:w-64 lg:w-80 opacity-85 blend-parchment animate-tree-left" aria-hidden="true">
-            <img src="./images/theme-tree-flora-left.jpg" alt="" class="pointer-events-none absolute -right-8 bottom-0 w-44 sm:w-64 lg:w-80 opacity-85 blend-parchment animate-tree-right" aria-hidden="true">
-
-            <!-- Faint Joglo backdrop at bottom center -->
-            <img src="./images/theme-joglo-house.jpg" alt="" class="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-0 w-[95%] max-w-[680px] opacity-25 blend-parchment" aria-hidden="true">
-
-            <div class="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-                <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-                    <div class="order-2 lg:order-1 lg:col-span-6 text-center lg:text-left reveal-left">
-                        <div class="inline-flex items-center gap-3 mb-4">
-                            <span class="h-px w-9 bg-burgundy/60"></span>
-                            <span class="font-cinzel text-xs font-semibold uppercase tracking-[0.32em] text-burgundy" x-text="(setting.cover_subtitle || 'The Wedding Of').toUpperCase()"></span>
-                            <span class="h-px w-9 bg-burgundy/60 lg:hidden"></span>
-                        </div>
-
-                        <h2 class="font-display text-4xl sm:text-5xl xl:text-[62px] font-bold leading-[1.1] tracking-[0.03em] mb-4 text-maroon-shimmer py-1">
-                            <span x-text="(setting.couple_display_order === 'groom_first' ? setting.groom_nickname : setting.bride_nickname).toUpperCase()"></span>
-                            <span class="font-script text-gold-muted font-normal px-2 text-5xl sm:text-6xl" style="-webkit-text-fill-color:#C89B4B;">&amp;</span>
-                            <span x-text="(setting.couple_display_order === 'groom_first' ? setting.bride_nickname : setting.groom_nickname).toUpperCase()"></span>
-                        </h2>
-
-                        <p class="font-serif italic text-xl sm:text-2xl text-burgundy/85 font-medium mb-6" x-text="coverDateText"></p>
-
-                        <p class="mx-auto lg:mx-0 max-w-lg text-[15px] leading-relaxed text-espresso/85 mb-8">
-                            Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa, kami mengundang Bapak/Ibu/Saudara/i
-                            <span class="font-bold text-maroon underline decoration-rose/70 underline-offset-4" x-text="displayGuestName"></span>
-                            untuk menghadiri hari bahagia kami.
-                        </p>
-
-                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
-                            <button type="button" @click="scrollToSection('acara')" class="btn-glint inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-gradient-to-r from-maroon-deep via-burgundy to-maroon px-7 py-3 font-cinzel text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-cream shadow-[0_14px_30px_-12px_rgba(74,13,28,0.68)] transition hover:-translate-y-0.5 cursor-pointer">
-                                <span>Lihat Acara</span>
-                                <svg class="w-4 h-4 animate-scroll-cue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-5-5m5 5l5-5"/></svg>
-                            </button>
-
-                            <template x-if="firstEvent">
-                                <a :href="icsDownloadUrl(firstEvent.slug)" class="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-burgundy/50 bg-white/90 px-6 py-3 font-cinzel text-[11px] font-semibold uppercase tracking-[0.16em] text-maroon shadow-xs transition hover:bg-blush/25 hover:-translate-y-0.5">
-                                    <svg class="w-4 h-4 text-burgundy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="17" rx="2"/><path stroke-linecap="round" d="M8 2v4m8-4v4M3 10h18"/></svg>
-                                    <span>Simpan Tanggal</span>
-                                </a>
-                            </template>
-                        </div>
-
-                        <div class="mt-10 pt-6 border-t border-burgundy/20 flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6 text-xs uppercase tracking-[0.22em] text-brown-soft">
-                            <span class="font-bold text-maroon" x-text="shortDateText"></span>
-                            <span class="h-1.5 w-1.5 rounded-full bg-rose"></span>
-                            <span x-text="firstEvent?.venue_name || 'Yogyakarta'"></span>
-                        </div>
-                    </div>
-
-                    <div class="order-1 lg:order-2 lg:col-span-6 flex justify-center reveal-right">
-                        <div class="relative w-full max-w-[360px] sm:max-w-[420px] animate-float">
-                            <!-- Rotating Rose-Gold Mandala -->
-                            <svg class="pointer-events-none absolute -top-12 -right-12 w-48 h-48 text-burgundy/20 animate-mandala-slow" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-                                <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="1" stroke-dasharray="5 7"/>
-                                <circle cx="100" cy="100" r="70" stroke="currentColor" stroke-width="0.9"/>
-                                <path d="M100 10L108 40L100 50L92 40Z M100 190L108 160L100 150L92 160Z M10 100L40 92L50 100L40 108Z M190 100L160 92L150 100L160 108Z" stroke="currentColor" stroke-width="0.9"/>
-                            </svg>
-
-                            <div class="pointer-events-none absolute -inset-3 translate-x-3 translate-y-3 joglo-arch border border-burgundy/40"></div>
-
-                            <div class="pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center">
-                                <div class="rounded-full bg-maroon px-4 py-1.5 border border-janur/80 shadow-lg">
-                                    <span class="font-cinzel text-xs font-semibold tracking-[0.22em] text-gold-cream" x-text="setting.monogram_initials"></span>
-                                </div>
-                            </div>
-
-                            <div class="relative aspect-[3/4] w-full overflow-hidden joglo-arch border-[5px] border-white bg-cream shadow-[0_32px_68px_-26px_rgba(74,13,28,0.45)]">
-                                <img :src="setting.hero_image_url" :alt="'Potret pernikahan ' + setting.couple_names" class="h-full w-full object-cover object-top animate-ken-burns" fetchpriority="high">
-                                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-maroon-deep/75 via-maroon/20 to-transparent"></div>
-                                <div class="absolute inset-x-0 bottom-6 text-center">
-                                    <p class="font-script text-3xl sm:text-4xl text-gold-shimmer drop-shadow-sm" x-text="setting.couple_names"></p>
+        <!-- SHEET 1: HERO EDITORIAL -->
+        <section id="hero" class="sheet-card reveal-scale">
+            <img src="./images/theme-parchment-bg.jpg" alt="" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-85 animate-mist-sheet" aria-hidden="true">
+            <div class="relative z-10 p-6 sm:p-10 md:p-12">
+                <div class="sheet-inner-frame p-6 sm:p-8 md:p-10 bg-white/35 backdrop-blur-[1px]">
+                    <div class="grid items-center gap-8 md:grid-cols-12">
+                        <!-- Portrait Arch -->
+                        <div class="md:col-span-5 flex justify-center">
+                            <div class="relative w-full max-w-[280px] sm:max-w-[310px] animate-float">
+                                <div class="pointer-events-none absolute -inset-2.5 translate-x-2 translate-y-2 joglo-arch border border-burgundy/35"></div>
+                                <div class="relative aspect-[3/4] w-full overflow-hidden joglo-arch border-4 border-white shadow-[0_22px_48px_-20px_rgba(74,13,28,0.45)] bg-cream">
+                                    <img :src="setting.hero_image_url" :alt="'Potret ' + setting.couple_names" class="h-full w-full object-cover object-top animate-ken-burns" fetchpriority="high">
+                                    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-maroon-deep/70 via-maroon/15 to-transparent"></div>
+                                    <p class="absolute inset-x-0 bottom-4 text-center font-script text-2xl text-gold-shimmer" x-text="setting.couple_names"></p>
                                 </div>
                             </div>
                         </div>
+
+                        <!-- Editorial Typography -->
+                        <div class="md:col-span-7 text-center md:text-left">
+                            <p class="font-cinzel text-[11px] font-semibold uppercase tracking-[0.34em] text-burgundy mb-2" x-text="(setting.cover_subtitle || 'The Wedding Of').toUpperCase()"></p>
+                            <h2 class="font-display text-3xl sm:text-5xl font-bold leading-[1.15] text-maroon-shimmer py-1 mb-3">
+                                <span x-text="(setting.couple_display_order === 'groom_first' ? setting.groom_nickname : setting.bride_nickname).toUpperCase()"></span>
+                                <span class="font-script font-normal px-1.5 text-4xl sm:text-5xl" style="-webkit-text-fill-color:#C89B4B;">&amp;</span>
+                                <span x-text="(setting.couple_display_order === 'groom_first' ? setting.bride_nickname : setting.groom_nickname).toUpperCase()"></span>
+                            </h2>
+                            <p class="font-serif italic text-lg sm:text-xl text-burgundy/85 font-semibold mb-4" x-text="coverDateText"></p>
+                            <div class="gold-rule max-w-xs mx-auto md:mx-0 mb-5"></div>
+                            <p class="text-sm sm:text-[15px] leading-relaxed text-espresso/85 mb-7">
+                                Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa, kami mengundang Bapak/Ibu/Saudara/i
+                                <span class="font-bold text-maroon" x-text="displayGuestName"></span>
+                                untuk menghadiri hari bahagia kami.
+                            </p>
+
+                            <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+                                <button type="button" @click="scrollToSection('acara')" class="btn-glint inline-flex min-h-[46px] items-center gap-2 rounded-full bg-gradient-to-r from-maroon-deep via-burgundy to-maroon px-7 py-2.5 font-cinzel text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-cream shadow-lg cursor-pointer">
+                                    <span>Lihat Acara</span>
+                                    <svg class="w-4 h-4 animate-scroll-cue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-5-5m5 5l5-5"/></svg>
+                                </button>
+                                <template x-if="firstEvent">
+                                    <a :href="icsDownloadUrl(firstEvent.slug)" class="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-burgundy/45 bg-white px-6 py-2.5 font-cinzel text-[11px] font-semibold uppercase tracking-[0.16em] text-maroon hover:bg-blush/20">
+                                        <span>Simpan Tanggal</span>
+                                    </a>
+                                </template>
+                            </div>
+
+                            <div class="mt-7 pt-5 border-t border-burgundy/15 flex flex-wrap items-center justify-center md:justify-start gap-3 text-[11px] uppercase tracking-[0.2em] text-brown-soft">
+                                <span class="font-bold text-maroon" x-text="shortDateText"></span>
+                                <span class="h-1.5 w-1.5 rounded-full bg-rose"></span>
+                                <span x-text="firstEvent?.venue_name || 'Yogyakarta'"></span>
+                            </div>
+                        </div>
                     </div>
+                </div>
+            </div>
+
+            <!-- Running Maroon Ribbon inside Hero Bottom Edge -->
+            <div class="relative bg-maroon-deep py-2 border-t border-janur/40 overflow-hidden" aria-hidden="true">
+                <div class="batik-marquee-track text-gold-cream/85 text-[10px] uppercase tracking-[0.34em] font-cinzel">
+                    <template x-for="n in 2" :key="n">
+                        <div class="flex items-center gap-8 pr-8 whitespace-nowrap">
+                            <span>✦ Pawiwahan Agung</span>
+                            <span x-text="setting.couple_names"></span>
+                            <span>❖ Sugeng Rawuh</span>
+                            <span x-text="shortDateText"></span>
+                            <span>✦ Tresna Kasih Abadi</span>
+                            <span>❖ Sakinah Mawaddah Warahmah</span>
+                        </div>
+                    </template>
                 </div>
             </div>
         </section>
 
-        <!-- RUNNING ROYAL MAROON BATIK MARQUEE RIBBON -->
-        <div class="relative overflow-hidden bg-maroon-deep py-2.5 border-y border-janur/40" aria-hidden="true">
-            <div class="batik-marquee-track text-gold-cream/90 text-[11px] uppercase tracking-[0.34em] font-cinzel">
-                <template x-for="n in 2" :key="n">
-                    <div class="flex items-center gap-8 pr-8 whitespace-nowrap">
-                        <span>✦ Pawiwahan Agung</span>
-                        <span x-text="setting.couple_names"></span>
-                        <span>❖ Sugeng Rawuh</span>
-                        <span x-text="shortDateText"></span>
-                        <span>✦ Tresna Kasih Abadi</span>
-                        <span>❖ Sakinah Mawaddah Warahmah</span>
-                    </div>
-                </template>
-            </div>
-        </div>
+        <!-- SHEET 2: SALAM PEMBUKA & KUTIPAN (VELVET MAROON CARD) -->
+        <section class="sheet-velvet-card text-ivory p-8 sm:p-12 md:p-14 text-center reveal-scale">
+            <img src="./images/theme-maroon-velvet.jpg" alt="" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-35" aria-hidden="true">
+            <div class="relative z-10 max-w-2xl mx-auto">
+                <svg class="w-11 h-16 text-gold-cream mx-auto mb-4 animate-gunungan" viewBox="0 0 120 180" fill="none" aria-hidden="true">
+                    <path d="M60 8C48 26 20 62 16 108C14 134 26 154 60 168C94 154 106 134 104 108C100 62 72 26 60 8Z" stroke="currentColor" stroke-width="1.6" fill="rgba(232,197,132,0.08)"/>
+                    <path d="M60 36V154" stroke="currentColor" stroke-width="1.1"/>
+                    <path d="M41 144V119L60 107L79 119V144" stroke="currentColor" stroke-width="1.1"/>
+                    <circle cx="60" cy="48" r="3" fill="currentColor"/>
+                </svg>
 
-        <!-- 3. SALAM PEMBUKA & KUTIPAN — EMBOSSED MAROON VELVET -->
-        <section class="relative surface-velvet text-ivory py-20 lg:py-26 overflow-hidden">
-            <img src="./images/theme-maroon-velvet.jpg" alt="" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-55" aria-hidden="true">
-            <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(216,122,138,0.18)_0%,rgba(52,7,18,0.55)_65%,rgba(32,4,10,0.82)_100%)] animate-pendopo-ray"></div>
+                <h2 x-show="setting.opening_greeting" class="font-serif text-2xl sm:text-4xl font-semibold text-gold-shimmer mb-2 py-0.5" x-text="setting.opening_greeting"></h2>
+                <p x-show="setting.opening_subgreeting" class="font-serif italic text-base sm:text-lg text-blush mb-5" x-text="setting.opening_subgreeting"></p>
+                <p x-show="setting.opening_message" class="text-sm sm:text-[15px] leading-[1.9] text-ivory/90 mb-8" x-text="setting.opening_message"></p>
 
-            <!-- Swaying Gunungan Silhouettes -->
-            <svg class="pointer-events-none hidden sm:block absolute -left-8 bottom-0 w-36 h-52 text-janur/18 animate-wayang-left" viewBox="0 0 120 180" fill="none" aria-hidden="true">
-                <path d="M60 8C48 26 20 62 16 108C14 134 26 154 60 168C94 154 106 134 104 108C100 62 72 26 60 8Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.2"/>
-                <path d="M60 36V154" stroke="currentColor" stroke-width="0.9"/>
-            </svg>
-            <svg class="pointer-events-none hidden sm:block absolute -right-8 bottom-0 w-36 h-52 text-janur/18 animate-wayang-right" viewBox="0 0 120 180" fill="none" aria-hidden="true">
-                <path d="M60 8C48 26 20 62 16 108C14 134 26 154 60 168C94 154 106 134 104 108C100 62 72 26 60 8Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.2"/>
-                <path d="M60 36V154" stroke="currentColor" stroke-width="0.9"/>
-            </svg>
+                <div class="gold-rule-light max-w-xs mx-auto mb-8"></div>
 
-            <!-- Floating Lantern Orbs -->
-            <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-                <template x-for="f in fireflies" :key="'qf-'+f.id">
-                    <span class="firefly-orb" :style="`left:${f.left}; top:${f.top}; width:${f.size}px; height:${f.size}px; animation-duration:${f.duration}; animation-delay:${f.delay};`"></span>
-                </template>
-            </div>
-
-            <div class="relative z-10 mx-auto max-w-3xl px-6 text-center reveal-scale">
-                <div class="relative inline-flex items-center justify-center mb-5">
-                    <div class="absolute w-24 h-24 rounded-full bg-rose/20 blur-xl animate-aura"></div>
-                    <svg class="relative w-14 h-20 text-gold-cream/95 animate-gunungan" viewBox="0 0 120 180" fill="none" aria-hidden="true">
-                        <path d="M60 8C48 26 20 62 16 108C14 134 26 154 60 168C94 154 106 134 104 108C100 62 72 26 60 8Z" stroke="currentColor" stroke-width="1.5" fill="rgba(232,197,132,0.08)"/>
-                        <path d="M60 36V154" stroke="currentColor" stroke-width="1.1"/>
-                        <path d="M41 144V119L60 107L79 119V144" stroke="currentColor" stroke-width="1.1"/>
-                        <circle cx="60" cy="48" r="3" stroke="currentColor" stroke-width="1"/>
-                    </svg>
-                </div>
-
-                <h2 x-show="setting.opening_greeting" class="font-serif text-3xl sm:text-4xl font-semibold text-gold-shimmer tracking-wide mb-2 py-1" x-text="setting.opening_greeting"></h2>
-                <p x-show="setting.opening_subgreeting" class="font-serif italic text-lg text-blush mb-6" x-text="setting.opening_subgreeting"></p>
-                <p x-show="setting.opening_message" class="mx-auto max-w-2xl text-[15px] leading-[1.9] text-ivory/92 mb-10" x-text="setting.opening_message"></p>
-
-                <blockquote x-show="setting.quote_text" class="mx-auto max-w-2xl rounded-3xl border border-janur/35 bg-[#FBF7EE]/10 px-6 py-8 backdrop-blur-sm shadow-2xl">
-                    <p class="font-serif italic text-xl sm:text-2xl leading-relaxed text-gold-cream mb-4" x-text="setting.quote_text"></p>
-                    <cite x-show="setting.quote_source" class="not-italic font-cinzel text-xs font-semibold uppercase tracking-[0.28em] text-blush" x-text="'— ' + setting.quote_source + ' —'"></cite>
+                <blockquote x-show="setting.quote_text" class="rounded-2xl border border-janur/30 bg-white/8 px-6 py-6 backdrop-blur-xs">
+                    <p class="font-serif italic text-lg sm:text-xl leading-relaxed text-gold-cream mb-3" x-text="setting.quote_text"></p>
+                    <cite x-show="setting.quote_source" class="not-italic font-cinzel text-[11px] font-semibold uppercase tracking-[0.26em] text-blush" x-text="'— ' + setting.quote_source + ' —'"></cite>
                 </blockquote>
             </div>
         </section>
 
-        <!-- 4. PROFIL MEMPELAI — IVORY PARCHMENT + BLOOMING FLORALS -->
-        <section id="mempelai" class="relative py-20 lg:py-28 bg-parchment overflow-hidden scroll-mt-16">
-            <img src="./images/theme-parchment-bg.jpg" alt="" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-55" aria-hidden="true">
-            <img src="./images/theme-floral-corner.jpg" alt="" class="pointer-events-none absolute -right-10 -bottom-10 w-56 sm:w-72 opacity-80 blend-parchment animate-floral" aria-hidden="true">
-            <img src="./images/theme-floral-corner.jpg" alt="" class="pointer-events-none absolute -left-10 -bottom-10 w-56 sm:w-72 opacity-80 blend-parchment -scale-x-100 animate-floral-left" aria-hidden="true">
+        <!-- SHEET 3: PROFIL KEDUA MEMPELAI -->
+        <section id="mempelai" class="sheet-card reveal">
+            <img src="./images/theme-parchment-bg.jpg" alt="" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-70 animate-mist-sheet" aria-hidden="true">
+            <!-- Subtle botanical corner accents tucked safely away from text -->
+            <img src="./images/theme-floral-corner.jpg" alt="" class="pointer-events-none absolute right-0 bottom-0 w-36 sm:w-44 opacity-55 blend-parchment animate-floral" aria-hidden="true">
+            <img src="./images/theme-floral-corner.jpg" alt="" class="pointer-events-none absolute left-0 bottom-0 w-36 sm:w-44 opacity-55 blend-parchment -scale-x-100 animate-floral-left" aria-hidden="true">
 
-            <div class="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-                    <p class="font-cinzel text-xs font-semibold uppercase tracking-[0.32em] text-burgundy mb-2">Assalamu’alaikum • Sugeng Rawuh</p>
-                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-maroon-shimmer mb-4 py-1">Mempelai</h2>
+            <div class="relative z-10 p-6 sm:p-10 md:p-12">
+                <div class="text-center max-w-xl mx-auto mb-10">
+                    <p class="font-cinzel text-[11px] font-semibold uppercase tracking-[0.32em] text-burgundy mb-1.5">Assalamu’alaikum • Sugeng Rawuh</p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-maroon-shimmer py-1 mb-3">Mempelai</h2>
                     <div class="gold-rule max-w-xs mx-auto"></div>
                 </div>
 
-                <div class="grid items-stretch gap-10 lg:grid-cols-11 lg:gap-6">
+                <div class="grid items-stretch gap-6 md:grid-cols-11 md:gap-4">
                     <template x-for="(profile, idx) in orderedProfiles" :key="profile.role">
                         <div class="contents">
                             <template x-if="idx === 1">
-                                <div class="lg:col-span-1 flex items-center justify-center reveal-scale" aria-hidden="true">
-                                    <div class="flex lg:flex-col items-center gap-4">
-                                        <span class="h-px w-14 lg:h-16 lg:w-px bg-burgundy/40"></span>
-                                        <span class="font-script text-6xl text-gold-muted leading-none animate-float-delayed">&amp;</span>
-                                        <span class="h-px w-14 lg:h-16 lg:w-px bg-burgundy/40"></span>
-                                    </div>
+                                <div class="md:col-span-1 flex items-center justify-center py-2" aria-hidden="true">
+                                    <span class="font-script text-5xl sm:text-6xl text-gold-muted">&amp;</span>
                                 </div>
                             </template>
 
-                            <article class="lg:col-span-5 pendopo-card rounded-3xl p-7 sm:p-9 text-center flex flex-col items-center justify-between relative overflow-hidden" :class="idx === 0 ? 'reveal-left' : 'reveal-right'">
-                                <svg class="pointer-events-none absolute top-4 left-4 w-8 h-8 text-burgundy/35" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M2 38V10C2 5.6 5.6 2 10 2H38" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="2" fill="currentColor" fill-opacity="0.7"/></svg>
-                                <svg class="pointer-events-none absolute top-4 right-4 w-8 h-8 text-burgundy/35 rotate-90" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M2 38V10C2 5.6 5.6 2 10 2H38" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="2" fill="currentColor" fill-opacity="0.7"/></svg>
-
-                                <div class="w-full flex flex-col items-center">
-                                    <p class="font-cinzel text-[11px] font-semibold uppercase tracking-[0.28em] text-burgundy/80 mb-5" x-text="profile.role"></p>
-                                    <div class="relative mb-7">
-                                        <svg class="pointer-events-none absolute -inset-6 w-[calc(100%+48px)] h-[calc(100%+48px)] text-rose/28" :class="idx === 0 ? 'animate-mandala-slow' : 'animate-mandala-reverse'" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-                                            <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 6"/>
-                                            <circle cx="100" cy="100" r="76" stroke="currentColor" stroke-width="0.6"/>
-                                        </svg>
-                                        <div class="pointer-events-none absolute -inset-2 joglo-arch border border-burgundy/40"></div>
-                                        <div class="relative w-52 h-64 sm:w-56 sm:h-72 overflow-hidden joglo-arch bg-cream shadow-lg border-4 border-white">
+                            <article class="md:col-span-5 pendopo-card rounded-2xl p-6 sm:p-7 text-center flex flex-col items-center justify-between">
+                                <div class="flex flex-col items-center w-full">
+                                    <p class="font-cinzel text-[10px] font-semibold uppercase tracking-[0.26em] text-burgundy/80 mb-4" x-text="profile.role"></p>
+                                    <div class="relative mb-5">
+                                        <div class="pointer-events-none absolute -inset-2 joglo-arch border border-burgundy/35"></div>
+                                        <div class="relative w-44 h-56 sm:w-48 sm:h-60 overflow-hidden joglo-arch border-4 border-white shadow-md bg-cream">
                                             <img :src="profile.photo" :alt="profile.full_name" class="h-full w-full object-cover object-top transition duration-700 hover:scale-105" loading="lazy">
                                         </div>
                                     </div>
-                                    <h3 class="font-display text-3xl sm:text-[36px] font-bold text-maroon leading-tight mb-1" x-text="profile.nickname.toUpperCase()"></h3>
-                                    <p class="font-serif text-2xl font-semibold text-espresso leading-snug mb-3">
-                                        <span x-text="profile.full_name"></span><template x-if="profile.title"><span class="text-xl font-medium" x-text="', ' + profile.title"></span></template>
+                                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-maroon leading-tight mb-1" x-text="profile.nickname.toUpperCase()"></h3>
+                                    <p class="font-serif text-xl font-semibold text-espresso leading-snug mb-3">
+                                        <span x-text="profile.full_name"></span><template x-if="profile.title"><span class="text-lg font-medium" x-text="', ' + profile.title"></span></template>
                                     </p>
-                                    <div class="gold-rule w-24 mb-4"></div>
-                                    <p class="text-xs font-medium uppercase tracking-[0.14em] text-brown-soft mb-1" x-text="profile.child_order || 'Buah hati dari'"></p>
-                                    <p class="text-[15px] font-medium text-espresso/90 leading-relaxed mb-4">
+                                    <div class="gold-rule w-20 mb-3"></div>
+                                    <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-brown-soft mb-1" x-text="profile.child_order || 'Buah hati dari'"></p>
+                                    <p class="text-sm font-medium text-espresso/90 leading-relaxed mb-3">
                                         <span x-text="profile.father"></span><br>
                                         <span class="text-rose">&amp;</span> <span x-text="profile.mother"></span>
                                     </p>
-                                    <p x-show="profile.bio" class="text-sm leading-relaxed text-espresso/75 max-w-xs mb-5" x-text="profile.bio"></p>
+                                    <p x-show="profile.bio" class="text-xs leading-relaxed text-espresso/75 max-w-xs mb-4" x-text="profile.bio"></p>
                                 </div>
 
                                 <template x-if="profile.instagram">
-                                    <a :href="profile.instagram" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-burgundy/40 bg-white px-4 py-2 text-xs font-semibold text-maroon transition hover:bg-blush/25 hover:-translate-y-0.5">
-                                        <svg class="w-4 h-4 text-burgundy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                                    <a :href="profile.instagram" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-burgundy/35 bg-white px-4 py-1.5 text-xs font-semibold text-maroon hover:bg-blush/20">
+                                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
                                         <span x-text="profile.instagram_handle"></span>
                                     </a>
                                 </template>
@@ -404,88 +352,73 @@
             </div>
         </section>
 
-        <!-- 5. COUNTDOWN TIMER — ROYAL MAROON VELVET -->
-        <section class="relative surface-velvet text-ivory py-18 lg:py-22 overflow-hidden">
-            <img src="./images/theme-maroon-velvet.jpg" alt="" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-50" aria-hidden="true">
-            <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-                <template x-for="f in fireflies.slice(0,8)" :key="'cf-'+f.id">
-                    <span class="firefly-orb" :style="`left:${f.left}; top:${f.top}; width:${f.size}px; height:${f.size}px; animation-duration:${f.duration}; animation-delay:${f.delay};`"></span>
-                </template>
-            </div>
-
-            <div class="relative z-10 mx-auto max-w-4xl px-5 sm:px-8 text-center reveal-scale">
-                <p class="font-cinzel text-xs font-semibold uppercase tracking-[0.32em] text-blush mb-2" x-text="countdownLabel"></p>
-                <h2 class="font-display text-3xl sm:text-4xl font-bold text-gold-shimmer mb-9 py-1">Menuju Hari Bahagia</h2>
+        <!-- SHEET 4: COUNTDOWN TIMER (VELVET MAROON CARD) -->
+        <section class="sheet-velvet-card text-ivory p-8 sm:p-11 text-center reveal-scale">
+            <img src="./images/theme-maroon-velvet.jpg" alt="" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-35" aria-hidden="true">
+            <div class="relative z-10 max-w-2xl mx-auto">
+                <p class="font-cinzel text-[11px] font-semibold uppercase tracking-[0.32em] text-blush mb-1.5" x-text="countdownLabel"></p>
+                <h2 class="font-display text-2xl sm:text-4xl font-bold text-gold-shimmer mb-7 py-0.5">Menuju Hari Bahagia</h2>
 
                 <template x-if="countdownMode === 'counting'">
-                    <div class="grid grid-cols-4 gap-3 sm:gap-5 max-w-2xl mx-auto" aria-live="polite">
-                        <div class="countdown-box rounded-2xl py-5 px-2 sm:py-7 sm:px-4 backdrop-blur-xs">
-                            <div class="font-display text-3xl sm:text-5xl font-bold text-gold-cream tabular-nums" x-text="days">00</div>
-                            <div class="mt-1 font-cinzel text-[10px] sm:text-xs uppercase tracking-[0.22em] text-blush">Hari</div>
+                    <div class="grid grid-cols-4 gap-2.5 sm:gap-4" aria-live="polite">
+                        <div class="countdown-box rounded-2xl py-4 sm:py-6 px-2">
+                            <div class="font-display text-2xl sm:text-4xl font-bold text-gold-cream tabular-nums" x-text="days">00</div>
+                            <div class="mt-1 font-cinzel text-[9px] sm:text-[11px] uppercase tracking-[0.2em] text-blush">Hari</div>
                         </div>
-                        <div class="countdown-box rounded-2xl py-5 px-2 sm:py-7 sm:px-4 backdrop-blur-xs">
-                            <div class="font-display text-3xl sm:text-5xl font-bold text-gold-cream tabular-nums" x-text="hours">00</div>
-                            <div class="mt-1 font-cinzel text-[10px] sm:text-xs uppercase tracking-[0.22em] text-blush">Jam</div>
+                        <div class="countdown-box rounded-2xl py-4 sm:py-6 px-2">
+                            <div class="font-display text-2xl sm:text-4xl font-bold text-gold-cream tabular-nums" x-text="hours">00</div>
+                            <div class="mt-1 font-cinzel text-[9px] sm:text-[11px] uppercase tracking-[0.2em] text-blush">Jam</div>
                         </div>
-                        <div class="countdown-box rounded-2xl py-5 px-2 sm:py-7 sm:px-4 backdrop-blur-xs">
-                            <div class="font-display text-3xl sm:text-5xl font-bold text-gold-cream tabular-nums" x-text="minutes">00</div>
-                            <div class="mt-1 font-cinzel text-[10px] sm:text-xs uppercase tracking-[0.22em] text-blush">Menit</div>
+                        <div class="countdown-box rounded-2xl py-4 sm:py-6 px-2">
+                            <div class="font-display text-2xl sm:text-4xl font-bold text-gold-cream tabular-nums" x-text="minutes">00</div>
+                            <div class="mt-1 font-cinzel text-[9px] sm:text-[11px] uppercase tracking-[0.2em] text-blush">Menit</div>
                         </div>
-                        <div class="countdown-box rounded-2xl py-5 px-2 sm:py-7 sm:px-4 backdrop-blur-xs">
-                            <div class="font-display text-3xl sm:text-5xl font-bold text-gold-cream tabular-nums" x-text="seconds">00</div>
-                            <div class="mt-1 font-cinzel text-[10px] sm:text-xs uppercase tracking-[0.22em] text-blush">Detik</div>
+                        <div class="countdown-box rounded-2xl py-4 sm:py-6 px-2">
+                            <div class="font-display text-2xl sm:text-4xl font-bold text-gold-cream tabular-nums" x-text="seconds">00</div>
+                            <div class="mt-1 font-cinzel text-[9px] sm:text-[11px] uppercase tracking-[0.2em] text-blush">Detik</div>
                         </div>
                     </div>
                 </template>
-
                 <template x-if="countdownMode === 'today'">
-                    <div class="mx-auto max-w-xl rounded-2xl border border-janur/45 bg-ivory/10 px-6 py-7">
-                        <p class="font-serif text-2xl sm:text-3xl text-gold-cream mb-2">Alhamdulillah, Hari Bahagia Telah Tiba</p>
-                        <p class="text-sm text-ivory/85">Kami menantikan kehadiran dan doa restu Bapak/Ibu/Saudara/i di pendopo acara.</p>
-                    </div>
+                    <div class="rounded-2xl border border-janur/40 bg-white/10 px-6 py-6"><p class="font-serif text-2xl text-gold-cream">Alhamdulillah, Hari Bahagia Telah Tiba</p></div>
                 </template>
-
                 <template x-if="countdownMode === 'passed'">
-                    <div class="mx-auto max-w-xl rounded-2xl border border-janur/45 bg-ivory/10 px-6 py-7">
-                        <p class="font-serif text-2xl sm:text-3xl text-gold-cream mb-2">Matur Nuwun atas Doa &amp; Kehadiran Anda</p>
-                        <p class="text-sm text-ivory/85">Rangkaian acara pernikahan telah berlangsung dengan penuh khidmat dan kebahagiaan.</p>
-                    </div>
+                    <div class="rounded-2xl border border-janur/40 bg-white/10 px-6 py-6"><p class="font-serif text-2xl text-gold-cream">Matur Nuwun atas Doa &amp; Kehadiran Anda</p></div>
                 </template>
 
-                <p class="mt-7 text-xs tracking-[0.16em] text-ivory/80" x-text="coverDateText + ' • ' + primaryTimeText"></p>
+                <p class="mt-6 text-xs tracking-[0.14em] text-ivory/80" x-text="coverDateText + ' • ' + primaryTimeText"></p>
             </div>
         </section>
 
-        <!-- 6. KISAH CINTA -->
-        <section x-show="setting.show_love_story && stories.length > 0" id="kisah" class="relative py-20 lg:py-28 bg-cream/85 overflow-hidden scroll-mt-16">
-            <img src="./images/theme-parchment-bg.jpg" alt="" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-40" aria-hidden="true">
-
-            <div class="relative z-10 mx-auto max-w-5xl px-5 sm:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-                    <p class="font-cinzel text-xs font-semibold uppercase tracking-[0.32em] text-burgundy mb-2">Perjalanan Kami</p>
-                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-maroon-shimmer mb-4 py-1">Kisah Cinta</h2>
+        <!-- SHEET 5: KISAH CINTA -->
+        <section x-cloak x-show="setting.show_love_story && stories.length > 0" id="kisah" class="sheet-card reveal">
+            <img src="./images/theme-parchment-bg.jpg" alt="" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-55" aria-hidden="true">
+            <div class="relative z-10 p-6 sm:p-10 md:p-12">
+                <div class="text-center max-w-xl mx-auto mb-12">
+                    <p class="font-cinzel text-[11px] font-semibold uppercase tracking-[0.32em] text-burgundy mb-1.5">Perjalanan Kami</p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-maroon-shimmer py-1 mb-3">Kisah Cinta</h2>
                     <div class="gold-rule max-w-xs mx-auto"></div>
                 </div>
 
                 <div class="relative">
-                    <div class="pointer-events-none absolute left-5 md:left-1/2 top-2 bottom-2 w-[2px] md:-translate-x-1/2 bg-gradient-to-b from-transparent via-burgundy/65 to-transparent"></div>
-                    <div class="space-y-12">
+                    <div class="pointer-events-none absolute left-4 md:left-1/2 top-2 bottom-2 w-[2px] md:-translate-x-1/2 bg-gradient-to-b from-transparent via-burgundy/55 to-transparent"></div>
+                    <div class="space-y-8 sm:space-y-10">
                         <template x-for="(story, idx) in stories" :key="story.id">
-                            <article class="relative grid md:grid-cols-2 gap-6 md:gap-10 items-center" :class="idx % 2 === 0 ? 'reveal-left' : 'reveal-right'">
-                                <span class="timeline-node-ping pointer-events-none absolute left-5 md:left-1/2 top-6 -translate-x-1/2 flex h-4 w-4 items-center justify-center rounded-full border-2 border-burgundy bg-ivory shadow-sm z-10">
+                            <article class="relative grid md:grid-cols-2 gap-4 md:gap-8 items-center">
+                                <span class="timeline-node-ping pointer-events-none absolute left-4 md:left-1/2 top-5 -translate-x-1/2 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-burgundy bg-parchment z-10">
                                     <span class="h-1.5 w-1.5 rounded-full bg-rose"></span>
                                 </span>
-                                <div class="pl-12 md:pl-0" :class="idx % 2 === 0 ? 'md:pr-8 md:text-right' : 'md:order-2 md:pl-8 md:text-left'">
-                                    <div class="pendopo-card rounded-2xl p-6 sm:p-7">
-                                        <span class="inline-block rounded-full bg-blush/30 border border-burgundy/25 px-3.5 py-1 font-cinzel text-[10px] font-semibold uppercase tracking-[0.18em] text-maroon mb-3" x-text="story.period_label"></span>
-                                        <h3 class="font-serif text-2xl sm:text-[26px] font-bold text-maroon leading-snug mb-2.5" x-text="story.title"></h3>
-                                        <p class="text-sm leading-[1.82] text-espresso/80" x-text="story.story"></p>
+                                <div class="pl-10 md:pl-0" :class="idx % 2 === 0 ? 'md:pr-6 md:text-right' : 'md:order-2 md:pl-6 md:text-left'">
+                                    <div class="pendopo-card rounded-2xl p-5 sm:p-6">
+                                        <span class="inline-block rounded-full bg-blush/30 border border-burgundy/25 px-3 py-0.5 font-cinzel text-[10px] font-semibold uppercase tracking-[0.16em] text-maroon mb-2" x-text="story.period_label"></span>
+                                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-maroon leading-snug mb-2" x-text="story.title"></h3>
+                                        <p class="text-xs sm:text-sm leading-relaxed text-espresso/80" x-text="story.story"></p>
                                     </div>
                                 </div>
-                                <div class="pl-12 md:pl-0" :class="idx % 2 === 0 ? 'md:pl-8' : 'md:order-1 md:pr-8'">
+                                <div class="pl-10 md:pl-0" :class="idx % 2 === 0 ? 'md:pl-6' : 'md:order-1 md:pr-6'">
                                     <template x-if="story.image_url">
-                                        <div class="overflow-hidden rounded-2xl border-2 border-white bg-white shadow-lg aspect-[4/3]">
-                                            <img :src="story.image_url" :alt="story.title" class="h-full w-full object-cover transition duration-700 hover:scale-[1.06]" loading="lazy">
+                                        <div class="overflow-hidden rounded-2xl border-2 border-white shadow-md aspect-[4/3] bg-cream">
+                                            <img :src="story.image_url" :alt="story.title" class="h-full w-full object-cover transition duration-700 hover:scale-105" loading="lazy">
                                         </div>
                                     </template>
                                 </div>
@@ -496,55 +429,39 @@
             </div>
         </section>
 
-        <!-- 7. RANGKAIAN ACARA — JOGLO PENDOPO & TREES -->
-        <section id="acara" class="relative py-20 lg:py-28 bg-parchment overflow-hidden scroll-mt-16">
-            <img src="./images/theme-parchment-bg.jpg" alt="" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-80" aria-hidden="true">
-            <img src="./images/theme-tree-flora-left.jpg" alt="" class="pointer-events-none hidden md:block absolute -left-10 bottom-0 w-56 opacity-45 blend-parchment animate-tree-left" aria-hidden="true">
-            <img src="./images/theme-tree-flora-left.jpg" alt="" class="pointer-events-none hidden md:block absolute -right-10 bottom-0 w-56 opacity-45 blend-parchment animate-tree-right" aria-hidden="true">
-
-            <div class="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
-                    <img src="./images/theme-joglo-house.jpg" alt="" class="w-40 sm:w-48 mx-auto mb-2 blend-parchment opacity-90" aria-hidden="true">
-                    <p class="font-cinzel text-xs font-semibold uppercase tracking-[0.32em] text-burgundy mb-2">Waktu &amp; Tempat</p>
-                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-maroon-shimmer mb-4 py-1">Rangkaian Acara</h2>
-                    <div class="gold-rule max-w-xs mx-auto mb-5"></div>
-                    <p class="text-[15px] text-espresso/80 leading-relaxed">
-                        Dengan segala kerendahan hati, kami mengharapkan kehadiran Bapak/Ibu/Saudara/i pada rangkaian prosesi berikut.
-                    </p>
+        <!-- SHEET 6: RANGKAIAN ACARA -->
+        <section id="acara" class="sheet-card reveal">
+            <img src="./images/theme-parchment-bg.jpg" alt="" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-75 animate-mist-sheet" aria-hidden="true">
+            <div class="relative z-10 p-6 sm:p-10 md:p-12">
+                <div class="text-center max-w-xl mx-auto mb-10">
+                    <img src="./images/theme-joglo-house.jpg" alt="" class="w-36 sm:w-44 mx-auto mb-1 blend-parchment opacity-90" aria-hidden="true">
+                    <p class="font-cinzel text-[11px] font-semibold uppercase tracking-[0.32em] text-burgundy mb-1.5">Waktu &amp; Tempat</p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-maroon-shimmer py-1 mb-3">Rangkaian Acara</h2>
+                    <div class="gold-rule max-w-xs mx-auto mb-3"></div>
+                    <p class="text-sm text-espresso/80">Dengan segala kerendahan hati, kami mengharapkan kehadiran Bapak/Ibu/Saudara/i pada rangkaian prosesi berikut.</p>
                 </div>
 
-                <div class="grid gap-7" :class="events.length >= 3 ? 'lg:grid-cols-3' : (events.length === 2 ? 'md:grid-cols-2 max-w-4xl mx-auto' : 'max-w-xl mx-auto')">
-                    <template x-for="(ev, idx) in events" :key="ev.id">
-                        <article class="pendopo-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between text-center relative overflow-hidden reveal" :class="idx === 1 ? 'delay-100' : (idx === 2 ? 'delay-200' : '')">
-                            <div class="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-maroon via-rose to-maroon"></div>
+                <div class="grid gap-5 items-stretch" :class="events.length >= 3 ? 'md:grid-cols-3' : (events.length === 2 ? 'md:grid-cols-2 max-w-2xl mx-auto' : 'max-w-md mx-auto')">
+                    <template x-for="ev in events" :key="ev.id">
+                        <article class="pendopo-card rounded-2xl p-6 flex flex-col justify-between text-center relative overflow-hidden">
+                            <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-maroon via-rose to-maroon"></div>
                             <div>
-                                <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-burgundy/35 bg-parchment text-burgundy shadow-inner animate-float-delayed">
-                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="17" rx="2"/><path stroke-linecap="round" d="M8 2v4m8-4v4M3 10h18"/></svg>
+                                <div class="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-full border border-burgundy/30 bg-parchment text-burgundy">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="17" rx="2"/><path stroke-linecap="round" d="M8 2v4m8-4v4M3 10h18"/></svg>
                                 </div>
-                                <h3 class="font-display text-2xl font-bold text-maroon leading-tight mb-3" x-text="ev.title"></h3>
-                                <div class="gold-rule w-20 mx-auto mb-5"></div>
-                                <p class="font-serif text-lg font-semibold text-burgundy mb-1" x-text="ev.date_label"></p>
-                                <p class="inline-flex items-center gap-1.5 rounded-full bg-blush/25 px-4 py-1 text-xs font-semibold tracking-[0.08em] text-maroon mb-5 border border-burgundy/20">
-                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
-                                    <span x-text="ev.time_range"></span>
-                                </p>
-                                <h4 class="text-[15px] font-bold text-espresso mb-1.5" x-text="ev.venue_name"></h4>
-                                <p class="text-sm leading-relaxed text-espresso/75 mb-4" x-text="ev.address"></p>
-                                <p x-show="ev.description" class="text-xs leading-relaxed text-brown-soft italic mb-6" x-text="ev.description"></p>
+                                <h3 class="font-display text-xl font-bold text-maroon leading-snug mb-2" x-text="ev.title"></h3>
+                                <div class="gold-rule w-16 mx-auto mb-4"></div>
+                                <p class="font-serif text-base font-bold text-burgundy mb-1" x-text="ev.date_label"></p>
+                                <p class="inline-flex items-center gap-1 rounded-full bg-blush/25 px-3 py-0.5 text-[11px] font-semibold text-maroon mb-4 border border-burgundy/20" x-text="ev.time_range"></p>
+                                <p class="text-sm font-bold text-espresso mb-1" x-text="ev.venue_name"></p>
+                                <p class="text-xs leading-relaxed text-espresso/75 mb-3" x-text="ev.address"></p>
+                                <p x-show="ev.description" class="text-[11px] italic text-brown-soft mb-5" x-text="ev.description"></p>
                             </div>
-
-                            <div class="flex flex-col gap-2.5 pt-4 border-t border-burgundy/15">
-                                <a x-show="ev.safe_maps_url" :href="ev.safe_maps_url" target="_blank" rel="noopener noreferrer" class="btn-glint inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-maroon-deep via-burgundy to-maroon px-5 py-2.5 font-cinzel text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-cream transition hover:opacity-95">
-                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-5.686-7-11a7 7 0 1114 0c0 5.314-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-                                    <span>Buka Google Maps</span>
-                                </a>
-                                <div class="grid grid-cols-2 gap-2">
-                                    <a x-show="ev.google_calendar_url" :href="ev.google_calendar_url" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full border border-burgundy/40 bg-white px-3 py-2 text-[11px] font-semibold text-maroon transition hover:bg-blush/25">
-                                        <span>+ Google Cal</span>
-                                    </a>
-                                    <a :href="icsDownloadUrl(ev.slug)" class="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full border border-gold-muted/55 bg-parchment px-3 py-2 text-[11px] font-semibold text-maroon transition hover:bg-gold-cream/60">
-                                        <span>Unduh .ics</span>
-                                    </a>
+                            <div class="space-y-2 pt-3 border-t border-burgundy/15">
+                                <a x-show="ev.safe_maps_url" :href="ev.safe_maps_url" target="_blank" rel="noopener noreferrer" class="btn-glint inline-flex min-h-[40px] w-full items-center justify-center rounded-full bg-gradient-to-r from-maroon-deep via-burgundy to-maroon px-4 py-2 font-cinzel text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-cream">Google Maps</a>
+                                <div class="grid grid-cols-2 gap-1.5">
+                                    <a x-show="ev.google_calendar_url" :href="ev.google_calendar_url" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[36px] items-center justify-center rounded-full border border-burgundy/35 bg-white text-[10px] font-semibold text-maroon hover:bg-blush/20">+ Calendar</a>
+                                    <a :href="icsDownloadUrl(ev.slug)" class="inline-flex min-h-[36px] items-center justify-center rounded-full border border-gold-muted/50 bg-parchment text-[10px] font-semibold text-maroon hover:bg-gold-cream/60">Unduh .ics</a>
                                 </div>
                             </div>
                         </article>
@@ -553,47 +470,31 @@
             </div>
         </section>
 
-        <!-- REVERSE MARQUEE RIBBON -->
-        <div class="relative overflow-hidden bg-maroon py-2 border-y border-janur/35" aria-hidden="true">
-            <div class="batik-marquee-track-reverse text-blush/90 text-[10px] uppercase tracking-[0.38em] font-cinzel">
-                <template x-for="n in 2" :key="n">
-                    <div class="flex items-center gap-8 pr-8 whitespace-nowrap">
-                        <span>❖ Galeri Momen</span>
-                        <span>✦ Batik Kawung &amp; Melati</span>
-                        <span>❖ Doa Restu</span>
-                        <span>✦ Matur Nuwun</span>
-                        <span>❖ Yogyakarta Hadiningrat</span>
-                    </div>
-                </template>
-            </div>
-        </div>
-
-        <!-- 8. GALERI & LIGHTBOX -->
-        <section x-show="(setting.show_gallery && gallery.length > 0) || (setting.show_video && setting.youtube_embed_url)" id="galeri" class="relative py-20 lg:py-28 bg-cream/75 overflow-hidden scroll-mt-16">
-            <div class="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
-                    <p class="font-cinzel text-xs font-semibold uppercase tracking-[0.32em] text-burgundy mb-2">Potret Kebersamaan</p>
-                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-maroon-shimmer mb-4 py-1">Galeri Momen</h2>
-                    <div class="gold-rule max-w-xs mx-auto mb-4"></div>
-                    <p class="text-sm text-espresso/75">Ketuk foto untuk memperbesar dan menikmati setiap bingkai cerita kami.</p>
+        <!-- SHEET 7: GALERI MOMEN (CLEAN UNIFORM GRID) -->
+        <section x-cloak x-show="(setting.show_gallery && gallery.length > 0) || (setting.show_video && setting.youtube_embed_url)" id="galeri" class="sheet-card reveal">
+            <img src="./images/theme-parchment-bg.jpg" alt="" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-50" aria-hidden="true">
+            <div class="relative z-10 p-6 sm:p-10 md:p-12">
+                <div class="text-center max-w-xl mx-auto mb-10">
+                    <p class="font-cinzel text-[11px] font-semibold uppercase tracking-[0.32em] text-burgundy mb-1.5">Potret Kebersamaan</p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-maroon-shimmer py-1 mb-3">Galeri Momen</h2>
+                    <div class="gold-rule max-w-xs mx-auto mb-3"></div>
+                    <p class="text-xs sm:text-sm text-espresso/75">Ketuk foto untuk memperbesar setiap bingkai kebahagiaan kami.</p>
                 </div>
 
-                <div x-show="setting.show_gallery && gallery.length > 0" class="columns-2 md:columns-3 gap-4 sm:gap-5 space-y-4 sm:space-y-5">
+                <div x-show="setting.show_gallery && gallery.length > 0" class="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-5">
                     <template x-for="(item, idx) in gallery" :key="item.id">
-                        <button type="button" @click="openLightbox(idx)" class="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border-2 border-white bg-white text-left shadow-md transition duration-500 hover:shadow-xl hover:-translate-y-1 cursor-pointer reveal-scale">
-                            <img :src="item.src" :alt="item.title || ('Foto ' + setting.couple_names)" class="w-full h-auto object-cover transition duration-700 ease-out group-hover:scale-[1.06]" loading="lazy">
+                        <button type="button" @click="openLightbox(idx)" class="group relative aspect-[3/4] overflow-hidden rounded-2xl border-2 border-white bg-cream shadow-md transition duration-500 hover:shadow-xl hover:-translate-y-1 cursor-pointer">
+                            <img :src="item.src" :alt="item.title || ('Foto ' + setting.couple_names)" class="w-full h-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
                             <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-maroon-deep/75 via-transparent to-transparent opacity-0 transition duration-300 group-hover:opacity-100"></div>
-                            <div x-show="item.title" class="pointer-events-none absolute inset-x-0 bottom-0 p-4 translate-y-2 opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                                <p class="font-serif text-lg text-gold-cream leading-tight" x-text="item.title"></p>
-                            </div>
+                            <p x-show="item.title" class="pointer-events-none absolute inset-x-0 bottom-0 p-3 text-left font-serif text-sm sm:text-base text-gold-cream opacity-0 translate-y-1 transition duration-300 group-hover:opacity-100 group-hover:translate-y-0" x-text="item.title"></p>
                         </button>
                     </template>
                 </div>
 
                 <template x-if="setting.show_video && setting.youtube_embed_url">
-                    <div class="mt-14 max-w-3xl mx-auto reveal-scale">
-                        <div class="overflow-hidden rounded-3xl border border-janur/50 bg-maroon shadow-xl p-2 sm:p-3">
-                            <div class="relative aspect-video w-full overflow-hidden rounded-2xl bg-maroon-deep">
+                    <div class="mt-10 max-w-2xl mx-auto">
+                        <div class="overflow-hidden rounded-2xl border border-janur/50 bg-maroon p-2 shadow-xl">
+                            <div class="relative aspect-video w-full overflow-hidden rounded-xl bg-maroon-deep">
                                 <iframe :src="setting.youtube_embed_url" :title="'Video ' + setting.couple_names" class="h-full w-full" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                             </div>
                         </div>
@@ -602,173 +503,146 @@
             </div>
         </section>
 
-        <!-- 9. PANDUAN KEHADIRAN & DRESS CODE (x-cloak toggleable from Admin) -->
-        <section x-cloak x-show="setting.show_dress_code" id="panduan" class="relative py-20 lg:py-24 bg-parchment overflow-hidden">
-            <img src="./images/theme-parchment-bg.jpg" alt="" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-50" aria-hidden="true">
-
-            <div class="relative z-10 mx-auto max-w-5xl px-5 sm:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
-                    <p class="font-cinzel text-xs font-semibold uppercase tracking-[0.32em] text-burgundy mb-2">Informasi Tambahan</p>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-maroon-shimmer mb-4 py-1" x-text="setting.dresscode_title || 'Panduan Busana & Kehadiran'"></h2>
+        <!-- SHEET 8: PANDUAN & DRESS CODE (x-cloak toggleable from Admin) -->
+        <section x-cloak x-show="setting.show_dress_code" id="panduan" class="sheet-card reveal">
+            <img src="./images/theme-parchment-bg.jpg" alt="" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-55" aria-hidden="true">
+            <div class="relative z-10 p-6 sm:p-10 md:p-12">
+                <div class="text-center max-w-xl mx-auto mb-10">
+                    <p class="font-cinzel text-[11px] font-semibold uppercase tracking-[0.32em] text-burgundy mb-1.5">Informasi Tambahan</p>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-maroon-shimmer py-1 mb-3" x-text="setting.dresscode_title || 'Panduan Busana & Kehadiran'"></h2>
                     <div class="gold-rule max-w-xs mx-auto"></div>
                 </div>
 
-                <div class="grid gap-6 md:grid-cols-2">
-                    <article class="pendopo-card rounded-3xl p-7 sm:p-8 reveal-left">
-                        <h3 class="font-serif text-2xl font-bold text-maroon mb-3">Palet Busana Disarankan</h3>
-                        <p x-show="setting.dresscode_description" class="text-sm leading-relaxed text-espresso/80 mb-6" x-text="setting.dresscode_description"></p>
-                        <div class="grid grid-cols-3 gap-4">
+                <div class="grid gap-5 md:grid-cols-2">
+                    <article class="pendopo-card rounded-2xl p-6">
+                        <h3 class="font-serif text-2xl font-bold text-maroon mb-2.5">Palet Busana Disarankan</h3>
+                        <p x-show="setting.dresscode_description" class="text-xs sm:text-sm leading-relaxed text-espresso/80 mb-5" x-text="setting.dresscode_description"></p>
+                        <div class="grid grid-cols-3 gap-3.5">
                             <template x-for="swatch in (setting.dresscode_swatches || [])" :key="swatch.label + swatch.hex">
-                                <div class="group flex flex-col items-center text-center gap-2">
-                                    <span class="h-12 w-12 rounded-full border border-espresso/20 shadow-inner transition duration-300 group-hover:scale-110 group-hover:shadow-md" :style="'background-color: ' + swatch.hex" aria-hidden="true"></span>
+                                <div class="flex flex-col items-center text-center gap-1.5">
+                                    <span class="h-11 w-11 rounded-full border border-espresso/20 shadow-inner" :style="'background-color: ' + swatch.hex" aria-hidden="true"></span>
                                     <span class="text-[11px] font-medium text-espresso/85 leading-tight" x-text="swatch.label"></span>
                                 </div>
                             </template>
                         </div>
                     </article>
 
-                    <article class="pendopo-card-cream rounded-3xl p-7 sm:p-8 space-y-5 reveal-right">
+                    <article class="pendopo-card-cream rounded-2xl p-6 space-y-4">
                         <div x-show="(setting.guest_notes || []).length > 0">
-                            <h3 class="font-serif text-2xl font-bold text-maroon mb-3">Catatan Kenyamanan</h3>
-                            <ul class="space-y-2.5 text-sm text-espresso/85">
+                            <h3 class="font-serif text-2xl font-bold text-maroon mb-2.5">Catatan Kenyamanan</h3>
+                            <ul class="space-y-2 text-xs sm:text-sm text-espresso/85">
                                 <template x-for="note in (setting.guest_notes || [])" :key="note">
-                                    <li class="flex items-start gap-3">
+                                    <li class="flex items-start gap-2.5">
                                         <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-burgundy"></span>
                                         <span class="leading-relaxed" x-text="note"></span>
                                     </li>
                                 </template>
                             </ul>
                         </div>
-                        <div x-show="setting.parking_info || setting.venue_access_info" class="pt-4 border-t border-burgundy/20 space-y-3 text-sm text-espresso/80">
-                            <div x-show="setting.parking_info">
-                                <p class="font-cinzel text-[11px] font-semibold uppercase tracking-[0.16em] text-burgundy mb-1">Area Parkir</p>
-                                <p class="leading-relaxed" x-text="setting.parking_info"></p>
-                            </div>
-                            <div x-show="setting.venue_access_info">
-                                <p class="font-cinzel text-[11px] font-semibold uppercase tracking-[0.16em] text-burgundy mb-1">Akses Lokasi</p>
-                                <p class="leading-relaxed" x-text="setting.venue_access_info"></p>
-                            </div>
+                        <div x-show="setting.parking_info || setting.venue_access_info" class="pt-3 border-t border-burgundy/15 space-y-2.5 text-xs text-espresso/80">
+                            <div x-show="setting.parking_info"><p class="font-cinzel text-[10px] font-bold uppercase text-burgundy mb-0.5">Area Parkir</p><p x-text="setting.parking_info"></p></div>
+                            <div x-show="setting.venue_access_info"><p class="font-cinzel text-[10px] font-bold uppercase text-burgundy mb-0.5">Akses Lokasi</p><p x-text="setting.venue_access_info"></p></div>
                         </div>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- 10. RSVP & BUKU TAMU — EMBOSSED MAROON VELVET -->
-        <section id="rsvp" class="relative py-20 lg:py-28 surface-velvet text-ivory overflow-hidden scroll-mt-16">
-            <img src="./images/theme-maroon-velvet.jpg" alt="" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-55" aria-hidden="true">
-            <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-                <template x-for="f in fireflies" :key="'rf-'+f.id">
-                    <span class="firefly-orb" :style="`left:${f.left}; top:${f.top}; width:${f.size}px; height:${f.size}px; animation-duration:${f.duration}; animation-delay:${f.delay};`"></span>
-                </template>
-            </div>
-
-            <div class="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
-                    <p class="font-cinzel text-xs font-semibold uppercase tracking-[0.32em] text-blush mb-2">Konfirmasi &amp; Doa Restu</p>
-                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-gold-shimmer mb-4 py-1">RSVP &amp; Buku Tamu</h2>
-                    <div class="gold-rule max-w-xs mx-auto mb-4"></div>
-                    <p class="text-sm leading-relaxed text-ivory/88" x-text="setting.rsvp_deadline_note || 'Mohon berkenan mengonfirmasi kehadiran Anda.'"></p>
+        <!-- SHEET 9: RSVP & BUKU TAMU (VELVET MAROON CARD) -->
+        <section id="rsvp" class="sheet-velvet-card text-ivory reveal">
+            <img src="./images/theme-maroon-velvet.jpg" alt="" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-35" aria-hidden="true">
+            <div class="relative z-10 p-6 sm:p-10 md:p-12">
+                <div class="text-center max-w-xl mx-auto mb-10">
+                    <p class="font-cinzel text-[11px] font-semibold uppercase tracking-[0.32em] text-blush mb-1.5">Konfirmasi &amp; Doa Restu</p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-gold-shimmer py-1 mb-3">RSVP &amp; Buku Tamu</h2>
+                    <div class="gold-rule-light max-w-xs mx-auto mb-3"></div>
+                    <p class="text-xs sm:text-sm text-ivory/85" x-text="setting.rsvp_deadline_note || 'Mohon berkenan mengonfirmasi kehadiran Anda.'"></p>
                 </div>
 
-                <div class="grid gap-8 lg:grid-cols-12 items-start">
-                    <div class="lg:col-span-5 reveal-left">
-                        <div class="rounded-3xl border border-janur/40 bg-parchment text-espresso p-7 sm:p-8 shadow-2xl">
-                            <h3 class="font-display text-2xl font-bold text-maroon mb-1">Konfirmasi Kehadiran</h3>
-                            <p class="text-xs text-brown-soft mb-6">Tersimpan langsung secara real-time di buku tamu kami.</p>
+                <div class="grid gap-6 lg:grid-cols-12 items-start">
+                    <!-- Form RSVP -->
+                    <div class="lg:col-span-5 rounded-2xl border border-janur/40 bg-parchment text-espresso p-6 shadow-xl">
+                        <h3 class="font-display text-xl font-bold text-maroon mb-1">Konfirmasi Kehadiran</h3>
+                        <p class="text-xs text-brown-soft mb-5">Tersimpan langsung di buku tamu digital.</p>
 
-                            <template x-if="setting.rsvp_enabled">
-                                <form @submit.prevent="submitRsvp()" class="space-y-4" novalidate>
-                                    <div class="sr-only" aria-hidden="true">
-                                        <input type="text" name="website" x-model="rsvpForm.website" tabindex="-1" autocomplete="off">
-                                    </div>
-                                    <div>
-                                        <label for="rsvp-name" class="block font-cinzel text-[11px] font-semibold uppercase tracking-[0.14em] text-burgundy mb-1.5">Nama Lengkap *</label>
-                                        <input id="rsvp-name" type="text" x-model="rsvpForm.name" required maxlength="120" placeholder="Masukkan nama Anda" class="w-full min-h-[46px] rounded-xl border border-burgundy/30 bg-white px-4 py-2.5 text-sm text-espresso outline-none focus:border-maroon">
-                                        <p x-show="rsvpFieldErrors.name" x-text="rsvpFieldErrors.name?.[0]" class="mt-1 text-xs text-red-700"></p>
-                                    </div>
-                                    <div>
-                                        <label for="rsvp-phone" class="block font-cinzel text-[11px] font-semibold uppercase tracking-[0.14em] text-burgundy mb-1.5">Nomor WhatsApp (opsional)</label>
-                                        <input id="rsvp-phone" type="tel" x-model="rsvpForm.phone" maxlength="30" placeholder="Contoh: 0812xxxxxxxx" class="w-full min-h-[46px] rounded-xl border border-burgundy/30 bg-white px-4 py-2.5 text-sm text-espresso outline-none focus:border-maroon">
-                                    </div>
-                                    <div>
-                                        <span class="block font-cinzel text-[11px] font-semibold uppercase tracking-[0.14em] text-burgundy mb-2">Status Kehadiran *</span>
-                                        <div class="grid grid-cols-3 gap-2">
-                                            <button type="button" @click="rsvpForm.attendance_status = 'hadir'; if (rsvpForm.guest_count < 1) rsvpForm.guest_count = 1;" class="min-h-[44px] rounded-xl border px-2 py-2 text-xs font-semibold transition cursor-pointer" :class="rsvpForm.attendance_status === 'hadir' ? 'border-maroon bg-maroon text-gold-cream' : 'border-burgundy/30 bg-white text-espresso hover:bg-cream'">Hadir</button>
-                                            <button type="button" @click="rsvpForm.attendance_status = 'ragu'; if (rsvpForm.guest_count < 1) rsvpForm.guest_count = 1;" class="min-h-[44px] rounded-xl border px-2 py-2 text-xs font-semibold transition cursor-pointer" :class="rsvpForm.attendance_status === 'ragu' ? 'border-gold-muted bg-gold-cream text-maroon-deep' : 'border-burgundy/30 bg-white text-espresso hover:bg-cream'">Masih Ragu</button>
-                                            <button type="button" @click="rsvpForm.attendance_status = 'tidak_hadir'" class="min-h-[44px] rounded-xl border px-2 py-2 text-xs font-semibold transition cursor-pointer" :class="rsvpForm.attendance_status === 'tidak_hadir' ? 'border-rose bg-rose text-white' : 'border-burgundy/30 bg-white text-espresso hover:bg-cream'">Tidak Hadir</button>
-                                        </div>
-                                    </div>
-                                    <div x-show="rsvpForm.attendance_status !== 'tidak_hadir'">
-                                        <label for="rsvp-count" class="block font-cinzel text-[11px] font-semibold uppercase tracking-[0.14em] text-burgundy mb-1.5">Jumlah Tamu</label>
-                                        <select id="rsvp-count" x-model.number="rsvpForm.guest_count" class="w-full min-h-[46px] rounded-xl border border-burgundy/30 bg-white px-4 py-2.5 text-sm text-espresso outline-none focus:border-maroon">
-                                            <template x-for="n in paxOptions" :key="n">
-                                                <option :value="n" x-text="n + ' Orang'"></option>
-                                            </template>
-                                        </select>
-                                    </div>
-                                    <div>
-                                        <label for="rsvp-message" class="block font-cinzel text-[11px] font-semibold uppercase tracking-[0.14em] text-burgundy mb-1.5">Ucapan &amp; Doa (opsional)</label>
-                                        <textarea id="rsvp-message" x-model="rsvpForm.message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu hangat..." class="w-full rounded-xl border border-burgundy/30 bg-white px-4 py-3 text-sm text-espresso outline-none focus:border-maroon"></textarea>
-                                    </div>
-                                    <div x-show="rsvpError" x-cloak class="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-xs text-red-800" x-text="rsvpError"></div>
-                                    <div x-show="rsvpSuccess" x-cloak class="rounded-xl border border-burgundy/30 bg-blush/25 px-4 py-3 text-xs font-semibold text-maroon" x-text="rsvpSuccess"></div>
-                                    <button type="submit" :disabled="rsvpSubmitting" class="btn-glint inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-gradient-to-r from-maroon-deep via-burgundy to-maroon px-6 py-3 font-cinzel text-xs font-semibold uppercase tracking-[0.18em] text-gold-cream transition hover:opacity-95 disabled:opacity-60 cursor-pointer">
-                                        <span x-show="!rsvpSubmitting">Kirim Konfirmasi</span>
-                                        <span x-show="rsvpSubmitting" x-cloak>Menyimpan...</span>
-                                    </button>
-                                </form>
-                            </template>
-
-                            <template x-if="!setting.rsvp_enabled">
-                                <div class="rounded-2xl border border-burgundy/25 bg-cream px-5 py-6 text-center">
-                                    <p class="font-serif text-xl text-maroon mb-1">Konfirmasi Kehadiran Telah Ditutup</p>
-                                    <p class="text-xs text-brown-soft">Anda tetap dapat mengirimkan ucapan dan doa restu di samping.</p>
+                        <template x-if="setting.rsvp_enabled">
+                            <form @submit.prevent="submitRsvp()" class="space-y-3.5" novalidate>
+                                <div class="sr-only" aria-hidden="true"><input type="text" x-model="rsvpForm.website" tabindex="-1"></div>
+                                <div>
+                                    <label for="rsvp-name" class="block font-cinzel text-[10px] font-bold uppercase tracking-[0.14em] text-burgundy mb-1">Nama Lengkap *</label>
+                                    <input id="rsvp-name" type="text" x-model="rsvpForm.name" required maxlength="120" placeholder="Masukkan nama Anda" class="w-full min-h-[42px] rounded-xl border border-burgundy/30 bg-white px-3.5 py-2 text-sm outline-none focus:border-maroon">
+                                    <p x-show="rsvpFieldErrors.name" x-text="rsvpFieldErrors.name?.[0]" class="mt-1 text-xs text-red-700"></p>
                                 </div>
-                            </template>
-                        </div>
+                                <div>
+                                    <label for="rsvp-phone" class="block font-cinzel text-[10px] font-bold uppercase tracking-[0.14em] text-burgundy mb-1">Nomor WhatsApp</label>
+                                    <input id="rsvp-phone" type="tel" x-model="rsvpForm.phone" maxlength="30" placeholder="0812xxxxxxxx" class="w-full min-h-[42px] rounded-xl border border-burgundy/30 bg-white px-3.5 py-2 text-sm outline-none focus:border-maroon">
+                                </div>
+                                <div>
+                                    <span class="block font-cinzel text-[10px] font-bold uppercase tracking-[0.14em] text-burgundy mb-1.5">Kehadiran *</span>
+                                    <div class="grid grid-cols-3 gap-1.5">
+                                        <button type="button" @click="rsvpForm.attendance_status = 'hadir'; if (rsvpForm.guest_count < 1) rsvpForm.guest_count = 1;" class="min-h-[40px] rounded-xl border text-[11px] font-semibold cursor-pointer" :class="rsvpForm.attendance_status === 'hadir' ? 'border-maroon bg-maroon text-gold-cream' : 'border-burgundy/30 bg-white text-espresso'">Hadir</button>
+                                        <button type="button" @click="rsvpForm.attendance_status = 'ragu'; if (rsvpForm.guest_count < 1) rsvpForm.guest_count = 1;" class="min-h-[40px] rounded-xl border text-[11px] font-semibold cursor-pointer" :class="rsvpForm.attendance_status === 'ragu' ? 'border-gold-muted bg-gold-cream text-maroon-deep' : 'border-burgundy/30 bg-white text-espresso'">Ragu</button>
+                                        <button type="button" @click="rsvpForm.attendance_status = 'tidak_hadir'" class="min-h-[40px] rounded-xl border text-[11px] font-semibold cursor-pointer" :class="rsvpForm.attendance_status === 'tidak_hadir' ? 'border-rose bg-rose text-white' : 'border-burgundy/30 bg-white text-espresso'">Tidak Hadir</button>
+                                    </div>
+                                </div>
+                                <div x-show="rsvpForm.attendance_status !== 'tidak_hadir'">
+                                    <label for="rsvp-count" class="block font-cinzel text-[10px] font-bold uppercase tracking-[0.14em] text-burgundy mb-1">Jumlah Tamu</label>
+                                    <select id="rsvp-count" x-model.number="rsvpForm.guest_count" class="w-full min-h-[42px] rounded-xl border border-burgundy/30 bg-white px-3.5 py-2 text-sm outline-none focus:border-maroon">
+                                        <template x-for="n in paxOptions" :key="n"><option :value="n" x-text="n + ' Orang'"></option></template>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="rsvp-message" class="block font-cinzel text-[10px] font-bold uppercase tracking-[0.14em] text-burgundy mb-1">Ucapan &amp; Doa</label>
+                                    <textarea id="rsvp-message" x-model="rsvpForm.message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu..." class="w-full rounded-xl border border-burgundy/30 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-maroon"></textarea>
+                                </div>
+                                <div x-show="rsvpError" x-cloak class="rounded-xl border border-red-300 bg-red-50 px-3 py-2 text-xs text-red-800" x-text="rsvpError"></div>
+                                <div x-show="rsvpSuccess" x-cloak class="rounded-xl border border-burgundy/30 bg-blush/25 px-3 py-2 text-xs font-semibold text-maroon" x-text="rsvpSuccess"></div>
+                                <button type="submit" :disabled="rsvpSubmitting" class="btn-glint min-h-[44px] w-full rounded-full bg-gradient-to-r from-maroon-deep via-burgundy to-maroon font-cinzel text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-cream cursor-pointer disabled:opacity-60">
+                                    <span x-show="!rsvpSubmitting">Kirim Konfirmasi</span>
+                                    <span x-show="rsvpSubmitting" x-cloak>Menyimpan...</span>
+                                </button>
+                            </form>
+                        </template>
+                        <template x-if="!setting.rsvp_enabled">
+                            <div class="rounded-xl bg-cream p-5 text-center text-xs text-brown-soft">Konfirmasi kehadiran telah ditutup.</div>
+                        </template>
                     </div>
 
-                    <div id="ucapan" class="lg:col-span-7 reveal-right">
-                        <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+                    <!-- Wishes Wall -->
+                    <div id="ucapan" class="lg:col-span-7">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                             <div>
-                                <h3 class="font-display text-2xl sm:text-3xl font-bold text-gold-cream leading-tight">Ucapan &amp; Doa</h3>
-                                <p class="text-xs text-blush mt-1"><span x-text="wishesTotal"></span> doa &amp; harapan hangat tersampaikan</p>
+                                <h3 class="font-display text-2xl font-bold text-gold-cream">Ucapan &amp; Doa</h3>
+                                <p class="text-xs text-blush"><span x-text="wishesTotal"></span> untaian doa tersampaikan</p>
                             </div>
-                            <button type="button" @click="openWishModal()" class="btn-glint inline-flex min-h-[44px] items-center gap-2 rounded-full border border-janur/70 bg-ivory/10 px-5 py-2 font-cinzel text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-cream transition hover:bg-gold-cream hover:text-maroon-deep cursor-pointer">
-                                <span>Tulis Ucapan</span>
-                            </button>
+                            <button type="button" @click="openWishModal()" class="btn-glint rounded-full border border-janur/70 bg-ivory/10 px-4 py-2 font-cinzel text-[10px] font-semibold uppercase tracking-[0.16em] text-gold-cream hover:bg-gold-cream hover:text-maroon-deep cursor-pointer">Tulis Ucapan</button>
                         </div>
 
-                        <div class="space-y-4 max-h-[600px] overflow-y-auto pr-1" aria-live="polite">
+                        <div class="space-y-3 max-h-[480px] overflow-y-auto pr-1">
                             <template x-if="wishes.length === 0">
-                                <div class="rounded-2xl border border-janur/25 bg-ivory/10 p-8 text-center">
-                                    <p class="font-serif text-2xl text-gold-cream mb-1" x-text="loadingRemote ? 'Memuat ucapan...' : 'Jadilah yang Pertama'"></p>
-                                    <p class="text-sm text-ivory/80">Kirimkan untaian doa terbaik untuk <span x-text="setting.couple_names"></span>.</p>
-                                </div>
+                                <div class="rounded-2xl border border-janur/25 bg-white/8 p-8 text-center text-sm text-ivory/80" x-text="loadingRemote ? 'Memuat ucapan...' : 'Jadilah yang pertama mengirimkan doa restu.'"></div>
                             </template>
-
                             <template x-for="wish in wishes" :key="wish.id">
-                                <article class="rounded-2xl border border-janur/30 bg-parchment text-espresso p-5 sm:p-6 shadow-md transition hover:-translate-y-0.5 hover:shadow-lg">
-                                    <div class="flex items-start justify-between gap-3 mb-2.5">
-                                        <div class="flex items-center gap-3 min-w-0">
-                                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blush/30 border border-burgundy/25 font-cinzel text-xs font-bold text-maroon" x-text="initials(wish.name)"></span>
+                                <article class="rounded-2xl border border-janur/25 bg-parchment text-espresso p-4 sm:p-5 shadow-md">
+                                    <div class="flex items-start justify-between gap-2 mb-1.5">
+                                        <div class="flex items-center gap-2.5 min-w-0">
+                                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blush/30 border border-burgundy/25 font-cinzel text-[11px] font-bold text-maroon" x-text="initials(wish.name)"></span>
                                             <div class="min-w-0">
                                                 <p class="font-bold text-sm text-maroon truncate" x-text="wish.name"></p>
-                                                <p class="text-[11px] text-brown-soft" x-text="wish.relative_time"></p>
+                                                <p class="text-[10px] text-brown-soft" x-text="wish.relative_time"></p>
                                             </div>
                                         </div>
                                         <template x-if="setting.show_wishes_attendance_badge && wish.status_label">
-                                            <span class="shrink-0 rounded-full border px-3 py-1 text-[11px] font-semibold" :class="badgeClasses(wish.attendance_status)" x-text="wish.status_label"></span>
+                                            <span class="shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold" :class="badgeClasses(wish.attendance_status)" x-text="wish.status_label"></span>
                                         </template>
                                     </div>
-                                    <p class="text-sm leading-relaxed text-espresso/85 whitespace-pre-line break-words" x-text="wish.message"></p>
+                                    <p class="text-xs sm:text-sm leading-relaxed text-espresso/85 whitespace-pre-line break-words" x-text="wish.message"></p>
                                 </article>
                             </template>
                         </div>
 
-                        <div x-show="wishesHasMore" class="mt-6 text-center">
-                            <button type="button" @click="loadMoreWishes()" :disabled="wishesLoading" class="inline-flex min-h-[44px] items-center rounded-full border border-janur/55 bg-ivory/10 px-6 py-2.5 font-cinzel text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-cream transition hover:bg-ivory/20 disabled:opacity-60 cursor-pointer">
+                        <div x-show="wishesHasMore" class="mt-4 text-center">
+                            <button type="button" @click="loadMoreWishes()" :disabled="wishesLoading" class="rounded-full border border-janur/55 bg-white/10 px-5 py-2 font-cinzel text-[10px] font-semibold uppercase tracking-[0.16em] text-gold-cream hover:bg-white/20 cursor-pointer">
                                 <span x-show="!wishesLoading">Muat Lebih Banyak</span>
                                 <span x-show="wishesLoading" x-cloak>Memuat...</span>
                             </button>
@@ -777,39 +651,41 @@
                 </div>
             </div>
         </section>
-    </main>
 
-    <!-- 11. FOOTER — JOGLO PENDOPO & BLOOMING FLORALS -->
-    <footer class="relative bg-parchment text-espresso pt-20 pb-28 md:pb-16 overflow-hidden border-t border-burgundy/20">
-        <img src="./images/theme-parchment-bg.jpg" alt="" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-70" aria-hidden="true">
-        <img src="./images/theme-floral-corner.jpg" alt="" class="pointer-events-none absolute -right-10 -bottom-10 w-56 sm:w-72 opacity-85 blend-parchment animate-floral" aria-hidden="true">
-        <img src="./images/theme-floral-corner.jpg" alt="" class="pointer-events-none absolute -left-10 -bottom-10 w-56 sm:w-72 opacity-85 blend-parchment -scale-x-100 animate-floral-left" aria-hidden="true">
+        <!-- SHEET 10: PENUTUP / FOOTER (ECHOES THE COVER SCENE CLEANLY!) -->
+        <footer class="sheet-card reveal">
+            <img src="./images/theme-parchment-bg.jpg" alt="" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-90 animate-mist-sheet" aria-hidden="true">
 
-        <div class="relative z-10 mx-auto max-w-3xl px-6 text-center reveal">
-            <img src="./images/theme-joglo-house.jpg" alt="" class="w-44 sm:w-56 mx-auto mb-4 blend-parchment opacity-90" aria-hidden="true">
+            <div class="relative z-10 px-6 pt-10 pb-6 sm:px-12 sm:pt-12 text-center">
+                <h2 class="font-script text-5xl sm:text-6xl text-burgundy mb-3" x-text="setting.closing_greeting || 'Matur Nuwun'"></h2>
+                <p x-show="setting.closing_message" class="mx-auto max-w-xl text-sm leading-relaxed text-espresso/85 mb-6" x-text="setting.closing_message"></p>
+                <div class="gold-rule max-w-xs mx-auto mb-5"></div>
+                <p class="font-display text-2xl sm:text-4xl font-bold text-maroon-shimmer py-1 mb-3" x-text="setting.couple_names.toUpperCase()"></p>
+                <p x-show="setting.closing_families_note" class="text-xs leading-relaxed text-brown-soft whitespace-pre-line mb-7" x-text="setting.closing_families_note"></p>
 
-            <h2 class="font-script text-5xl sm:text-6xl text-burgundy mb-4" x-text="setting.closing_greeting || 'Matur Nuwun'"></h2>
-            <p x-show="setting.closing_message" class="mx-auto max-w-2xl text-[15px] leading-[1.85] text-espresso/85 mb-8" x-text="setting.closing_message"></p>
-            <div class="gold-rule max-w-xs mx-auto mb-7"></div>
-            <p class="font-display text-3xl sm:text-4xl font-bold text-maroon-shimmer mb-4 py-1" x-text="setting.couple_names.toUpperCase()"></p>
-            <p x-show="setting.closing_families_note" class="text-xs sm:text-sm leading-relaxed text-brown-soft whitespace-pre-line mb-9" x-text="setting.closing_families_note"></p>
-
-            <div class="flex flex-wrap items-center justify-center gap-3 mb-10">
-                <button type="button" @click="shareInvitation()" class="btn-glint inline-flex min-h-[44px] items-center gap-2 rounded-full bg-maroon px-6 py-2.5 font-cinzel text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-cream transition hover:bg-burgundy cursor-pointer">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12s-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
-                    <span>Bagikan Undangan</span>
-                </button>
-                <button type="button" @click="scrollToSection('hero')" class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-burgundy/45 bg-white/90 px-6 py-2.5 font-cinzel text-[11px] font-semibold uppercase tracking-[0.16em] text-maroon transition hover:bg-blush/25 cursor-pointer">
-                    <span>↑ Atas</span>
-                </button>
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button type="button" @click="shareInvitation()" class="btn-glint inline-flex min-h-[42px] items-center gap-2 rounded-full bg-maroon px-6 py-2 font-cinzel text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-cream hover:bg-burgundy cursor-pointer">Bagikan Undangan</button>
+                    <button type="button" @click="scrollToSection('hero')" class="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-burgundy/40 bg-white px-5 py-2 font-cinzel text-[11px] font-semibold uppercase tracking-[0.16em] text-maroon hover:bg-blush/20 cursor-pointer">↑ Atas</button>
+                </div>
             </div>
 
-            <div class="gold-rule max-w-md mx-auto mb-6"></div>
-            <p class="text-[11px] tracking-[0.16em] uppercase text-brown-soft">
-                Undangan Pernikahan Digital • <span x-text="setting.couple_names"></span> • <a href="./admin.html" class="underline hover:text-maroon">Admin</a>
-            </p>
-        </div>
-    </footer>
+            <!-- Unobstructed Joglo & Swaying Trees Closing Panorama -->
+            <div class="relative w-full h-36 sm:h-48 overflow-hidden select-none mt-2" aria-hidden="true">
+                <img src="./images/theme-tree-flora-left.jpg" alt="" class="pointer-events-none absolute -left-2 bottom-0 h-full w-auto max-w-[36%] object-contain object-left-bottom blend-parchment animate-tree-left">
+                <img src="./images/theme-tree-flora-left.jpg" alt="" class="pointer-events-none absolute -right-2 bottom-0 h-full w-auto max-w-[36%] object-contain object-left-bottom blend-parchment animate-tree-right">
+                <div class="absolute inset-x-0 bottom-0 flex justify-center">
+                    <div class="relative w-[70%] sm:w-[58%] max-w-[390px]">
+                        <div class="absolute left-1/2 bottom-[14%] -translate-x-1/2 w-2/5 h-2/5 rounded-full bg-amber-warm/30 blur-2xl animate-joglo-glow"></div>
+                        <img src="./images/theme-joglo-house.jpg" alt="" class="relative w-full h-auto blend-parchment">
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative bg-maroon-deep text-gold-cream/80 text-[10px] tracking-[0.2em] uppercase text-center py-3 border-t border-janur/35">
+                Undangan Pernikahan Digital • <span x-text="setting.couple_names"></span> • <a href="./admin.html" class="underline hover:text-white">Admin</a>
+            </div>
+        </footer>
+    </main>
 
     <!-- LIGHTBOX MODAL -->
     <div x-cloak x-show="lightboxOpen" x-transition.opacity @touchstart.passive="onTouchStart($event)" @touchend.passive="onTouchEnd($event)" @click.self="closeLightbox()" class="fixed inset-0 z-[70] flex flex-col items-center justify-center bg-maroon-deep/95 px-4 py-6 backdrop-blur-md" role="dialog" aria-modal="true">
@@ -846,11 +722,11 @@
                 <div class="sr-only" aria-hidden="true"><input type="text" x-model="wishForm.website" tabindex="-1"></div>
                 <div>
                     <label for="wish-name" class="block font-cinzel text-[11px] font-semibold uppercase tracking-[0.14em] text-burgundy mb-1.5">Nama Anda</label>
-                    <input id="wish-name" type="text" x-model="wishForm.name" required maxlength="120" class="w-full min-h-[46px] rounded-xl border border-burgundy/30 bg-white px-4 py-2.5 text-sm text-espresso outline-none focus:border-maroon">
+                    <input id="wish-name" type="text" x-model="wishForm.name" required maxlength="120" class="w-full min-h-[44px] rounded-xl border border-burgundy/30 bg-white px-4 py-2 text-sm outline-none focus:border-maroon">
                 </div>
                 <div>
-                    <label for="wish-status" class="block font-cinzel text-[11px] font-semibold uppercase tracking-[0.14em] text-burgundy mb-1.5">Status Kehadiran (opsional)</label>
-                    <select id="wish-status" x-model="wishForm.attendance_status" class="w-full min-h-[46px] rounded-xl border border-burgundy/30 bg-white px-4 py-2.5 text-sm text-espresso outline-none focus:border-maroon">
+                    <label for="wish-status" class="block font-cinzel text-[11px] font-semibold uppercase tracking-[0.14em] text-burgundy mb-1.5">Status Kehadiran</label>
+                    <select id="wish-status" x-model="wishForm.attendance_status" class="w-full min-h-[44px] rounded-xl border border-burgundy/30 bg-white px-4 py-2 text-sm outline-none focus:border-maroon">
                         <option value="">Tidak dicantumkan</option>
                         <option value="hadir">Hadir</option>
                         <option value="ragu">Masih Ragu</option>
@@ -859,10 +735,10 @@
                 </div>
                 <div>
                     <label for="wish-message" class="block font-cinzel text-[11px] font-semibold uppercase tracking-[0.14em] text-burgundy mb-1.5">Ucapan &amp; Doa</label>
-                    <textarea id="wish-message" x-model="wishForm.message" rows="4" required maxlength="1000" class="w-full rounded-xl border border-burgundy/30 bg-white px-4 py-3 text-sm text-espresso outline-none focus:border-maroon"></textarea>
+                    <textarea id="wish-message" x-model="wishForm.message" rows="4" required maxlength="1000" class="w-full rounded-xl border border-burgundy/30 bg-white px-4 py-3 text-sm outline-none focus:border-maroon"></textarea>
                 </div>
                 <div x-show="wishError" x-cloak class="rounded-xl border border-red-300 bg-red-50 px-4 py-2.5 text-xs text-red-800" x-text="wishError"></div>
-                <button type="submit" :disabled="wishSubmitting" class="btn-glint inline-flex min-h-[46px] w-full items-center justify-center rounded-full bg-maroon px-6 py-3 font-cinzel text-xs font-semibold uppercase tracking-[0.18em] text-gold-cream cursor-pointer disabled:opacity-60">
+                <button type="submit" :disabled="wishSubmitting" class="btn-glint min-h-[46px] w-full rounded-full bg-maroon font-cinzel text-xs font-semibold uppercase tracking-[0.18em] text-gold-cream cursor-pointer disabled:opacity-60">
                     <span x-show="!wishSubmitting">Kirim Doa Restu</span>
                     <span x-show="wishSubmitting" x-cloak>Mengirim...</span>
                 </button>
@@ -871,34 +747,34 @@
     </div>
 
     <!-- DESKTOP STICKY NAVIGATION -->
-    <nav x-cloak x-show="!coverOpen" x-transition.opacity class="hidden md:flex fixed top-4 left-1/2 -translate-x-1/2 z-40 items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 nav-glass-light shadow-xl">
+    <nav x-cloak x-show="!coverOpen" x-transition.opacity class="hidden md:flex fixed top-4 left-1/2 -translate-x-1/2 z-40 items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 nav-glass-light shadow-2xl">
         <span class="px-3 font-cinzel text-xs font-bold tracking-[0.18em] text-maroon border-r border-burgundy/25 mr-1" x-text="setting.monogram_initials"></span>
-        <button type="button" @click="scrollToSection('hero')" class="min-h-[38px] rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer" :class="activeSection === 'hero' ? 'bg-maroon text-gold-cream' : 'text-espresso/80 hover:bg-blush/25'">Beranda</button>
-        <button type="button" @click="scrollToSection('mempelai')" class="min-h-[38px] rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer" :class="activeSection === 'mempelai' ? 'bg-maroon text-gold-cream' : 'text-espresso/80 hover:bg-blush/25'">Mempelai</button>
-        <button type="button" @click="scrollToSection('acara')" class="min-h-[38px] rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer" :class="activeSection === 'acara' ? 'bg-maroon text-gold-cream' : 'text-espresso/80 hover:bg-blush/25'">Acara</button>
-        <button type="button" @click="scrollToSection('galeri')" class="min-h-[38px] rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer" :class="activeSection === 'galeri' ? 'bg-maroon text-gold-cream' : 'text-espresso/80 hover:bg-blush/25'">Galeri</button>
-        <button type="button" @click="scrollToSection('rsvp')" class="min-h-[38px] rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer" :class="activeSection === 'rsvp' || activeSection === 'ucapan' ? 'bg-maroon text-gold-cream' : 'text-espresso/80 hover:bg-blush/25'">RSVP &amp; Ucapan</button>
+        <button type="button" @click="scrollToSection('hero')" class="min-h-[36px] rounded-full px-4 py-1 text-xs font-semibold transition cursor-pointer" :class="activeSection === 'hero' ? 'bg-maroon text-gold-cream' : 'text-espresso/80 hover:bg-blush/25'">Beranda</button>
+        <button type="button" @click="scrollToSection('mempelai')" class="min-h-[36px] rounded-full px-4 py-1 text-xs font-semibold transition cursor-pointer" :class="activeSection === 'mempelai' ? 'bg-maroon text-gold-cream' : 'text-espresso/80 hover:bg-blush/25'">Mempelai</button>
+        <button type="button" @click="scrollToSection('acara')" class="min-h-[36px] rounded-full px-4 py-1 text-xs font-semibold transition cursor-pointer" :class="activeSection === 'acara' ? 'bg-maroon text-gold-cream' : 'text-espresso/80 hover:bg-blush/25'">Acara</button>
+        <button type="button" @click="scrollToSection('galeri')" class="min-h-[36px] rounded-full px-4 py-1 text-xs font-semibold transition cursor-pointer" :class="activeSection === 'galeri' ? 'bg-maroon text-gold-cream' : 'text-espresso/80 hover:bg-blush/25'">Galeri</button>
+        <button type="button" @click="scrollToSection('rsvp')" class="min-h-[36px] rounded-full px-4 py-1 text-xs font-semibold transition cursor-pointer" :class="activeSection === 'rsvp' || activeSection === 'ucapan' ? 'bg-maroon text-gold-cream' : 'text-espresso/80 hover:bg-blush/25'">RSVP &amp; Ucapan</button>
     </nav>
 
     <!-- MOBILE STICKY BOTTOM NAV -->
     <nav x-cloak x-show="!coverOpen" x-transition.opacity class="md:hidden fixed inset-x-3 bottom-3 z-40 grid grid-cols-5 items-center rounded-2xl px-1.5 py-1.5 nav-glass-dark text-ivory shadow-2xl">
-        <button type="button" @click="scrollToSection('hero')" class="flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-xl transition cursor-pointer" :class="activeSection === 'hero' ? 'bg-ivory/15 text-gold-cream' : 'text-ivory/75'">
+        <button type="button" @click="scrollToSection('hero')" class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl cursor-pointer" :class="activeSection === 'hero' ? 'bg-ivory/15 text-gold-cream' : 'text-ivory/75'">
             <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
             <span class="text-[10px] font-medium">Beranda</span>
         </button>
-        <button type="button" @click="scrollToSection('mempelai')" class="flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-xl transition cursor-pointer" :class="activeSection === 'mempelai' ? 'bg-ivory/15 text-gold-cream' : 'text-ivory/75'">
+        <button type="button" @click="scrollToSection('mempelai')" class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl cursor-pointer" :class="activeSection === 'mempelai' ? 'bg-ivory/15 text-gold-cream' : 'text-ivory/75'">
             <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20.5s-7-4.5-9-9.5A5.2 5.2 0 0112 7a5.2 5.2 0 019 4c-2 5-9 9.5-9 9.5z"/></svg>
             <span class="text-[10px] font-medium">Mempelai</span>
         </button>
-        <button type="button" @click="scrollToSection('acara')" class="flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-xl transition cursor-pointer" :class="activeSection === 'acara' ? 'bg-ivory/15 text-gold-cream' : 'text-ivory/75'">
+        <button type="button" @click="scrollToSection('acara')" class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl cursor-pointer" :class="activeSection === 'acara' ? 'bg-ivory/15 text-gold-cream' : 'text-ivory/75'">
             <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="17" rx="2"/><path stroke-linecap="round" d="M8 2v4m8-4v4M3 10h18"/></svg>
             <span class="text-[10px] font-medium">Acara</span>
         </button>
-        <button type="button" @click="scrollToSection('galeri')" class="flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-xl transition cursor-pointer" :class="activeSection === 'galeri' ? 'bg-ivory/15 text-gold-cream' : 'text-ivory/75'">
+        <button type="button" @click="scrollToSection('galeri')" class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl cursor-pointer" :class="activeSection === 'galeri' ? 'bg-ivory/15 text-gold-cream' : 'text-ivory/75'">
             <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="8.5" cy="9.5" r="1.2" fill="currentColor" stroke="none"/></svg>
             <span class="text-[10px] font-medium">Galeri</span>
         </button>
-        <button type="button" @click="scrollToSection('rsvp')" class="flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-xl transition cursor-pointer" :class="activeSection === 'rsvp' || activeSection === 'ucapan' ? 'bg-ivory/15 text-gold-cream' : 'text-ivory/75'">
+        <button type="button" @click="scrollToSection('rsvp')" class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl cursor-pointer" :class="activeSection === 'rsvp' || activeSection === 'ucapan' ? 'bg-ivory/15 text-gold-cream' : 'text-ivory/75'">
             <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2h-6l-4 4v-4H6a2 2 0 01-2-2V6z"/></svg>
             <span class="text-[10px] font-medium">RSVP</span>
         </button>
@@ -911,11 +787,11 @@
         x-show="!coverOpen"
         type="button"
         @click="toggleAudio()"
-        class="fixed right-4 bottom-20 md:bottom-6 md:right-6 z-40 inline-flex h-13 w-13 items-center justify-center rounded-full border-2 border-janur/85 bg-gradient-to-br from-burgundy via-maroon to-maroon-deep text-gold-cream shadow-[0_14px_32px_-8px_rgba(38,4,12,0.7)] cursor-pointer transition hover:scale-105"
+        class="fixed right-4 bottom-20 md:bottom-6 md:right-6 z-40 inline-flex h-13 w-13 items-center justify-center rounded-full border-2 border-janur/85 bg-gradient-to-br from-burgundy via-maroon to-maroon-deep text-gold-cream shadow-[0_14px_32px_-8px_rgba(20,2,7,0.75)] cursor-pointer transition hover:scale-105"
         :class="isPlaying ? 'audio-ripple' : ''"
         :aria-label="isPlaying ? 'Jeda musik latar' : 'Putar musik latar'"
     >
-        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-blush/50" :class="isPlaying ? 'animate-disc-spin' : ''">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-blush/55" :class="isPlaying ? 'animate-disc-spin' : ''">
             <span x-show="isPlaying" class="flex items-end gap-[2.5px] h-3.5"><span class="audio-wave-bar"></span><span class="audio-wave-bar"></span><span class="audio-wave-bar"></span></span>
             <svg x-show="!isPlaying" class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 001.52.85l10.6-6.86a1 1 0 000-1.7L9.52 4.29A1 1 0 008 5.14z"/></svg>
         </span>
