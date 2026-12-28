@@ -48,7 +48,7 @@ function formatTimeHm(iso: string, tz: string): string {
 }
 
 function registerScrollReveal() {
-  const elements = document.querySelectorAll('.reveal');
+  const elements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
   if (!elements.length) return;
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReduced || !('IntersectionObserver' in window)) {
@@ -64,9 +64,36 @@ function registerScrollReveal() {
         }
       });
     },
-    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
   );
   elements.forEach((el) => observer.observe(el));
+}
+
+function createPetalBurst() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors = ['#F5E7B2', '#FFFFFF', '#E7CE7B', '#FAF7F0'];
+  for (let i = 0; i < 24; i++) {
+    const el = document.createElement('span');
+    const size = 6 + Math.random() * 10;
+    const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.35;
+    const dist = 120 + Math.random() * 240;
+    el.style.cssText = `
+      position: fixed; left: 50%; top: 50%;
+      width: ${size}px; height: ${size * 0.68}px;
+      border-radius: 999px 2px 999px 2px;
+      background: ${colors[i % colors.length]};
+      box-shadow: 0 0 10px rgba(231, 206, 123, 0.7);
+      pointer-events: none; z-index: 65;
+      transform: translate(-50%, -50%) scale(1);
+      transition: transform ${900 + Math.random() * 700}ms cubic-bezier(0.16, 1, 0.3, 1), opacity 1100ms ease;
+    `;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => {
+      el.style.transform = `translate(calc(-50% + ${Math.cos(angle) * dist}px), calc(-50% + ${Math.sin(angle) * dist - 40}px)) rotate(${Math.random() * 540}deg) scale(0.3)`;
+      el.style.opacity = '0';
+    });
+    setTimeout(() => el.remove(), 1700);
+  }
 }
 
 function getGuestNameFromUrl(): string {
@@ -95,8 +122,27 @@ Alpine.data('weddingApp', () => ({
   coverOpen: true,
   isPlaying: false,
   activeSection: 'hero',
+  scrollProgress: 0,
   toastMessage: '',
   toastTimer: null as any,
+
+  // Ambient floating jasmine petals & golden dust motes
+  petals: Array.from({ length: 14 }, (_, i) => ({
+    id: i,
+    left: `${(i * 7.3 + 3) % 97}%`,
+    size: 10 + (i % 5) * 3,
+    duration: `${11 + (i % 6) * 2.6}s`,
+    delay: `${-(i * 1.4)}s`,
+    color: i % 3 === 0 ? '#F5E7B2' : i % 3 === 1 ? '#FFFFFF' : '#E7CE7B',
+  })),
+  dustMotes: Array.from({ length: 16 }, (_, i) => ({
+    id: i,
+    left: `${(i * 6.5 + 4) % 96}%`,
+    top: `${15 + ((i * 17) % 78)}%`,
+    size: 3 + (i % 4) * 2,
+    duration: `${3.6 + (i % 5) * 1.1}s`,
+    delay: `${-(i * 0.7)}s`,
+  })),
 
   // Countdown
   countdownLabel: 'Menuju Hari Bahagia',
@@ -205,6 +251,7 @@ Alpine.data('weddingApp', () => ({
     this.countdownInterval = setInterval(() => this.updateCountdown(), 1000);
     this.setupSectionObserver();
     this.setupKeyboardListeners();
+    this.setupScrollProgress();
 
     if (
       window.location.hash &&
@@ -264,7 +311,37 @@ Alpine.data('weddingApp', () => ({
     }
   },
 
+  setupScrollProgress() {
+    const update = () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      this.scrollProgress = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  },
+
+  async shareInvitation() {
+    const url = window.location.href;
+    const title = this.setting.site_title || `Undangan Pernikahan ${this.setting.couple_names}`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, url });
+        return;
+      } catch {
+        // Fallback to copy
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      this.showToast('Tautan undangan berhasil disalin!');
+    } catch {
+      this.showToast('Salin tautan dari bilah alamat browser Anda.');
+    }
+  },
+
   openInvitation() {
+    createPetalBurst();
     this.coverOpen = false;
     document.body.classList.remove('overflow-hidden');
     this.tryPlayAudio();
