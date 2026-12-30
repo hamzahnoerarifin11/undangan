@@ -81,30 +81,68 @@ function registerScrollReveal() {
   window.addEventListener('scroll', revealVisible, { passive: true });
 }
 
-function createPetalBurst() {
-  const colors = ['#FFF5E8', '#F2B8C2', '#E8C57B', '#F7D2C4', '#FAF2E4'];
-  for (let i = 0; i < 30; i++) {
-    const el = document.createElement('span');
-    const size = 7 + Math.random() * 11;
-    const angle = (Math.PI * 2 * i) / 28 + (Math.random() - 0.5) * 0.35;
-    const dist = 120 + Math.random() * 260;
-    el.style.cssText = `
-      position: fixed; left: 50%; top: 50%;
-      width: ${size}px; height: ${size * 0.7}px;
-      border-radius: 999px 2px 999px 2px;
-      background: ${colors[i % colors.length]};
-      box-shadow: 0 0 12px rgba(216, 122, 138, 0.65);
-      pointer-events: none; z-index: 65;
-      transform: translate(-50%, -50%) scale(1);
-      transition: transform ${900 + Math.random() * 700}ms cubic-bezier(0.16, 1, 0.3, 1), opacity 1100ms ease;
-    `;
-    document.body.appendChild(el);
-    requestAnimationFrame(() => {
-      el.style.transform = `translate(calc(-50% + ${Math.cos(angle) * dist}px), calc(-50% + ${Math.sin(angle) * dist - 40}px)) rotate(${Math.random() * 540}deg) scale(0.3)`;
-      el.style.opacity = '0';
-    });
-    setTimeout(() => el.remove(), 1700);
+function lockPageScroll(locked: boolean) {
+  document.documentElement.classList.toggle('cover-locked', locked);
+  document.body.classList.toggle('cover-locked', locked);
+  if (locked) {
+    window.scrollTo(0, 0);
   }
+}
+
+function buildDeviceIcs(ev: any, coupleNames: string, tz: string): string {
+  const esc = (v: string) =>
+    String(v || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  const offset = tz === 'Asia/Makassar' ? '+08:00' : tz === 'Asia/Jayapura' ? '+09:00' : '+07:00';
+  const dStr = String(ev.event_date || '').slice(0, 10);
+  const startHm = String(ev.start_time || '08:00').slice(0, 5);
+  const startDate = new Date(`${dStr}T${startHm}:00${offset}`);
+  const endDate =
+    !ev.is_until_finish && ev.end_time
+      ? new Date(`${dStr}T${String(ev.end_time).slice(0, 5)}:00${offset}`)
+      : new Date(startDate.getTime() + 2 * 3600000);
+  const fmt = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+
+  return [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Undangan Digital//ID',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    `UID:${ev.slug || 'acara'}-${Date.now()}@undangan`,
+    `DTSTAMP:${fmt(new Date())}`,
+    `DTSTART:${fmt(startDate)}`,
+    `DTEND:${fmt(endDate)}`,
+    `SUMMARY:${esc(`${ev.title} – ${coupleNames}`)}`,
+    `DESCRIPTION:${esc(ev.description || `Undangan Pernikahan ${coupleNames}`)}`,
+    `LOCATION:${esc(`${ev.venue_name}, ${ev.address}`)}`,
+    'END:VEVENT',
+    'END:VCALENDAR',
+  ].join('\r\n');
+}
+
+function buildGoogleCalLink(ev: any, coupleNames: string, tz: string): string {
+  const offset = tz === 'Asia/Makassar' ? '+08:00' : tz === 'Asia/Jayapura' ? '+09:00' : '+07:00';
+  const dStr = String(ev.event_date || '').slice(0, 10);
+  const startHm = String(ev.start_time || '08:00').slice(0, 5);
+  const startDate = new Date(`${dStr}T${startHm}:00${offset}`);
+  const endDate =
+    !ev.is_until_finish && ev.end_time
+      ? new Date(`${dStr}T${String(ev.end_time).slice(0, 5)}:00${offset}`)
+      : new Date(startDate.getTime() + 2 * 3600000);
+  const fmt = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: `${ev.title} – ${coupleNames}`,
+    dates: `${fmt(startDate)}/${fmt(endDate)}`,
+    details: ev.description || `Undangan Pernikahan ${coupleNames}`,
+    location: `${ev.venue_name}, ${ev.address}`,
+  });
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
+
+function createPetalBurst() {
+  // Subtle clean transition without scattered sprinkles
 }
 
 function getGuestNameFromUrl(): string {
@@ -137,51 +175,16 @@ Alpine.data('weddingApp', () => ({
   toastMessage: '',
   toastTimer: null as any,
 
-  // Ambient floating blush rose, peach & white melati petals, birds, butterflies, fireflies & sparkles
-  petals: Array.from({ length: 18 }, (_, i) => ({
-    id: i,
-    kind: i % 3 === 0 ? 'blossom' : 'petal',
-    left: `${(i * 5.6 + 2) % 97}%`,
-    size: i % 3 === 0 ? 15 + (i % 4) * 3 : 11 + (i % 5) * 3,
-    duration: `${10 + (i % 6) * 2.2}s`,
-    delay: `${-(i * 1.15)}s`,
-    color: i % 4 === 0 ? '#FFFDF8' : i % 4 === 1 ? '#F6DCE0' : i % 4 === 2 ? '#F3D0B8' : '#F8E8C2',
-  })),
+  // Clean ambient birds & butterflies (no scattered sprinkles/dust/sparkles)
   butterflies: [
-    { id: 1, colorA: '#C7B8FF', colorB: '#6E5CC4', duration: '15s', delay: '-2s', top: '42%', scale: 1 },
-    { id: 2, colorA: '#FFD08A', colorB: '#C86D3B', duration: '18s', delay: '-9s', top: '62%', scale: 0.85 },
-    { id: 3, colorA: '#FFF3E6', colorB: '#E2A4B0', duration: '21s', delay: '-14s', top: '28%', scale: 0.78 },
+    { id: 1, colorA: '#C7B8FF', colorB: '#6E5CC4', duration: '16s', delay: '-2s', top: '42%', scale: 0.95 },
+    { id: 2, colorA: '#FFD08A', colorB: '#C86D3B', duration: '20s', delay: '-9s', top: '62%', scale: 0.85 },
   ],
   birds: [
-    { id: 1, top: '16%', duration: '19s', delay: '-2s', size: 18 },
-    { id: 2, top: '20%', duration: '22s', delay: '-4.2s', size: 14 },
-    { id: 3, top: '14%', duration: '25s', delay: '-11s', size: 16 },
-    { id: 4, top: '24%', duration: '21s', delay: '-13.5s', size: 12 },
+    { id: 1, top: '16%', duration: '20s', delay: '-2s', size: 18 },
+    { id: 2, top: '20%', duration: '23s', delay: '-4.2s', size: 14 },
+    { id: 3, top: '14%', duration: '26s', delay: '-11s', size: 16 },
   ],
-  dustMotes: Array.from({ length: 18 }, (_, i) => ({
-    id: i,
-    left: `${(i * 5.8 + 3) % 96}%`,
-    top: `${12 + ((i * 19) % 80)}%`,
-    size: 3 + (i % 4) * 2,
-    duration: `${3.6 + (i % 5) * 1.1}s`,
-    delay: `${-(i * 0.7)}s`,
-  })),
-  fireflies: Array.from({ length: 12 }, (_, i) => ({
-    id: i,
-    left: `${(i * 8.4 + 4) % 94}%`,
-    top: `${15 + ((i * 23) % 72)}%`,
-    size: 8 + (i % 4) * 5,
-    duration: `${6 + (i % 5) * 1.8}s`,
-    delay: `${-(i * 1.1)}s`,
-  })),
-  sparkles: Array.from({ length: 10 }, (_, i) => ({
-    id: i,
-    left: `${(i * 10.3 + 5) % 94}%`,
-    top: `${(i * 13.7 + 8) % 88}%`,
-    size: 12 + (i % 3) * 6,
-    duration: `${3.8 + (i % 4) * 1.2}s`,
-    delay: `${-(i * 0.9)}s`,
-  })),
 
   // Countdown
   countdownLabel: 'Menuju Hari Bahagia',
@@ -281,13 +284,13 @@ Alpine.data('weddingApp', () => ({
   get firstCoupleNameUpper(): string {
     const s = this.setting;
     const raw = s.couple_display_order === 'groom_first' ? s.groom_nickname : s.bride_nickname;
-    return String(raw || 'Sekar').toUpperCase();
+    return String(raw || 'Ameilinda').toUpperCase();
   },
 
   get secondCoupleNameUpper(): string {
     const s = this.setting;
     const raw = s.couple_display_order === 'groom_first' ? s.bride_nickname : s.groom_nickname;
-    return String(raw || 'Bima').toUpperCase();
+    return String(raw || 'Hamzah').toUpperCase();
   },
 
   get paxOptions(): number[] {
@@ -297,7 +300,7 @@ Alpine.data('weddingApp', () => ({
 
   init() {
     this.decorateFallbackDates();
-    document.body.classList.add('overflow-hidden');
+    lockPageScroll(true);
     this.updateCountdown();
     this.countdownInterval = setInterval(() => this.updateCountdown(), 1000);
     this.setupSectionObserver();
@@ -309,7 +312,7 @@ Alpine.data('weddingApp', () => ({
       ['#mempelai', '#kisah', '#acara', '#galeri', '#panduan', '#rsvp', '#ucapan'].includes(window.location.hash)
     ) {
       this.coverOpen = false;
-      document.body.classList.remove('overflow-hidden');
+      lockPageScroll(false);
     }
 
     const audio = (this as any).$refs?.bgAudio as HTMLAudioElement | undefined;
@@ -394,11 +397,11 @@ Alpine.data('weddingApp', () => ({
   openInvitation() {
     createPetalBurst();
     this.coverOpen = false;
-    document.body.classList.remove('overflow-hidden');
+    lockPageScroll(false);
     this.tryPlayAudio();
     (this as any).$nextTick(() => {
       registerScrollReveal();
-      document.getElementById('hero')?.scrollIntoView({ behavior: 'auto', block: 'start' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
     });
   },
 
@@ -461,13 +464,35 @@ Alpine.data('weddingApp', () => ({
   scrollToSection(id: string) {
     if (this.coverOpen) {
       this.coverOpen = false;
-      document.body.classList.remove('overflow-hidden');
+      lockPageScroll(false);
     }
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   },
 
-  icsDownloadUrl(slug: string): string {
-    return `${this.apiBase}/api/events/${encodeURIComponent(slug)}/calendar.ics`;
+  saveToDeviceCalendar(ev: any) {
+    if (!ev) return;
+    const coupleNames = this.setting.couple_names || 'Ameilinda & Hamzah';
+    const tz = this.setting.timezone || 'Asia/Jakarta';
+    const ua = navigator.userAgent || '';
+    const isApple = /iPhone|iPad|iPod|Macintosh/i.test(ua) && !/Chrome|Edg|Android/i.test(ua);
+
+    if (isApple) {
+      const ics = buildDeviceIcs(ev, coupleNames, tz);
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${ev.slug || 'undangan'}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      this.showToast('Membuka kalender perangkat Anda…');
+      return;
+    }
+
+    const calUrl = ev.google_calendar_url || buildGoogleCalLink(ev, coupleNames, tz);
+    window.open(calUrl, '_blank', 'noopener,noreferrer');
   },
 
   openLightbox(index: number) {
