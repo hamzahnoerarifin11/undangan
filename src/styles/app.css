@@ -5,41 +5,43 @@
 @source './**/*.ts';
 
 @theme {
-    /* Palet Utama: Royal Javanese Maroon & Ivory Parchment (Sesuai Referensi Undanganpedia Joglo Maroon) */
-    --color-maroon-deep: #2B050E;
-    --color-maroon: #4A0D1C;
-    --color-burgundy: #6E182B;
-    --color-crimson: #8C253C;
+    /* Palet Utama: Javanese Gebyok Rosewood Maroon, Misty Sage & Antique Gold (Persis Video Referensi) */
+    --color-maroon-deep: #2B0911;
+    --color-maroon: #4A1420;
+    --color-burgundy: #6B2230;
+    --color-crimson: #8A3644;
 
-    --color-rose: #D87A8A;
-    --color-blush: #EBA4AE;
-    --color-peach: #EFA892;
+    --color-rose: #C88386;
+    --color-blush: #E4B5B0;
+    --color-peach: #F0C9B5;
+    --color-sage-mist: #6F8268;
+    --color-forest-soft: #4E634C;
 
-    --color-parchment: #FAF5E9;
-    --color-parchment-deep: #EFE5D1;
+    --color-parchment: #FAF3E8;
+    --color-parchment-deep: #EFE4D2;
     --color-olive: #9B9377;
-    --color-amber-warm: #D68B45;
+    --color-amber-warm: #D9A154;
 
-    /* Alias semantik agar admin.html & utilitas konsisten tema Royal Maroon */
-    --color-espresso: #36161E;
-    --color-sogan: #7A1F33;
-    --color-brown-soft: #856168;
+    /* Alias semantik agar admin.html & seluruh utilitas tetap selaras */
+    --color-espresso: #36141C;
+    --color-sogan: #762534;
+    --color-brown-soft: #855E65;
 
-    --color-forest: #4A0D1C;
-    --color-forest-deep: #2B050E;
-    --color-sage: #7A4B56;
-    --color-sage-soft: #C497A0;
+    --color-forest: #4A1420;
+    --color-forest-deep: #2B0911;
+    --color-sage: #5E7358;
+    --color-sage-soft: #A8B8A2;
 
     --color-white: #FFFFFF;
-    --color-ivory: #FAF5E9;
-    --color-cream: #F1E8D7;
+    --color-ivory: #FAF3E8;
+    --color-cream: #F1E6D6;
 
-    --color-gold-cream: #F6E2BE;
-    --color-janur: #E8C584;
-    --color-gold-muted: #C89B4B;
+    --color-gold-cream: #F8E8C2;
+    --color-janur: #E8C57B;
+    --color-gold-muted: #C9974A;
 
-    /* Tipografi Editorial Jawa Klasik */
-    --font-display: 'Cinzel Decorative', 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+    /* Tipografi Editorial Persis Video Referensi */
+    --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
     --font-cinzel: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
     --font-serif: 'Cormorant Garamond', Georgia, Cambria, 'Times New Roman', serif;
     --font-script: 'Alex Brush', 'Cormorant Garamond', cursive;
@@ -47,28 +49,27 @@
 }
 
 :root {
-    --color-maroon-deep: #2B050E;
-    --color-maroon: #4A0D1C;
-    --color-burgundy: #6E182B;
-    --color-crimson: #8C253C;
-    --color-rose: #D87A8A;
-    --color-blush: #EBA4AE;
-    --color-peach: #EFA892;
-    --color-parchment: #FAF5E9;
-    --color-parchment-deep: #EFE5D1;
-    --color-olive: #9B9377;
-    --color-espresso: #36161E;
-    --color-sogan: #7A1F33;
-    --color-brown-soft: #856168;
-    --color-forest: #4A0D1C;
-    --color-forest-deep: #2B050E;
-    --color-sage: #7A4B56;
+    --color-maroon-deep: #2B0911;
+    --color-maroon: #4A1420;
+    --color-burgundy: #6B2230;
+    --color-crimson: #8A3644;
+    --color-rose: #C88386;
+    --color-blush: #E4B5B0;
+    --color-peach: #F0C9B5;
+    --color-parchment: #FAF3E8;
+    --color-parchment-deep: #EFE4D2;
+    --color-espresso: #36141C;
+    --color-sogan: #762534;
+    --color-brown-soft: #855E65;
+    --color-forest: #4A1420;
+    --color-forest-deep: #2B0911;
+    --color-sage: #5E7358;
     --color-white: #FFFFFF;
-    --color-ivory: #FAF5E9;
-    --color-cream: #F1E8D7;
-    --color-gold-cream: #F6E2BE;
-    --color-janur: #E8C584;
-    --color-gold-muted: #C89B4B;
+    --color-ivory: #FAF3E8;
+    --color-cream: #F1E6D6;
+    --color-gold-cream: #F8E8C2;
+    --color-janur: #E8C57B;
+    --color-gold-muted: #C9974A;
 }
 
 @layer base {
@@ -97,61 +98,69 @@
 }
 
 /* ================================================================ */
-/* UNIFIED STATIONERY SHEET CARDS (FLOATING ON LIVING VELVET STAGE) */
+/* UNIFIED LUXURY GLASS-PARCHMENT & GEBYOK VELVET CARDS             */
 /* ================================================================ */
 .sheet-card {
     position: relative;
-    background: linear-gradient(180deg, #FCF8F0 0%, #F7EFE0 55%, #F2E7D3 100%);
-    border: 1px solid rgba(232, 197, 132, 0.58);
+    background: linear-gradient(180deg, rgba(251, 245, 236, 0.94) 0%, rgba(244, 234, 220, 0.92) 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(232, 197, 123, 0.72);
     border-radius: 1.75rem;
     box-shadow:
-        0 32px 72px -24px rgba(16, 2, 6, 0.72),
-        0 0 0 1px rgba(110, 24, 43, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        0 28px 65px -20px rgba(18, 2, 6, 0.72),
+        0 0 0 1px rgba(107, 34, 48, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
     overflow: hidden;
-}
-
-/* Double antique-gold inner hairline frame */
-.sheet-inner-frame {
-    position: relative;
-    border: 1px solid rgba(122, 31, 51, 0.16);
-    border-radius: 1.2rem;
 }
 
 .sheet-velvet-card {
     position: relative;
-    background: linear-gradient(160deg, rgba(74, 13, 28, 0.92) 0%, rgba(48, 7, 17, 0.96) 100%);
-    border: 1px solid rgba(232, 197, 132, 0.45);
+    background: linear-gradient(160deg, rgba(64, 15, 27, 0.82) 0%, rgba(36, 7, 14, 0.9) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(232, 197, 123, 0.6);
     border-radius: 1.75rem;
     box-shadow:
-        0 32px 72px -24px rgba(12, 1, 4, 0.78),
-        inset 0 1px 0 rgba(246, 226, 190, 0.18);
+        0 28px 65px -20px rgba(12, 1, 4, 0.8),
+        inset 0 1px 0 rgba(248, 232, 194, 0.24);
     overflow: hidden;
 }
 
-/* Sub-cards inside sheets */
 .pendopo-card {
-    background: rgba(255, 253, 248, 0.92);
-    border: 1px solid rgba(122, 31, 51, 0.18);
-    box-shadow: 0 14px 34px -20px rgba(58, 12, 24, 0.22);
+    background: rgba(255, 252, 246, 0.95);
+    border: 1px solid rgba(107, 34, 48, 0.18);
+    box-shadow: 0 14px 34px -20px rgba(58, 12, 24, 0.24);
     transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
                 box-shadow 380ms cubic-bezier(0.22, 1, 0.36, 1),
                 border-color 380ms ease;
 }
 
 .pendopo-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(122, 31, 51, 0.42);
-    box-shadow: 0 22px 46px -20px rgba(74, 13, 28, 0.28);
+    transform: translate3d(0, -4px, 0);
+    border-color: rgba(107, 34, 48, 0.44);
+    box-shadow: 0 22px 44px -20px rgba(74, 20, 32, 0.32);
 }
 
 .pendopo-card-cream {
-    background: rgba(242, 232, 214, 0.85);
-    border: 1px solid rgba(122, 31, 51, 0.2);
+    background: rgba(241, 230, 214, 0.9);
+    border: 1px solid rgba(107, 34, 48, 0.2);
 }
 
-.blend-parchment {
-    mix-blend-mode: multiply;
+/* Antique Gold Carved Vertical Border Trim (like video gebyok frame) */
+.gebyok-border-side {
+    background-image: repeating-linear-gradient(
+        180deg,
+        #E8C57B 0px,
+        #E8C57B 6px,
+        #6B2230 6px,
+        #6B2230 10px,
+        #C9974A 10px,
+        #C9974A 14px,
+        #3B0D18 14px,
+        #3B0D18 18px
+    );
+    box-shadow: 0 0 12px rgba(232, 197, 123, 0.35);
 }
 
 .joglo-arch {
@@ -160,21 +169,16 @@
 
 .gold-rule {
     height: 1px;
-    background: linear-gradient(90deg, transparent 0%, rgba(200, 155, 75, 0.85) 32%, rgba(110, 24, 43, 0.6) 50%, rgba(200, 155, 75, 0.85) 68%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, rgba(201, 151, 74, 0.85) 30%, rgba(107, 34, 48, 0.6) 50%, rgba(201, 151, 74, 0.85) 70%, transparent 100%);
 }
 
 .gold-rule-light {
     height: 1px;
-    background: linear-gradient(90deg, transparent 0%, rgba(232, 197, 132, 0.78) 50%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, rgba(232, 197, 123, 0.82) 50%, transparent 100%);
 }
 
-.font-display {
-    font-family: var(--font-display);
-}
-
-.font-cinzel {
-    font-family: var(--font-cinzel);
-}
+.font-display { font-family: var(--font-display); }
+.font-cinzel { font-family: var(--font-cinzel); }
 
 :is(a, button, input, select, textarea):focus-visible {
     outline: 2px solid var(--color-gold-muted);
@@ -190,233 +194,365 @@
     left: 0;
     height: 3px;
     z-index: 60;
-    background: linear-gradient(90deg, #C89B4B 0%, #F6E2BE 45%, #EBA4AE 78%, #C89B4B 100%);
-    box-shadow: 0 0 12px rgba(235, 164, 174, 0.75);
+    background: linear-gradient(90deg, #C9974A 0%, #F8E8C2 45%, #E4B5B0 78%, #C9974A 100%);
+    box-shadow: 0 0 12px rgba(232, 197, 123, 0.8);
     transition: width 120ms linear;
 }
 
 /* ================================================================ */
-/* OPENING GATE DUAL-CURTAIN TRANSITION                             */
+/* OPENING GATE TRANSITION (SMOOTHER CURTAIN REVEAL)                */
 /* ================================================================ */
 .cover-gate {
-    transition: opacity 950ms cubic-bezier(0.22, 1, 0.36, 1),
-                visibility 1000ms linear;
-}
-
-.cover-gate .gate-panel-left,
-.cover-gate .gate-panel-right {
-    transition: transform 1100ms cubic-bezier(0.65, 0, 0.25, 1);
-}
-
-.cover-gate .gate-content {
-    transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
-                transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 950ms linear,
+                transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
 }
 
 .cover-gate.is-opened {
     opacity: 0;
+    transform: scale(1.06);
     visibility: hidden;
     pointer-events: none;
 }
 
-.cover-gate.is-opened .gate-panel-left {
-    transform: translateX(-100%);
-}
-
-.cover-gate.is-opened .gate-panel-right {
-    transform: translateX(100%);
-}
-
-.cover-gate.is-opened .gate-content {
-    opacity: 0;
-    transform: scale(1.04) translateY(-16px);
-}
-
 /* ================================================================ */
-/* CONTINUOUS FULL-PAGE ROYAL MAROON JAVANESE ANIMATIONS            */
+/* CROSS-DEVICE 60FPS GPU ANIMATIONS (ALWAYS ACTIVE!)               */
 /* ================================================================ */
 
-/* Slow velvet background breathing pan */
-@keyframes velvet-breathe {
-    0%, 100% { transform: scale(1.04) translate3d(0, 0, 0); }
-    50% { transform: scale(1.1) translate3d(-1.5%, -1%, 0); }
+/* 1. Cinematic Camera Ken Burns Zoom & Gentle Pan (like video 00:00 -> 00:16) */
+@-webkit-keyframes cinema-zoom {
+    0% { -webkit-transform: scale3d(1.02, 1.02, 1) translate3d(0, 0, 0); transform: scale3d(1.02, 1.02, 1) translate3d(0, 0, 0); }
+    50% { -webkit-transform: scale3d(1.1, 1.1, 1) translate3d(-1.5%, -1.2%, 0); transform: scale3d(1.1, 1.1, 1) translate3d(-1.5%, -1.2%, 0); }
+    100% { -webkit-transform: scale3d(1.02, 1.02, 1) translate3d(0, 0, 0); transform: scale3d(1.02, 1.02, 1) translate3d(0, 0, 0); }
+}
+@keyframes cinema-zoom {
+    0% { -webkit-transform: scale3d(1.02, 1.02, 1) translate3d(0, 0, 0); transform: scale3d(1.02, 1.02, 1) translate3d(0, 0, 0); }
+    50% { -webkit-transform: scale3d(1.1, 1.1, 1) translate3d(-1.5%, -1.2%, 0); transform: scale3d(1.1, 1.1, 1) translate3d(-1.5%, -1.2%, 0); }
+    100% { -webkit-transform: scale3d(1.02, 1.02, 1) translate3d(0, 0, 0); transform: scale3d(1.02, 1.02, 1) translate3d(0, 0, 0); }
 }
 
-.animate-velvet-bg {
-    animation: velvet-breathe 26s ease-in-out infinite;
+.animate-cinema-bg {
+    -webkit-animation: cinema-zoom 22s ease-in-out infinite;
+    animation: cinema-zoom 22s ease-in-out infinite;
     will-change: transform;
 }
 
-/* Warm spotlight drifting gently across the velvet stage */
-@keyframes stage-glow-move {
-    0%, 100% { opacity: 0.24; transform: translate3d(-6%, -4%, 0) scale(1); }
-    50% { opacity: 0.44; transform: translate3d(6%, 5%, 0) scale(1.12); }
+.animate-cinema-cover {
+    -webkit-animation: cinema-zoom 18s ease-in-out infinite;
+    animation: cinema-zoom 18s ease-in-out infinite;
+    will-change: transform;
+}
+
+/* 2. Drifting Mist / Cloud Glow */
+@-webkit-keyframes stage-glow {
+    0%, 100% { opacity: 0.28; transform: translate3d(-4%, -2%, 0) scale(1); }
+    50% { opacity: 0.52; transform: translate3d(4%, 3%, 0) scale(1.12); }
+}
+@keyframes stage-glow {
+    0%, 100% { opacity: 0.28; transform: translate3d(-4%, -2%, 0) scale(1); }
+    50% { opacity: 0.52; transform: translate3d(4%, 3%, 0) scale(1.12); }
 }
 
 .animate-stage-glow {
-    animation: stage-glow-move 12s ease-in-out infinite;
+    -webkit-animation: stage-glow 11s ease-in-out infinite;
+    animation: stage-glow 11s ease-in-out infinite;
+    will-change: transform, opacity;
 }
 
-/* Parchment misty mountain subtle horizontal drift */
-@keyframes mist-sheet {
-    0%, 100% { transform: scale(1.07) translateX(-1.5%); }
-    50% { transform: scale(1.07) translateX(1.5%); }
+/* 3. Flapping & Flying Butterflies (exact video vibe!) */
+@-webkit-keyframes butterfly-flight {
+    0% { transform: translate3d(-12vw, 0, 0) rotate(-6deg); opacity: 0; }
+    8% { opacity: 0.95; }
+    25% { transform: translate3d(22vw, -36px, 0) rotate(8deg); }
+    50% { transform: translate3d(52vw, 18px, 0) rotate(-5deg); }
+    75% { transform: translate3d(82vw, -28px, 0) rotate(10deg); }
+    92% { opacity: 0.9; }
+    100% { transform: translate3d(112vw, 12px, 0) rotate(-4deg); opacity: 0; }
+}
+@keyframes butterfly-flight {
+    0% { transform: translate3d(-12vw, 0, 0) rotate(-6deg); opacity: 0; }
+    8% { opacity: 0.95; }
+    25% { transform: translate3d(22vw, -36px, 0) rotate(8deg); }
+    50% { transform: translate3d(52vw, 18px, 0) rotate(-5deg); }
+    75% { transform: translate3d(82vw, -28px, 0) rotate(10deg); }
+    92% { opacity: 0.9; }
+    100% { transform: translate3d(112vw, 12px, 0) rotate(-4deg); opacity: 0; }
 }
 
-.animate-mist-sheet {
-    animation: mist-sheet 20s ease-in-out infinite;
+@-webkit-keyframes wing-beat {
+    0%, 100% { transform: scaleX(1); }
+    50% { transform: scaleX(0.28); }
+}
+@keyframes wing-beat {
+    0%, 100% { transform: scaleX(1); }
+    50% { transform: scaleX(0.28); }
 }
 
-/* Gunungan wayang gentle sway */
+.butterfly-wrap {
+    position: fixed;
+    left: 0;
+    pointer-events: none;
+    -webkit-animation: butterfly-flight linear infinite;
+    animation: butterfly-flight linear infinite;
+    will-change: transform, opacity;
+}
+
+.butterfly-wing {
+    transform-origin: center center;
+    -webkit-animation: wing-beat 0.34s ease-in-out infinite;
+    animation: wing-beat 0.34s ease-in-out infinite;
+    will-change: transform;
+}
+
+/* 4. Gliding White Birds across Misty Mountains */
+@-webkit-keyframes bird-glide {
+    0% { transform: translate3d(-10vw, 0, 0); opacity: 0; }
+    10% { opacity: 0.88; }
+    50% { transform: translate3d(50vw, -24px, 0); }
+    90% { opacity: 0.82; }
+    100% { transform: translate3d(110vw, -8px, 0); opacity: 0; }
+}
+@keyframes bird-glide {
+    0% { transform: translate3d(-10vw, 0, 0); opacity: 0; }
+    10% { opacity: 0.88; }
+    50% { transform: translate3d(50vw, -24px, 0); }
+    90% { opacity: 0.82; }
+    100% { transform: translate3d(110vw, -8px, 0); opacity: 0; }
+}
+
+@-webkit-keyframes bird-flap {
+    0%, 100% { transform: scaleY(1) translateY(0); }
+    50% { transform: scaleY(0.35) translateY(-2px); }
+}
+@keyframes bird-flap {
+    0%, 100% { transform: scaleY(1) translateY(0); }
+    50% { transform: scaleY(0.35) translateY(-2px); }
+}
+
+.bird-wrap {
+    position: fixed;
+    left: 0;
+    pointer-events: none;
+    -webkit-animation: bird-glide linear infinite;
+    animation: bird-glide linear infinite;
+    will-change: transform, opacity;
+}
+
+.bird-svg {
+    -webkit-animation: bird-flap 0.8s ease-in-out infinite;
+    animation: bird-flap 0.8s ease-in-out infinite;
+}
+
+/* 5. Falling White Melati & Blush Rose Petals */
+@-webkit-keyframes petal-fall {
+    0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.92; }
+    50% { transform: translate3d(38px, 50vh, 0) rotate(185deg); }
+    90% { opacity: 0.8; }
+    100% { transform: translate3d(-26px, 108vh, 0) rotate(365deg); opacity: 0; }
+}
+@keyframes petal-fall {
+    0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.92; }
+    50% { transform: translate3d(38px, 50vh, 0) rotate(185deg); }
+    90% { opacity: 0.8; }
+    100% { transform: translate3d(-26px, 108vh, 0) rotate(365deg); opacity: 0; }
+}
+
+.melati-petal {
+    position: fixed;
+    top: 0;
+    pointer-events: none;
+    -webkit-animation: petal-fall linear infinite;
+    animation: petal-fall linear infinite;
+    will-change: transform, opacity;
+}
+
+/* 6. Floating Golden-Rose Lantern Orbs */
+@-webkit-keyframes firefly-float {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0.25; }
+    30% { opacity: 0.92; }
+    60% { transform: translate3d(24px, -44px, 0) scale(1.22); opacity: 0.72; }
+}
+@keyframes firefly-float {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0.25; }
+    30% { opacity: 0.92; }
+    60% { transform: translate3d(24px, -44px, 0) scale(1.22); opacity: 0.72; }
+}
+
+.firefly-orb {
+    position: fixed;
+    border-radius: 9999px;
+    background: radial-gradient(circle, #FFF4D4 0%, #E8C57B 42%, rgba(201, 151, 74, 0) 76%);
+    box-shadow: 0 0 18px 4px rgba(248, 232, 194, 0.36);
+    pointer-events: none;
+    -webkit-animation: firefly-float ease-in-out infinite;
+    animation: firefly-float ease-in-out infinite;
+    will-change: transform, opacity;
+}
+
+/* 7. Twinkling Sparkles */
+@-webkit-keyframes sparkle-twinkle {
+    0%, 100% { opacity: 0.16; transform: scale(0.6) rotate(0deg); }
+    50% { opacity: 0.95; transform: scale(1.15) rotate(45deg); }
+}
+@keyframes sparkle-twinkle {
+    0%, 100% { opacity: 0.16; transform: scale(0.6) rotate(0deg); }
+    50% { opacity: 0.95; transform: scale(1.15) rotate(45deg); }
+}
+
+.gold-sparkle {
+    position: fixed;
+    pointer-events: none;
+    -webkit-animation: sparkle-twinkle ease-in-out infinite;
+    animation: sparkle-twinkle ease-in-out infinite;
+    will-change: transform, opacity;
+}
+
+/* 8. Swaying Gunungan Wayang & Garlands */
+@-webkit-keyframes gunungan-sway {
+    0%, 100% { transform: rotate(-2.5deg) translate3d(0, 0, 0); }
+    50% { transform: rotate(2.5deg) translate3d(0, -4px, 0); }
+}
 @keyframes gunungan-sway {
-    0%, 100% { transform: rotate(-2deg) translateY(0); }
-    50% { transform: rotate(2deg) translateY(-4px); }
+    0%, 100% { transform: rotate(-2.5deg) translate3d(0, 0, 0); }
+    50% { transform: rotate(2.5deg) translate3d(0, -4px, 0); }
 }
 
 .animate-gunungan {
     transform-origin: 50% 95%;
-    animation: gunungan-sway 6s ease-in-out infinite;
+    -webkit-animation: gunungan-sway 5.8s ease-in-out infinite;
+    animation: gunungan-sway 5.8s ease-in-out infinite;
+    will-change: transform;
 }
 
-/* Flanking huge stage Gunungan shadows swaying smoothly */
-@keyframes wayang-sway-left {
-    0%, 100% { transform: rotate(-3.5deg) translateY(0); }
-    50% { transform: rotate(3deg) translateY(-10px); }
+@-webkit-keyframes garland-sway {
+    0%, 100% { transform: rotate(-2.2deg); }
+    50% { transform: rotate(2.2deg); }
+}
+@keyframes garland-sway {
+    0%, 100% { transform: rotate(-2.2deg); }
+    50% { transform: rotate(2.2deg); }
 }
 
-@keyframes wayang-sway-right {
-    0%, 100% { transform: rotate(3.5deg) translateY(-8px); }
-    50% { transform: rotate(-3deg) translateY(6px); }
+.animate-garland {
+    transform-origin: 50% 0%;
+    -webkit-animation: garland-sway 4.8s ease-in-out infinite;
+    animation: garland-sway 4.8s ease-in-out infinite;
+    will-change: transform;
 }
 
-.animate-wayang-left {
-    transform-origin: 50% 98%;
-    animation: wayang-sway-left 9.5s ease-in-out infinite;
+/* 9. Slowly Rotating Mandalas */
+@-webkit-keyframes slow-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
 }
-
-.animate-wayang-right {
-    transform-origin: 50% 98%;
-    animation: wayang-sway-right 10.5s ease-in-out infinite;
-}
-
-/* Burgundy ornamental trees swaying gently */
-@keyframes tree-sway-left {
-    0%, 100% { transform: rotate(-1.6deg); }
-    50% { transform: rotate(1.8deg); }
-}
-
-@keyframes tree-sway-right {
-    0%, 100% { transform: scaleX(-1) rotate(-1.6deg); }
-    50% { transform: scaleX(-1) rotate(1.8deg); }
-}
-
-.animate-tree-left {
-    transform-origin: 8% 96%;
-    animation: tree-sway-left 8.5s ease-in-out infinite;
-}
-
-.animate-tree-right {
-    transform-origin: 8% 96%;
-    animation: tree-sway-right 9.2s ease-in-out infinite;
-}
-
-/* Corner botanical floral breathe */
-@keyframes floral-breathe {
-    0%, 100% { transform: rotate(0deg) scale(1); }
-    50% { transform: rotate(1.5deg) scale(1.03); }
-}
-
-.animate-floral {
-    transform-origin: 100% 100%;
-    animation: floral-breathe 7.2s ease-in-out infinite;
-}
-
-.animate-floral-left {
-    transform-origin: 0% 100%;
-    animation: floral-breathe 7.8s ease-in-out infinite reverse;
-}
-
-/* Joglo Pendopo glowing warm lantern behind doors */
-@keyframes joglo-lantern {
-    0%, 100% { opacity: 0.34; transform: scale(0.95); }
-    50% { opacity: 0.72; transform: scale(1.08); }
-}
-
-.animate-joglo-glow {
-    animation: joglo-lantern 4.4s ease-in-out infinite;
-}
-
-/* Slow rotating Batik Kawung / Surya Majapahit mandalas */
 @keyframes slow-spin {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
 }
 
+@-webkit-keyframes slow-spin-reverse {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+}
 @keyframes slow-spin-reverse {
     from { transform: rotate(360deg); }
     to { transform: rotate(0deg); }
 }
 
 .animate-mandala-slow {
-    animation: slow-spin 58s linear infinite;
+    -webkit-animation: slow-spin 54s linear infinite;
+    animation: slow-spin 54s linear infinite;
+    will-change: transform;
 }
 
 .animate-mandala-reverse {
-    animation: slow-spin-reverse 74s linear infinite;
+    -webkit-animation: slow-spin-reverse 68s linear infinite;
+    animation: slow-spin-reverse 68s linear infinite;
+    will-change: transform;
 }
 
-/* Slow Batik background drift (used by admin login too) */
+/* Slow Batik background drift (used by admin login) */
 @keyframes batik-drift {
     0% { transform: translate3d(0, 0, 0); }
     100% { transform: translate3d(64px, 64px, 0); }
 }
 
 .animate-batik-drift {
+    -webkit-animation: batik-drift 30s linear infinite;
     animation: batik-drift 30s linear infinite;
 }
 
-/* Shimmering titles */
+/* 10. Title Shimmers (with crisp readable shadow!) */
+@-webkit-keyframes gold-shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
 @keyframes gold-shimmer {
     0% { background-position: -200% center; }
     100% { background-position: 200% center; }
 }
 
 .text-gold-shimmer {
-    background: linear-gradient(105deg, #E0B96F 8%, #FFF4D6 34%, #F2CB84 50%, #EBA4AE 68%, #F6E2BE 92%);
+    background: linear-gradient(105deg, #F0D290 10%, #FFF8E6 38%, #E8C57B 54%, #F4C4BF 72%, #FAF2E4 92%);
     background-size: 220% auto;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: gold-shimmer 7.2s linear infinite;
+    -webkit-animation: gold-shimmer 7s linear infinite;
+    animation: gold-shimmer 7s linear infinite;
 }
 
 .text-maroon-shimmer {
-    background: linear-gradient(105deg, #4A0D1C 10%, #8C253C 36%, #BA3D59 50%, #6E182B 68%, #4A0D1C 90%);
+    background: linear-gradient(105deg, #4A1420 12%, #8A3644 38%, #B54D5C 52%, #6B2230 70%, #4A1420 90%);
     background-size: 220% auto;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    -webkit-animation: gold-shimmer 8.2s linear infinite;
     animation: gold-shimmer 8.2s linear infinite;
 }
 
-/* Gentle floating portrait / emblem */
+/* 11. Floating, Aura, Marquee, Glint, Timeline, Audio Disc */
 @keyframes gentle-float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-6px); }
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -7px, 0); }
 }
 
 .animate-float {
-    animation: gentle-float 5.6s ease-in-out infinite;
+    -webkit-animation: gentle-float 5.2s ease-in-out infinite;
+    animation: gentle-float 5.2s ease-in-out infinite;
+    will-change: transform;
+}
+
+@keyframes aura-pulse {
+    0%, 100% { opacity: 0.35; transform: scale(0.95); }
+    50% { opacity: 0.78; transform: scale(1.1); }
 }
 
 .animate-aura {
-    animation: joglo-lantern 4.5s ease-in-out infinite;
+    -webkit-animation: aura-pulse 4.4s ease-in-out infinite;
+    animation: aura-pulse 4.4s ease-in-out infinite;
 }
 
-/* CTA glint sweep */
+@keyframes batik-marquee {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.batik-marquee-track {
+    display: flex;
+    width: max-content;
+    -webkit-animation: batik-marquee 34s linear infinite;
+    animation: batik-marquee 34s linear infinite;
+    will-change: transform;
+}
+
 @keyframes btn-glint {
-    0% { transform: translateX(-130%) skewX(-18deg); }
-    45%, 100% { transform: translateX(220%) skewX(-18deg); }
+    0% { transform: translate3d(-140%, 0, 0) skewX(-18deg); }
+    45%, 100% { transform: translate3d(240%, 0, 0) skewX(-18deg); }
 }
 
 .btn-glint {
@@ -428,73 +564,15 @@
     content: '';
     position: absolute;
     inset: 0;
-    width: 45%;
-    background: linear-gradient(90deg, transparent, rgba(255, 244, 224, 0.42), transparent);
-    animation: btn-glint 4.2s ease-in-out infinite;
+    width: 42%;
+    background: linear-gradient(90deg, transparent, rgba(255, 248, 232, 0.45), transparent);
+    -webkit-animation: btn-glint 4s ease-in-out infinite;
+    animation: btn-glint 4s ease-in-out infinite;
     pointer-events: none;
 }
 
-/* Falling blush rose, peach & cream petals continuously across entire viewport */
-@keyframes petal-fall {
-    0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
-    12% { opacity: 0.9; }
-    50% { transform: translate3d(38px, 50vh, 0) rotate(185deg); }
-    88% { opacity: 0.78; }
-    100% { transform: translate3d(-28px, 108vh, 0) rotate(365deg); opacity: 0; }
-}
-
-.melati-petal {
-    position: fixed;
-    top: 0;
-    pointer-events: none;
-    will-change: transform, opacity;
-    animation: petal-fall linear infinite;
-}
-
-/* Rising golden-rose dust & lantern fireflies on the fixed velvet background */
-@keyframes firefly-float {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0.22; }
-    25% { opacity: 0.95; }
-    50% { transform: translate3d(26px, -48px, 0) scale(1.25); opacity: 0.72; }
-    75% { opacity: 0.9; }
-}
-
-.firefly-orb {
-    position: fixed;
-    border-radius: 9999px;
-    background: radial-gradient(circle, #FFF3D4 0%, #EBA4AE 38%, rgba(200, 155, 75, 0) 75%);
-    box-shadow: 0 0 18px 4px rgba(235, 164, 174, 0.35);
-    pointer-events: none;
-    animation: firefly-float ease-in-out infinite;
-}
-
-/* Twinkling antique-gold sparkles */
-@keyframes sparkle-twinkle {
-    0%, 100% { opacity: 0.14; transform: scale(0.6) rotate(0deg); }
-    50% { opacity: 0.92; transform: scale(1.15) rotate(45deg); }
-}
-
-.gold-sparkle {
-    position: fixed;
-    pointer-events: none;
-    animation: sparkle-twinkle ease-in-out infinite;
-}
-
-/* Batik marquee ribbon */
-@keyframes batik-marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-}
-
-.batik-marquee-track {
-    display: flex;
-    width: max-content;
-    animation: batik-marquee 36s linear infinite;
-}
-
-/* Timeline pulsing node */
 @keyframes node-ping {
-    0% { transform: scale(1); opacity: 0.72; }
+    0% { transform: scale(1); opacity: 0.78; }
     75%, 100% { transform: scale(2.3); opacity: 0; }
 }
 
@@ -503,18 +581,14 @@
     position: absolute;
     inset: -3px;
     border-radius: 9999px;
-    border: 1.5px solid #8C253C;
-    animation: node-ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-/* Rotating audio disc + ripple */
-@keyframes disc-spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+    border: 1.5px solid #8A3644;
+    -webkit-animation: node-ping 2.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+    animation: node-ping 2.5s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
 .animate-disc-spin {
-    animation: disc-spin 8s linear infinite;
+    -webkit-animation: slow-spin 8s linear infinite;
+    animation: slow-spin 8s linear infinite;
 }
 
 .audio-ripple::before {
@@ -522,7 +596,8 @@
     position: absolute;
     inset: -6px;
     border-radius: 9999px;
-    border: 1.5px solid rgba(235, 164, 174, 0.85);
+    border: 1.5px solid rgba(232, 197, 123, 0.85);
+    -webkit-animation: node-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
     animation: node-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
@@ -531,11 +606,12 @@
     width: 2px;
     border-radius: 999px;
     background-color: currentColor;
+    -webkit-animation: eq-wave 1.1s ease-in-out infinite;
     animation: eq-wave 1.1s ease-in-out infinite;
 }
 
-.audio-wave-bar:nth-child(2) { animation-delay: 0.2s; }
-.audio-wave-bar:nth-child(3) { animation-delay: 0.4s; }
+.audio-wave-bar:nth-child(2) { -webkit-animation-delay: 0.2s; animation-delay: 0.2s; }
+.audio-wave-bar:nth-child(3) { -webkit-animation-delay: 0.4s; animation-delay: 0.4s; }
 
 @keyframes eq-wave {
     0%, 100% { height: 5px; }
@@ -543,81 +619,71 @@
 }
 
 @keyframes ken-burns {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.06); }
+    0%, 100% { transform: scale3d(1, 1, 1); }
+    50% { transform: scale3d(1.06, 1.06, 1); }
 }
 
 .animate-ken-burns {
-    animation: ken-burns 18s ease-in-out infinite;
+    -webkit-animation: ken-burns 16s ease-in-out infinite;
+    animation: ken-burns 16s ease-in-out infinite;
+    will-change: transform;
 }
 
 @keyframes scroll-cue {
-    0%, 100% { transform: translateY(0); opacity: 0.7; }
-    50% { transform: translateY(6px); opacity: 1; }
+    0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.72; }
+    50% { transform: translate3d(0, 6px, 0); opacity: 1; }
 }
 
 .animate-scroll-cue {
+    -webkit-animation: scroll-cue 2s ease-in-out infinite;
     animation: scroll-cue 2s ease-in-out infinite;
 }
 
-/* Scroll reveals */
+/* Smooth directional scroll reveals */
 .reveal, .reveal-left, .reveal-right, .reveal-scale {
     opacity: 0;
-    transition: opacity 820ms cubic-bezier(0.22, 1, 0.36, 1),
-                transform 820ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 760ms cubic-bezier(0.22, 1, 0.36, 1),
+                transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
 }
 
-.reveal { transform: translateY(24px); }
-.reveal-left { transform: translateX(-26px); }
-.reveal-right { transform: translateX(26px); }
-.reveal-scale { transform: scale(0.95); }
+.reveal { transform: translate3d(0, 22px, 0); }
+.reveal-left { transform: translate3d(-24px, 0, 0); }
+.reveal-right { transform: translate3d(24px, 0, 0); }
+.reveal-scale { transform: scale3d(0.95, 0.95, 1); }
 
 .reveal.is-visible,
 .reveal-left.is-visible,
 .reveal-right.is-visible,
 .reveal-scale.is-visible {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
 }
-
-.delay-100 { transition-delay: 100ms; }
-.delay-200 { transition-delay: 200ms; }
 
 /* Countdown tiles */
 .countdown-box {
-    background: linear-gradient(160deg, rgba(250, 245, 233, 0.14) 0%, rgba(216, 122, 138, 0.12) 100%);
-    border: 1px solid rgba(232, 197, 132, 0.45);
+    background: linear-gradient(160deg, rgba(250, 243, 232, 0.16) 0%, rgba(232, 197, 123, 0.1) 100%);
+    border: 1px solid rgba(232, 197, 123, 0.5);
     box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.55);
 }
 
 /* Sticky nav bars */
 .nav-glass-light {
-    background: rgba(250, 245, 233, 0.94);
+    background: rgba(250, 243, 232, 0.94);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(200, 155, 75, 0.55);
+    border: 1px solid rgba(201, 151, 74, 0.55);
 }
 
 .nav-glass-dark {
-    background: rgba(43, 5, 14, 0.95);
+    background: rgba(43, 9, 17, 0.95);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(232, 197, 132, 0.42);
+    border: 1px solid rgba(232, 197, 123, 0.45);
 }
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: #2B050E; }
-::-webkit-scrollbar-thumb { background: rgba(232, 197, 132, 0.45); border-radius: 9999px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(232, 197, 132, 0.72); }
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .reveal, .reveal-left, .reveal-right, .reveal-scale { opacity: 1 !important; transform: none !important; transition: none !important; }
-    .cover-gate, .cover-gate .gate-panel-left, .cover-gate .gate-panel-right { transition: opacity 200ms ease, visibility 200ms linear !important; transform: none !important; }
-    .animate-velvet-bg, .animate-stage-glow, .animate-mist-sheet, .animate-gunungan, .animate-wayang-left, .animate-wayang-right, .animate-tree-left, .animate-tree-right, .animate-floral, .animate-floral-left, .animate-joglo-glow, .animate-mandala-slow, .animate-mandala-reverse, .animate-batik-drift, .animate-float, .animate-aura, .btn-glint::after, .melati-petal, .firefly-orb, .gold-sparkle, .batik-marquee-track, .timeline-node-ping::before, .animate-disc-spin, .audio-ripple::before, .audio-wave-bar, .animate-ken-burns, .animate-scroll-cue, .text-gold-shimmer, .text-maroon-shimmer { animation: none !important; }
-    .text-gold-shimmer { color: #F6E2BE !important; background: none !important; }
-    .text-maroon-shimmer { color: #4A0D1C !important; background: none !important; }
-    .melati-petal, .firefly-orb, .gold-sparkle { display: none !important; }
-}
+::-webkit-scrollbar-track { background: #2B0911; }
+::-webkit-scrollbar-thumb { background: rgba(232, 197, 123, 0.48); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(232, 197, 123, 0.78); }

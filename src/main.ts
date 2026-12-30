@@ -50,8 +50,7 @@ function formatTimeHm(iso: string, tz: string): string {
 function registerScrollReveal() {
   const elements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
   if (!elements.length) return;
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced || !('IntersectionObserver' in window)) {
+  if (!('IntersectionObserver' in window)) {
     elements.forEach((el) => el.classList.add('is-visible'));
     return;
   }
@@ -64,15 +63,27 @@ function registerScrollReveal() {
         }
       });
     },
-    { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+    { threshold: 0.06, rootMargin: '0px 0px -16px 0px' }
   );
   elements.forEach((el) => observer.observe(el));
+
+  // Cross-device safety net: ensure elements already in/near viewport never stay stuck invisible
+  const revealVisible = () => {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    elements.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 1.15 && rect.bottom > -vh * 0.25) {
+        el.classList.add('is-visible');
+      }
+    });
+  };
+  revealVisible();
+  window.addEventListener('scroll', revealVisible, { passive: true });
 }
 
 function createPetalBurst() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const colors = ['#EBA4AE', '#F0B7A4', '#D87A8A', '#FFF6EA', '#E8C584'];
-  for (let i = 0; i < 28; i++) {
+  const colors = ['#FFF5E8', '#F2B8C2', '#E8C57B', '#F7D2C4', '#FAF2E4'];
+  for (let i = 0; i < 30; i++) {
     const el = document.createElement('span');
     const size = 7 + Math.random() * 11;
     const angle = (Math.PI * 2 * i) / 28 + (Math.random() - 0.5) * 0.35;
@@ -126,16 +137,27 @@ Alpine.data('weddingApp', () => ({
   toastMessage: '',
   toastTimer: null as any,
 
-  // Ambient floating blush rose, peach & cream petals, golden dust motes, fireflies & sparkles
-  petals: Array.from({ length: 20 }, (_, i) => ({
+  // Ambient floating blush rose, peach & white melati petals, birds, butterflies, fireflies & sparkles
+  petals: Array.from({ length: 18 }, (_, i) => ({
     id: i,
-    kind: i % 4 === 0 ? 'blossom' : 'petal',
-    left: `${(i * 5.2 + 2) % 97}%`,
-    size: i % 4 === 0 ? 15 + (i % 4) * 3 : 11 + (i % 5) * 3,
-    duration: `${10 + (i % 7) * 2.2}s`,
+    kind: i % 3 === 0 ? 'blossom' : 'petal',
+    left: `${(i * 5.6 + 2) % 97}%`,
+    size: i % 3 === 0 ? 15 + (i % 4) * 3 : 11 + (i % 5) * 3,
+    duration: `${10 + (i % 6) * 2.2}s`,
     delay: `${-(i * 1.15)}s`,
-    color: i % 4 === 0 ? '#F4C8CD' : i % 4 === 1 ? '#EBA4AE' : i % 4 === 2 ? '#F0B7A4' : '#FFF7EE',
+    color: i % 4 === 0 ? '#FFFDF8' : i % 4 === 1 ? '#F6DCE0' : i % 4 === 2 ? '#F3D0B8' : '#F8E8C2',
   })),
+  butterflies: [
+    { id: 1, colorA: '#C7B8FF', colorB: '#6E5CC4', duration: '15s', delay: '-2s', top: '42%', scale: 1 },
+    { id: 2, colorA: '#FFD08A', colorB: '#C86D3B', duration: '18s', delay: '-9s', top: '62%', scale: 0.85 },
+    { id: 3, colorA: '#FFF3E6', colorB: '#E2A4B0', duration: '21s', delay: '-14s', top: '28%', scale: 0.78 },
+  ],
+  birds: [
+    { id: 1, top: '16%', duration: '19s', delay: '-2s', size: 18 },
+    { id: 2, top: '20%', duration: '22s', delay: '-4.2s', size: 14 },
+    { id: 3, top: '14%', duration: '25s', delay: '-11s', size: 16 },
+    { id: 4, top: '24%', duration: '21s', delay: '-13.5s', size: 12 },
+  ],
   dustMotes: Array.from({ length: 18 }, (_, i) => ({
     id: i,
     left: `${(i * 5.8 + 3) % 96}%`,
@@ -254,6 +276,18 @@ Alpine.data('weddingApp', () => ({
 
   get firstEvent(): any {
     return this.events[0] || null;
+  },
+
+  get firstCoupleNameUpper(): string {
+    const s = this.setting;
+    const raw = s.couple_display_order === 'groom_first' ? s.groom_nickname : s.bride_nickname;
+    return String(raw || 'Sekar').toUpperCase();
+  },
+
+  get secondCoupleNameUpper(): string {
+    const s = this.setting;
+    const raw = s.couple_display_order === 'groom_first' ? s.bride_nickname : s.groom_nickname;
+    return String(raw || 'Bima').toUpperCase();
   },
 
   get paxOptions(): number[] {
