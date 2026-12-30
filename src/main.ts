@@ -141,8 +141,12 @@ function buildGoogleCalLink(ev: any, coupleNames: string, tz: string): string {
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
 
-function createPetalBurst() {
-  // Subtle clean transition without scattered sprinkles
+function deepClone<T>(value: T): T {
+  try {
+    return JSON.parse(JSON.stringify(value));
+  } catch {
+    return value;
+  }
 }
 
 function getGuestNameFromUrl(): string {
@@ -158,10 +162,10 @@ Alpine.data('weddingApp', () => ({
   loadingRemote: true,
   apiOnline: false,
 
-  setting: structuredClone(DEFAULT_INVITATION_DATA.setting),
-  events: structuredClone(DEFAULT_INVITATION_DATA.events),
-  stories: structuredClone(DEFAULT_INVITATION_DATA.stories),
-  gallery: structuredClone(DEFAULT_INVITATION_DATA.gallery),
+  setting: deepClone(DEFAULT_INVITATION_DATA.setting),
+  events: deepClone(DEFAULT_INVITATION_DATA.events),
+  stories: deepClone(DEFAULT_INVITATION_DATA.stories),
+  gallery: deepClone(DEFAULT_INVITATION_DATA.gallery),
 
   initialGuestName: getGuestNameFromUrl(),
   get displayGuestName(): string {
@@ -174,17 +178,7 @@ Alpine.data('weddingApp', () => ({
   scrollProgress: 0,
   toastMessage: '',
   toastTimer: null as any,
-
-  // Clean ambient birds & butterflies (no scattered sprinkles/dust/sparkles)
-  butterflies: [
-    { id: 1, colorA: '#C7B8FF', colorB: '#6E5CC4', duration: '16s', delay: '-2s', top: '42%', scale: 0.95 },
-    { id: 2, colorA: '#FFD08A', colorB: '#C86D3B', duration: '20s', delay: '-9s', top: '62%', scale: 0.85 },
-  ],
-  birds: [
-    { id: 1, top: '16%', duration: '20s', delay: '-2s', size: 18 },
-    { id: 2, top: '20%', duration: '23s', delay: '-4.2s', size: 14 },
-    { id: 3, top: '14%', duration: '26s', delay: '-11s', size: 16 },
-  ],
+  touchLockHandler: null as ((e: TouchEvent) => void) | null,
 
   // Countdown
   countdownLabel: 'Menuju Hari Bahagia',
@@ -301,6 +295,10 @@ Alpine.data('weddingApp', () => ({
   init() {
     this.decorateFallbackDates();
     lockPageScroll(true);
+    this.touchLockHandler = (e: TouchEvent) => {
+      if (this.coverOpen && e.cancelable) e.preventDefault();
+    };
+    document.addEventListener('touchmove', this.touchLockHandler, { passive: false });
     this.updateCountdown();
     this.countdownInterval = setInterval(() => this.updateCountdown(), 1000);
     this.setupSectionObserver();
@@ -386,8 +384,25 @@ Alpine.data('weddingApp', () => ({
         // Fallback to copy
       }
     }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        await navigator.clipboard.writeText(url);
+        this.showToast('Tautan undangan berhasil disalin!');
+        return;
+      } catch {
+        // Fallback below
+      }
+    }
     try {
-      await navigator.clipboard.writeText(url);
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
       this.showToast('Tautan undangan berhasil disalin!');
     } catch {
       this.showToast('Salin tautan dari bilah alamat browser Anda.');
@@ -395,13 +410,12 @@ Alpine.data('weddingApp', () => ({
   },
 
   openInvitation() {
-    createPetalBurst();
     this.coverOpen = false;
     lockPageScroll(false);
     this.tryPlayAudio();
     (this as any).$nextTick(() => {
       registerScrollReveal();
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      window.scrollTo(0, 0);
     });
   },
 
@@ -657,9 +671,9 @@ Alpine.data('weddingApp', () => ({
   },
 
   badgeClasses(status: string): string {
-    if (status === 'hadir') return 'bg-[#4A0D1C]/10 text-[#4A0D1C] border-[#4A0D1C]/25';
-    if (status === 'tidak_hadir') return 'bg-[#D87A8A]/18 text-[#6E182B] border-[#D87A8A]/40';
-    return 'bg-[#E8C584]/35 text-[#36161E] border-[#C89B4B]/45';
+    if (status === 'hadir') return 'badge-hadir';
+    if (status === 'tidak_hadir') return 'badge-tidak-hadir';
+    return 'badge-ragu';
   },
 
   initials(name: string): string {
